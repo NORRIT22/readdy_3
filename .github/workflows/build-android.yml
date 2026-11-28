@@ -10,6 +10,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "capacitor.config.json"
+      - "assets/**"
+      - "scripts/**"
       - ".github/workflows/build-android.yml"
 
 permissions:
@@ -46,6 +48,11 @@ jobs:
 
       - name: Sync Android project
         run: npx cap sync android
+
+      - name: Generate Readdy launcher icons
+        run: |
+          node scripts/generate-icons.js
+          node scripts/apply-android-icons.js
 
       - name: Build APK
         run: |
