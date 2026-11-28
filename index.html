@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="./assets/readdy-mark.svg">
+<link rel="apple-touch-icon" href="./assets/readdy-mark.svg">
 <title>Readdy — القراءة الذكية والترجمة السياقية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
@@ -39,8 +42,10 @@ html.icons .ms{opacity:1}
 .ms.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20}
 
 .hdr{position:sticky;top:0;z-index:30;height:var(--hh);background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:0 clamp(10px,3vw,24px)}
-.brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:12px;font:700 19px Outfit,sans-serif;color:var(--tx);flex:none}
-.brand svg{width:28px;height:28px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:12px;font:600 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.7px;color:#080E21;flex:none;direction:ltr}
+.brand svg{width:30px;height:26px;flex:none;overflow:visible}
+.brand .wordmark{display:inline-flex;align-items:baseline;gap:5px;line-height:1}
+.brand .wordmark b{font-weight:600;background:linear-gradient(135deg,#4B46A8 0%,#7C5CE6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand:hover .play{animation:pulse 1s ease-in-out infinite;transform-origin:43px 32px}
 .sess-bar{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 4px}
 .sess-bar::-webkit-scrollbar{display:none}
@@ -328,8 +333,8 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ac);out
 
 <header class="hdr">
   <button class="brand" onclick="goHome(true)" aria-label="Readdy — الرئيسية">
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 18C10 15.8 11.8 14 14 14H30V50H14C11.8 50 10 48.2 10 46V18Z" fill="#1A73E8"/><path d="M34 14H50C52.2 14 54 15.8 54 18V46C54 48.2 52.2 50 50 50H34V14Z" fill="#8AB4F8"/><path d="M30 14H34V50H30V14Z" fill="#D3E3FD"/><rect x="15" y="22" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="28.5" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="35" width="7" height="2.6" rx="1.3" fill="#fff"/><path class="play" d="M40 25.5L48.5 32L40 38.5V25.5Z" fill="#041E49"/></svg>
-    <span dir="ltr">Readdy</span>
+    <svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#080E21"/><stop offset=".55" stop-color="#0C142E"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg>
+    <span class="wordmark"><span>readdy</span><b>3</b></span>
   </button>
 
   <div class="sess-bar" id="sessBar">
@@ -354,7 +359,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ac);out
 <main id="empty">
   <div class="hero">
     <div class="chips" aria-hidden="true"><span style="--d:0s">Bonjour</span><span style="--d:.5s">Hello</span><span style="--d:1s">Lecture</span><span style="--d:1.5s">Words</span></div>
-    <div class="big"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 18C10 15.8 11.8 14 14 14H30V50H14C11.8 50 10 48.2 10 46V18Z" fill="#1A73E8"/><path d="M34 14H50C52.2 14 54 15.8 54 18V46C54 48.2 52.2 50 50 50H34V14Z" fill="#8AB4F8"/><path d="M30 14H34V50H30V14Z" fill="#D3E3FD"/><rect x="15" y="22" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="28.5" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="35" width="7" height="2.6" rx="1.3" fill="#fff"/><path class="play" d="M40 25.5L48.5 32L40 38.5V25.5Z" fill="#041E49"/></svg><span dir="ltr">Readdy</span></div>
+    <div class="big"><svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#080E21"/><stop offset=".55" stop-color="#0C142E"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg><span class="wordmark"><span>readdy</span><b>3</b></span></div>
     <div><h1 id="heroTitle">اقرأ المستندات الإنجليزية والفرنسية بذكاء</h1><p id="heroSub">ارفع ملف PDF أو مستند Word أو صورة نصية، ليُستخرج النص كاملاً دون اجتزاء وبتخطيط الفقرات والمسافات البادئة كما في المستند الأصلي، مع ترجمة سياقية مشكولة.</p></div>
     <div class="row">
       <button class="btn pri lg" onclick="$('fileInput').click()"><i class="ms">folder_open</i>اختيار ملف من الجهاز</button>
