@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="./assets/readdy-mark.svg">
+<link id="readdyFavicon" rel="icon" type="image/svg+xml" href="./assets/readdy-mark.svg">
 <link rel="apple-touch-icon" href="./assets/readdy-mark.svg">
 <title>Readdy — القراءة الذكية والترجمة السياقية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +22,17 @@ try{
 </script>
 <style>
 :root{
- --bg:#ffffff;--s1:#f8fafd;--s2:#f0f4f9;--cv:#eef2f7;--sheet:#ffffff;
- --tx:#1f1f1f;--sub:#444746;--bd:#dfe3eb;--ac:#1a73e8;--acs:#d3e3fd;--onact:#041e49;
- --hl:rgba(26,115,232,.12);--ok:#137333;--sh:0 4px 16px rgba(0,0,0,.08);
+ --bg:#FBFAFE;--s1:#F7F5FC;--s2:#F0EDF8;--cv:#F0EDF8;--sheet:#FFFFFF;
+ --tx:#201C2C;--sub:#625D70;--bd:#E5E0EF;--ac:#6754C8;--acs:#EAE6FA;--onact:#352A72;
+ --hl:rgba(103,84,200,.13);--ok:#137333;--sh:0 4px 18px rgba(36,25,72,.07);
+ --logo-a:#080E21;--logo-b:#0C142E;--logo-c:#7B5CE6;--logo-leg-a:#1E1B4B;--logo-leg-b:#8B5CF6;--brand-ink:#080E21;
  --hh:58px;--th:48px;--fs:18px;--df:'Literata',Georgia,serif;
 }
 html.dark{
- --bg:#131314;--s1:#1e1f20;--s2:#282a2c;--cv:#0e0f10;--sheet:#18191b;
- --tx:#e3e3e3;--sub:#9aa0a6;--bd:#333537;--ac:#8ab4f8;--acs:#004a77;--onact:#d3e3fd;
- --hl:rgba(138,180,248,.16);--ok:#81c995;--sh:0 6px 20px rgba(0,0,0,.45);
+ --bg:#111017;--s1:#1B1922;--s2:#272331;--cv:#0F0D15;--sheet:#201D28;
+ --tx:#F1EEF8;--sub:#B2ABBF;--bd:#393444;--ac:#B7A5FF;--acs:#3A3157;--onact:#F1ECFF;
+ --hl:rgba(183,165,255,.17);--ok:#81C995;--sh:0 6px 22px rgba(0,0,0,.42);
+ --logo-a:#F4F0FF;--logo-b:#E5DDFB;--logo-c:#B69AFF;--logo-leg-a:#B5A2F5;--logo-leg-b:#8B5CF6;--brand-ink:#F4F0FF;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100dvh;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -42,7 +44,7 @@ html.icons .ms{opacity:1}
 .ms.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20}
 
 .hdr{position:sticky;top:0;z-index:30;height:var(--hh);background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:0 clamp(10px,3vw,24px)}
-.brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:12px;font:600 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.7px;color:#080E21;flex:none;direction:ltr}
+.brand{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:12px;font:600 18px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.7px;color:var(--brand-ink);flex:none;direction:ltr}
 .brand svg{width:30px;height:26px;flex:none;overflow:visible}
 .brand .wordmark{display:inline-flex;align-items:baseline;gap:5px;line-height:1}
 .brand .wordmark b{font-weight:600;background:linear-gradient(135deg,#4B46A8 0%,#7C5CE6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -66,7 +68,7 @@ html.icons .ms{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);background:var(--s2);font-size:12px;font-weight:600;color:var(--tx);transition:.15s;flex:none;white-space:nowrap}
 .btn:hover{border-color:var(--ac);background:var(--hl)}
 .btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
-html.dark .btn.pri{color:#041e49}
+html.dark .btn.pri{color:#fff}
 .btn.pri:hover{filter:brightness(1.06)}
 .btn.lg{height:42px;padding:0 20px;font-size:13px}
 .ibtn{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);display:inline-flex;align-items:center;justify-content:center;color:var(--tx);flex:none;transition:.15s}
@@ -74,7 +76,7 @@ html.dark .btn.pri{color:#041e49}
 .ibtn.sm{width:30px;height:30px}
 .ibtn.on{background:var(--acs);border-color:var(--ac);color:var(--onact)}
 .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--ac);color:#fff;font:700 10px/17px Inter,sans-serif;text-align:center}
-html.dark .badge{color:#041e49}
+html.dark .badge{color:#fff}
 .tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s2);border:1px solid var(--bd);color:var(--sub)}
 .tag.ac{background:var(--acs);border-color:var(--ac);color:var(--onact)}
 
@@ -84,7 +86,7 @@ html.dark .badge{color:#041e49}
 .chips span{font:600 11px Literata,serif;padding:4px 12px;border-radius:99px;background:var(--s2);border:1px solid var(--bd);color:var(--ac);animation:float 3.2s ease-in-out infinite;animation-delay:var(--d)}
 .big{display:flex;align-items:center;justify-content:center;gap:12px;font:800 34px Outfit,sans-serif;color:var(--tx)}
 .big svg{width:46px;height:39px}
-.big .wordmark{display:inline-flex;align-items:baseline;gap:7px;direction:ltr;font:500 34px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px;line-height:1;color:#080E21}
+.big .wordmark{display:inline-flex;align-items:baseline;gap:7px;direction:ltr;font:500 34px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px;line-height:1;color:var(--brand-ink)}
 .big .wordmark b{font-weight:500;background:linear-gradient(135deg,#4B46A8 0%,#7C5CE6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1{margin:0 0 8px;font-size:clamp(20px,3.6vw,27px);font-weight:700}
 .hero p{margin:0 auto;max-width:560px;font-size:13px;line-height:1.85;color:var(--sub)}
@@ -187,7 +189,7 @@ body.panel-open .canvas{padding-bottom:64dvh}
 .mbox textarea,.mbox input[type=password]{width:100%;border-radius:14px;background:var(--s2);border:1px solid var(--bd);padding:12px;font-size:14px;outline:0}.mbox textarea{font-family:Literata,serif;resize:vertical}
 .feat{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:var(--s2);border:1px solid var(--bd);text-align:right}.feat .ms{color:var(--ac);background:var(--acs);border-radius:10px;padding:5px;box-sizing:content-box}.feat b{display:block;color:var(--tx);font-size:12px}.feat small{font-size:11px}
 .toast{position:fixed;top:calc(var(--hh) + 10px);left:50%;transform:translate(-50%,-16px);opacity:0;pointer-events:none;transition:.25s;background:#1f1f1f;color:#fff;font-size:12px;font-weight:500;padding:9px 18px;border-radius:99px;box-shadow:var(--sh);z-index:80;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}html.dark .toast{background:#e3e3e3;color:#131314}
-body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;border:2px dashed var(--ac);border-radius:24px;background:rgba(26,115,232,.08);display:grid;place-items:center;z-index:90;pointer-events:none;font-weight:700;color:var(--ac)}
+body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;border:2px dashed var(--ac);border-radius:24px;background:rgba(103,84,200,.08);display:grid;place-items:center;z-index:90;pointer-events:none;font-weight:700;color:var(--ac)}
 @keyframes pulse{50%{transform:scale(1.14)}}@keyframes float{50%{transform:translateY(-6px)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes fade{from{opacity:0}}@keyframes pop{50%{transform:scale(1.06)}}
 @keyframes modal{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes sheet{from{transform:translateY(100%)}}@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
@@ -198,7 +200,7 @@ body.drag::after{content:'أفلت الملف هنا';position:fixed;inset:12px;
 
 /* Readdy Motion Layer — subtle, non-destructive enhancements */
 @keyframes rdFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes rdGlow{0%,100%{box-shadow:0 0 0 0 rgba(26,115,232,0)}50%{box-shadow:0 0 0 5px rgba(26,115,232,.08)}}
+@keyframes rdGlow{0%,100%{box-shadow:0 0 0 0 rgba(26,115,232,0)}50%{box-shadow:0 0 0 5px rgba(103,84,200,.08)}}
 @keyframes rdShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .hero{animation:rdFadeUp .65s cubic-bezier(.2,.7,.2,1) both}
 .big svg{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -227,7 +229,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ac);out
 @keyframes fcEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes fcFlipIn{0%{opacity:0;transform:perspective(700px) rotateY(-13deg) scale(.985)}100%{opacity:1;transform:perspective(700px) rotateY(0) scale(1)}}
 @keyframes fcFlipOut{0%{opacity:0;transform:perspective(700px) rotateY(13deg) scale(.985)}100%{opacity:1;transform:perspective(700px) rotateY(0) scale(1)}}
-@keyframes fcPulse{0%,100%{box-shadow:0 8px 24px rgba(26,115,232,.04)}50%{box-shadow:0 12px 30px rgba(26,115,232,.12)}}
+@keyframes fcPulse{0%,100%{box-shadow:0 8px 24px rgba(103,84,200,.04)}50%{box-shadow:0 12px 30px rgba(103,84,200,.12)}}
 .fc-stage{animation:fcEnter .38s cubic-bezier(.2,.75,.25,1) both}
 .fc-card{transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
 .fc-card:hover{transform:translateY(-3px) perspective(900px) rotateX(1deg);border-color:var(--ac);box-shadow:var(--sh)}
@@ -335,7 +337,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ac);out
 
 <header class="hdr">
   <button class="brand" onclick="goHome(true)" aria-label="Readdy — الرئيسية">
-    <svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#080E21"/><stop offset=".55" stop-color="#0C142E"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="var(--logo-a)"/><stop offset=".55" stop-color="var(--logo-b)"/><stop offset="1" stop-color="var(--logo-c)"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="var(--logo-leg-a)"/><stop offset="1" stop-color="var(--logo-leg-b)"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg>
     <span class="wordmark"><span>readdy</span><b>3</b></span>
   </button>
 
@@ -361,7 +363,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ac);out
 <main id="empty">
   <div class="hero">
     <div class="chips" aria-hidden="true"><span style="--d:0s">Bonjour</span><span style="--d:.5s">Hello</span><span style="--d:1s">Lecture</span><span style="--d:1.5s">Words</span></div>
-    <div class="big"><svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#080E21"/><stop offset=".55" stop-color="#0C142E"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg><span class="wordmark"><span>readdy</span><b>3</b></span></div>
+    <div class="big"><svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="var(--logo-a)"/><stop offset=".55" stop-color="var(--logo-b)"/><stop offset="1" stop-color="var(--logo-c)"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="var(--logo-leg-a)"/><stop offset="1" stop-color="var(--logo-leg-b)"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg><span class="wordmark"><span>readdy</span><b>3</b></span></div>
     <div><h1 id="heroTitle">اقرأ المستندات الإنجليزية والفرنسية بذكاء</h1><p id="heroSub">ارفع ملف PDF أو مستند Word أو صورة نصية، ليُستخرج النص كاملاً دون اجتزاء وبتخطيط الفقرات والمسافات البادئة كما في المستند الأصلي، مع ترجمة سياقية مشكولة.</p></div>
     <div class="row">
       <button class="btn pri lg" onclick="$('fileInput').click()"><i class="ms">folder_open</i>اختيار ملف من الجهاز</button>
@@ -970,7 +972,8 @@ do|يَفْعَلُ|فعل مساعد (do)|do
 did|فَعَلَ (فِي الْمَاضِي)|فعل مساعد (do)|do`);
 
 /* ---------- theme / modals / toast ---------- */
-function setThemeIcon(){$('themeIcon').textContent=document.documentElement.classList.contains('dark')?'light_mode':'dark_mode'}
+function setThemeIcon(){const dark=document.documentElement.classList.contains('dark');$('themeIcon').textContent=dark?'light_mode':'dark_mode';const icon=$('readdyFavicon');if(icon)icon.href=dark?'./assets/readdy-mark-dark.svg':'./assets/readdy-mark.svg';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#111017':'#FBFAFE'}
+setThemeIcon();
 function toggleTheme(){const d=document.documentElement.classList.toggle('dark');store.set(K.theme,d?'dark':'light');setThemeIcon()}
 function show(id,o){$(id).hidden=!o;if(o){const f=$(id).querySelector('textarea,input[type=password]');f&&setTimeout(()=>{if(id==='apiModal')$('gemKey').value=S.gem;f.focus()},50)}}
 function openWelcome(f){if(!f&&store.get(K.wel)==='true')return;$('noWelcome').checked=store.get(K.wel)==='true';$('welcomeModal').hidden=false}
