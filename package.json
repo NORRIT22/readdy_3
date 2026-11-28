@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64 --publish never",
-    "android:prepare": "npm run icons:generate && mkdir -p www && cp index.html landing.html french-library.html www/ && npx cap sync android && node scripts/apply-android-icons.js",
+    "android:prepare": "npm run icons:generate && mkdir -p www && cp index.html landing.html french-library.html www/ && rm -rf www/fluent && cp -R fluent www/fluent && npx cap sync android && node scripts/apply-android-icons.js",
     "android:build": "npm run android:prepare && cd android && ./gradlew assembleDebug",
     "icons:generate": "node scripts/generate-icons.js"
   },
@@ -35,7 +35,8 @@
       "landing.html",
       "french-library.html",
       "package.json",
-      "assets/**/*"
+      "assets/**/*",
+      "fluent/**/*"
     ],
     "win": {
       "target": [
