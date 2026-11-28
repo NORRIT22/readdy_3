@@ -21,16 +21,16 @@ function splashMarkup(mode = "loading") {
   <style>
   *{box-sizing:border-box}body{margin:0;width:100vw;height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#182235 0%,#0b0d12 58%,#090a0d 100%);color:#f5f7fb;font-family:"Segoe UI",Tahoma,sans-serif;overflow:hidden}
   .card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 42px;text-align:center;position:relative}
-  .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#1a73e8;filter:blur(85px);opacity:.2;top:36px}
+  .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#7B5CE6;filter:blur(85px);opacity:.22;top:36px}
   .logo{width:82px;height:82px;border-radius:25px;display:grid;place-items:center;background:#F8F7FC;border:1px solid #e8e2f5;box-shadow:0 16px 50px #0005, inset 0 1px #ffffff;z-index:1}
   .logo svg{width:54px;height:46px;filter:drop-shadow(0 3px 7px #7b5ce622)}
   h1{font:600 27px "Plus Jakarta Sans","Segoe UI",sans-serif;letter-spacing:-1px;margin:19px 0 7px;font-weight:600;color:#f5f4fb} h1 .v{background:linear-gradient(135deg,#8176ec,#b69cff);-webkit-background-clip:text;background-clip:text;color:transparent} .sub{font-size:13px;color:#9aa8bc;margin:0;line-height:1.8}
   .status{margin-top:29px;display:flex;align-items:center;gap:10px;color:#aab8cb;font-size:12px}
-  .dot{width:7px;height:7px;border-radius:50%;background:#58a6ff;box-shadow:0 0 14px #58a6ff;animation:pulse 1.2s infinite}
-  .bar{width:210px;height:3px;border-radius:8px;background:#263244;margin-top:16px;overflow:hidden}.fill{height:100%;width:38%;border-radius:8px;background:linear-gradient(90deg,#1a73e8,#8ab4f8);animation:load 1.5s ease-in-out infinite}
+  .dot{width:7px;height:7px;border-radius:50%;background:#9B83FF;box-shadow:0 0 14px #8B5CF6;animation:pulse 1.2s infinite}
+  .bar{width:210px;height:3px;border-radius:8px;background:#302a43;margin-top:16px;overflow:hidden}.fill{height:100%;width:38%;border-radius:8px;background:linear-gradient(90deg,#4B46A8,#8B5CF6);animation:load 1.5s ease-in-out infinite}
   .offlineIcon{width:46px;height:46px;border:1px solid #634c32;border-radius:15px;display:grid;place-items:center;color:#f0b45d;background:#2a2117;font-size:23px}
   .message{max-width:390px;margin:13px 0 0;color:#b2bdcc;font-size:13px;line-height:1.9}
-  .actions{display:flex;gap:10px;margin-top:24px}.btn{border:1px solid #35445a;border-radius:10px;padding:11px 19px;font-size:13px;font-weight:600;cursor:pointer;color:#eaf1fb;background:#1a2432}.primary{background:#1a73e8;border-color:#1a73e8;color:white}.btn:hover{filter:brightness(1.13)}
+  .actions{display:flex;gap:10px;margin-top:24px}.btn{border:1px solid #35445a;border-radius:10px;padding:11px 19px;font-size:13px;font-weight:600;cursor:pointer;color:#eaf1fb;background:#1a2432}.primary{background:linear-gradient(135deg,#4B46A8,#7C5CE6);border-color:#6954d2;color:white}.btn:hover{filter:brightness(1.13)}
   .foot{position:absolute;bottom:18px;font-size:10px;color:#68778b;letter-spacing:.5px}
   @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}@keyframes load{0%{transform:translateX(250%)}100%{transform:translateX(-300%)}}
   </style></head><body><main class="card"><div class="glow"></div><div class="logo">${APP_LOGO}</div><h1>readdy <span class="v">3</span></h1>
