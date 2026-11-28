@@ -150,6 +150,14 @@ body{background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--ac) 9%
 @media(max-width:820px){.wrap{padding:18px 12px 50px}.hero{border-radius:21px}.main{min-height:0}.path-main,.path-side{padding:15px}}
 @media(max-width:560px){.roadmap-card{grid-template-columns:minmax(0,1fr) 64px;min-height:125px}.roadmap-card .roadmap-info:first-child{grid-column:1;grid-row:1}.roadmap-card .roadmap-info:last-child{display:none}.roadmap-node{grid-column:2;grid-row:1;width:54px;height:54px}.roadmap-card:not(:last-child):after{right:calc(100% - 32px);top:calc(50% + 28px);height:calc(100% - 18px)}.path-hero{padding:18px}.path-hero h2{font-size:23px}.roadmap-info{padding:14px}.roadmap-intro{align-items:flex-start;flex-direction:column;gap:5px}}
 
+
+@media(max-width:560px){
+ .roadmap-card{grid-template-columns:minmax(0,1fr) 64px!important}
+ .roadmap-card .roadmap-info{grid-column:1!important;grid-row:1!important}
+ .roadmap-card .roadmap-node-wrap{grid-column:2!important;grid-row:1!important}
+ .roadmap-card .roadmap-node{width:54px;height:54px;border-radius:18px}
+ .roadmap-card:not(:last-child):after{right:calc(100% - 32px);top:calc(50% + 28px);height:calc(100% - 18px)}
+}
 </style>
 </head>
 <body>
