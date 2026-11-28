@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -31,7 +31,7 @@ try{const t=localStorage.getItem('readdy_theme_mode_v1');if(t==='dark'||(!t&&mat
 <div class="shell">
 <header class="top">
 <a class="brand" href="./index.html" aria-label="Back to Readdy 3"><img src="./assets/readdy-mark.svg" alt=""><span>readdy <b>3</b></span></a>
-<span class="divider"></span><span class="label">French learning · Fluent</span>
+<span class="divider"></span><span class="label">French learning · Fluent Offline</span>
 <span class="spacer"></span>
 <div class="actions">
 <button class="btn" id="reload" type="button" title="Reload Fluent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg><span class="wide">Reload</span></button>
@@ -40,15 +40,15 @@ try{const t=localStorage.getItem('readdy_theme_mode_v1');if(t==='dark'||(!t&&mat
 </div>
 </header>
 <main class="frame-wrap">
-<div class="loading" id="loading"><div class="loader-card"><div class="spinner"></div><h2>Preparing Fluent</h2><p>Loading the original Fluent learning experience inside Readdy 3.</p><div class="fallback"><a class="btn primary" href="https://fluent-ashen.vercel.app/" target="_blank" rel="noopener noreferrer">Open Fluent directly</a></div></div></div>
-<iframe id="fluent" src="https://fluent-ashen.vercel.app/" title="Fluent language learning app" allow="microphone; autoplay; clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="loading" id="loading"><div class="loader-card"><div class="spinner"></div><h2>Preparing Fluent</h2><p>Preparing the offline French learning environment on this device.</p><div class="fallback"><a class="btn primary" href="https://fluent-ashen.vercel.app/" target="_blank" rel="noopener noreferrer">Open offline French course</a></div></div></div>
+<iframe id="fluent" src="./fluent/offline.html" title="Fluent offline French learning" allow="microphone; autoplay; clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </main>
 </div>
 <script>
 const frame=document.getElementById('fluent'),loading=document.getElementById('loading');
 let timer=setTimeout(()=>loading.classList.add('hidden'),9000);
 frame.addEventListener('load',()=>{clearTimeout(timer);loading.classList.add('hidden')});
-document.getElementById('reload').addEventListener('click',()=>{loading.classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>loading.classList.add('hidden'),9000);frame.src='https://fluent-ashen.vercel.app/?readdy='+Date.now()});
+document.getElementById('reload').addEventListener('click',()=>{loading.classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>loading.classList.add('hidden'),9000);frame.src='./fluent/offline.html?readdy='+Date.now()});
 document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.querySelector('.frame-wrap').requestFullscreen();else await document.exitFullscreen()}catch{}});
 </script>
 </body>
