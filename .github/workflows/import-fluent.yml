@@ -1,0 +1,46 @@
+name: Import Fluent source archive
+
+on:
+  push:
+    branches:
+      - incoming
+    paths:
+      - fluent-main.zip
+      - .github/workflows/import-fluent.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout uploaded branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Extract original Fluent project
+        run: |
+          test -f fluent-main.zip
+          rm -rf /tmp/fluent-import fluent
+          mkdir -p /tmp/fluent-import fluent
+          unzip -q fluent-main.zip -d /tmp/fluent-import
+          test -d /tmp/fluent-import/fluent-main
+          cp -a /tmp/fluent-import/fluent-main/. fluent/
+          test -f fluent/package.json
+          test -d fluent/src
+          echo "Imported $(find fluent -type f | wc -l) source files."
+
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fluent/
+          if git diff --cached --quiet; then
+            echo "No extracted source changes."
+          else
+            git commit -m "Import original Fluent project source"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
