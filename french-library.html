@@ -35,12 +35,12 @@ try{const t=localStorage.getItem('readdy_theme_mode_v1');if(t==='dark'||(!t&&mat
 <span class="spacer"></span>
 <div class="actions">
 <button class="btn" id="reload" type="button" title="Reload Fluent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg><span class="wide">Reload</span></button>
-<a class="btn" href="https://fluent-ashen.vercel.app/" target="_blank" rel="noopener noreferrer" title="Open Fluent in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span class="wide">Open separately</span></a>
+<a class="btn" href="./fluent/offline.html" target="_blank" rel="noopener noreferrer" title="Open the offline course in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span class="wide">Open separately</span></a>
 <button class="btn primary" id="fullscreen" type="button" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg><span class="wide">Fullscreen</span></button>
 </div>
 </header>
 <main class="frame-wrap">
-<div class="loading" id="loading"><div class="loader-card"><div class="spinner"></div><h2>Preparing Fluent</h2><p>Preparing the offline French learning environment on this device.</p><div class="fallback"><a class="btn primary" href="https://fluent-ashen.vercel.app/" target="_blank" rel="noopener noreferrer">Open offline French course</a></div></div></div>
+<div class="loading" id="loading"><div class="loader-card"><div class="spinner"></div><h2>Preparing Fluent</h2><p>Preparing the offline French learning environment on this device.</p><div class="fallback"><a class="btn primary" href="./fluent/offline.html" target="_blank" rel="noopener noreferrer">Open offline French course</a></div></div></div>
 <iframe id="fluent" src="./fluent/offline.html" title="Fluent offline French learning" allow="microphone; autoplay; clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </main>
 </div>
