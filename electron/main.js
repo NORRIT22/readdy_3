@@ -2,6 +2,9 @@ const { app, BrowserWindow, shell, net } = require("electron");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
+app.setName("Readdy 3");
+app.setAppUserModelId("com.norrit22.readdy3");
+
 const APP_URL = "https://norrit22.github.io/readdy_3/";
 let mainWindow = null;
 let splashWindow = null;
@@ -10,7 +13,7 @@ let offlineState = false;
 let splashShownAt = Date.now();
 const MIN_SPLASH_MS = 1600;
 
-const APP_LOGO = '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 18C10 15.8 11.8 14 14 14H30V50H14C11.8 50 10 48.2 10 46V18Z" fill="#1A73E8"/><path d="M34 14H50C52.2 14 54 15.8 54 18V46C54 48.2 52.2 50 50 50H34V14Z" fill="#8AB4F8"/><path d="M30 14H34V50H30V14Z" fill="#D3E3FD"/><rect x="15" y="22" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="28.5" width="10" height="2.6" rx="1.3" fill="#fff"/><rect x="15" y="35" width="7" height="2.6" rx="1.3" fill="#fff"/><path d="M40 25.5L48.5 32L40 38.5V25.5Z" fill="#041E49"/></svg>';
+const APP_LOGO = '<svg viewBox="0 0 64 54" fill="none"><defs><linearGradient id="appRGrad" x1="6" y1="46" x2="54" y2="10" gradientUnits="userSpaceOnUse"><stop stop-color="#080E21"/><stop offset=".55" stop-color="#0C142E"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient><linearGradient id="appLegGrad" x1="30" y1="28" x2="46" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#1E1B4B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M8 44L24 16C28 9 35 7 43 7C52 7 56 13 55 20C54 26 48 30 40 30H29" stroke="url(#appRGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30L44 45" stroke="url(#appLegGrad)" stroke-width="7.5" stroke-linecap="round"/></svg>';
 
 function splashMarkup(mode = "loading") {
   const offline = mode === "offline";
@@ -21,7 +24,7 @@ function splashMarkup(mode = "loading") {
   .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#1a73e8;filter:blur(85px);opacity:.2;top:36px}
   .logo{width:82px;height:82px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#202b3e,#111824);border:1px solid #34445d;box-shadow:0 16px 50px #0008, inset 0 1px #ffffff18;z-index:1}
   .logo svg{width:54px;height:54px;filter:drop-shadow(0 5px 12px #1a73e866)}
-  h1{font-size:25px;letter-spacing:.2px;margin:19px 0 7px;font-weight:700} .sub{font-size:13px;color:#9aa8bc;margin:0;line-height:1.8}
+  h1{font:600 27px "Plus Jakarta Sans","Segoe UI",sans-serif;letter-spacing:-1px;margin:19px 0 7px;font-weight:600;color:#f5f4fb} h1 .v{background:linear-gradient(135deg,#8176ec,#b69cff);-webkit-background-clip:text;background-clip:text;color:transparent} .sub{font-size:13px;color:#9aa8bc;margin:0;line-height:1.8}
   .status{margin-top:29px;display:flex;align-items:center;gap:10px;color:#aab8cb;font-size:12px}
   .dot{width:7px;height:7px;border-radius:50%;background:#58a6ff;box-shadow:0 0 14px #58a6ff;animation:pulse 1.2s infinite}
   .bar{width:210px;height:3px;border-radius:8px;background:#263244;margin-top:16px;overflow:hidden}.fill{height:100%;width:38%;border-radius:8px;background:linear-gradient(90deg,#1a73e8,#8ab4f8);animation:load 1.5s ease-in-out infinite}
@@ -30,7 +33,7 @@ function splashMarkup(mode = "loading") {
   .actions{display:flex;gap:10px;margin-top:24px}.btn{border:1px solid #35445a;border-radius:10px;padding:11px 19px;font-size:13px;font-weight:600;cursor:pointer;color:#eaf1fb;background:#1a2432}.primary{background:#1a73e8;border-color:#1a73e8;color:white}.btn:hover{filter:brightness(1.13)}
   .foot{position:absolute;bottom:18px;font-size:10px;color:#68778b;letter-spacing:.5px}
   @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}@keyframes load{0%{transform:translateX(250%)}100%{transform:translateX(-300%)}}
-  </style></head><body><main class="card"><div class="glow"></div><div class="logo">${APP_LOGO}</div><h1>Readdy 3</h1>
+  </style></head><body><main class="card"><div class="glow"></div><div class="logo">${APP_LOGO}</div><h1>readdy <span class="v">3</span></h1>
   ${offline ? '<div class="offlineIcon">⌁</div><p class="message"><b style="color:#f2c27c">تعذّر الاتصال بالإنترنت</b><br>يمكنك متابعة استخدام المحتوى والملفات المحفوظة محلياً. قد لا تتوفر حالياً ميزات الذكاء الاصطناعي والمزامنة والخدمات السحابية.</p><div class="actions"><button class="btn" >إعادة المحاولة</button><button class="btn primary" >المتابعة دون اتصال</button></div>' : '<p class="sub">مساحة تعلمك، جاهزة للانطلاق</p><div class="status"><span class="dot"></span><span>جارٍ تجهيز التطبيق والتحقق من الاتصال…</span></div><div class="bar"><div class="fill"></div></div>'}
   <div class="foot">YOUR LEARNING SPACE</div></main><script>document.querySelectorAll('.btn').forEach((b)=>b.addEventListener('click',()=>{document.title=b.textContent.includes('إعادة')?'RETRY_CONNECTION':'CONTINUE_OFFLINE'}));</script></body></html>`;
 }
@@ -82,7 +85,7 @@ function createMainWindow() {
 
   mainWindow = new BrowserWindow({
     width: 1440, height: 900, minWidth: 900, minHeight: 650,
-    show: false, autoHideMenuBar: true, backgroundColor: "#0B0B0C", title: "Readdy 3",
+    show: false, autoHideMenuBar: true, backgroundColor: "#0B0B0C", title: "Readdy 3", icon: path.join(siteRoot, "assets", "generated", "readdy.ico"),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true, nodeIntegration: false, sandbox: true
