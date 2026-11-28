@@ -8,13 +8,16 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64 --publish never",
-    "android:prepare": "mkdir -p www && cp index.html landing.html french-library.html www/ && npx cap sync android",
-    "android:build": "npm run android:prepare && cd android && ./gradlew assembleDebug"
+    "android:prepare": "npm run icons:generate && mkdir -p www && cp index.html landing.html french-library.html www/ && npx cap sync android && node scripts/apply-android-icons.js",
+    "android:build": "npm run android:prepare && cd android && ./gradlew assembleDebug",
+    "icons:generate": "node scripts/generate-icons.js"
   },
   "devDependencies": {
     "electron": "^37.2.6",
     "electron-builder": "^26.0.12",
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "sharp": "^0.34.3",
+    "png-to-ico": "^2.1.8"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
@@ -31,7 +34,8 @@
       "index.html",
       "landing.html",
       "french-library.html",
-      "package.json"
+      "package.json",
+      "assets/**/*"
     ],
     "win": {
       "target": [
@@ -42,14 +46,17 @@
           ]
         }
       ],
-      "artifactName": "Readdy-3-Setup-${version}.${ext}"
+      "artifactName": "Readdy-3-Setup-${version}.${ext}",
+      "icon": "assets/generated/readdy.ico"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Readdy 3"
+      "shortcutName": "Readdy 3",
+      "installerIcon": "assets/generated/readdy.ico",
+      "uninstallerIcon": "assets/generated/readdy.ico"
     }
   }
 }
