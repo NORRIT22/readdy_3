@@ -22,8 +22,8 @@ function splashMarkup(mode = "loading") {
   *{box-sizing:border-box}body{margin:0;width:100vw;height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#182235 0%,#0b0d12 58%,#090a0d 100%);color:#f5f7fb;font-family:"Segoe UI",Tahoma,sans-serif;overflow:hidden}
   .card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 42px;text-align:center;position:relative}
   .glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#1a73e8;filter:blur(85px);opacity:.2;top:36px}
-  .logo{width:82px;height:82px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#202b3e,#111824);border:1px solid #34445d;box-shadow:0 16px 50px #0008, inset 0 1px #ffffff18;z-index:1}
-  .logo svg{width:54px;height:54px;filter:drop-shadow(0 5px 12px #1a73e866)}
+  .logo{width:82px;height:82px;border-radius:25px;display:grid;place-items:center;background:#F8F7FC;border:1px solid #e8e2f5;box-shadow:0 16px 50px #0005, inset 0 1px #ffffff;z-index:1}
+  .logo svg{width:54px;height:46px;filter:drop-shadow(0 3px 7px #7b5ce622)}
   h1{font:600 27px "Plus Jakarta Sans","Segoe UI",sans-serif;letter-spacing:-1px;margin:19px 0 7px;font-weight:600;color:#f5f4fb} h1 .v{background:linear-gradient(135deg,#8176ec,#b69cff);-webkit-background-clip:text;background-clip:text;color:transparent} .sub{font-size:13px;color:#9aa8bc;margin:0;line-height:1.8}
   .status{margin-top:29px;display:flex;align-items:center;gap:10px;color:#aab8cb;font-size:12px}
   .dot{width:7px;height:7px;border-radius:50%;background:#58a6ff;box-shadow:0 0 14px #58a6ff;animation:pulse 1.2s infinite}
