@@ -35,7 +35,7 @@ export const upsertuserProgress = async(courseId: number) => {
             activeCourseId: courseId,
             userName: user.firstName || "User",
             userImgSrc: user.imageUrl || "/logo.svg"
-        });
+        }).where(eq(userProgress.userId, userId));
     revalidatePath("/courses");
     revalidatePath("/learn");
     redirect("/learn");
