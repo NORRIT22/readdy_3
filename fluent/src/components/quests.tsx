@@ -1,49 +1,51 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { quests } from "../../constants/constant";
 import Image from "next/image";
 import { Progress } from "./ui/progress";
+import { CheckCircle2 } from "lucide-react";
 
 type Props = {
-  points: number,
-}
+  points: number;
+};
 
-export const Quests = async ({points}: Props) => {
+export const Quests = ({ points }: Props) => {
   return (
     <div className="border-2 rounded-xl p-4 space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-bold text-lg w-full space-y-2">
-          Quests
-        </h3>
+        <h3 className="font-bold text-lg w-full space-y-2">Quests</h3>
         <Link href="/quest">
           <Button size="sm" variant="primaryOutline">
-              View All
+            View All
           </Button>
         </Link>
       </div>
-      <ul>
-        {quests.slice(0,2).map((item, idx) => {
-              const progress = (points / item.value) * 100;
-              return (
-                <div
-                  key={idx}
-                  className="flex items-center w-full p-4 mb-5 border-2 rounded-xl"
-                >
-                  <Image
-                    src="/points.svg"
-                    alt="Points"
-                    width={32}
-                    height={32}
-                  />
-                  <div className="flex flex-col gap-y-2 w-full">
-                    <p className="text-neutral-700 font-semibold">
-                      {item.title}
-                    </p>
-                  </div>
-                  <Progress value={progress} className="h-3" />
+      <ul className="space-y-4">
+        {quests.slice(0, 2).map((item) => {
+          const progress = Math.min(100, Math.max(0, (points / item.value) * 100));
+          const earned = Math.min(points, item.value);
+          const completed = points >= item.value;
+
+          return (
+            <li key={item.value} className="flex items-center gap-3">
+              <Image src="/points.svg" alt="" width={28} height={28} />
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-semibold text-neutral-700">{item.title}</p>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {earned}/{item.value} XP
+                  </span>
                 </div>
-              );
-            })}
+                <Progress value={progress} className="h-2" />
+              </div>
+              {completed && (
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" aria-label="Completed" />
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
