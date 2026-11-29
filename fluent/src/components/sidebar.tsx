@@ -30,7 +30,7 @@ export const Sidebar = async ({ className }: Props) => {
           <Image src="/logo.svg" width={46} height={46} alt="Readdy" priority />
           <div className="flex flex-col leading-none">
             <span className="text-[25px] tracking-[-0.075em] font-extrabold text-[#080E21] dark:text-white">
-              readdy<span className="text-[#8fbd45]">.</span>
+              readdy<span className="text-[#7657E8]">.</span>
             </span>
             <span className="mt-1 text-[9px] font-bold tracking-[0.16em] uppercase text-muted-foreground">
               Learn something every day
