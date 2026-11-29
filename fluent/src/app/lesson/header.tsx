@@ -1,7 +1,8 @@
 import { Progress } from "@/components/ui/progress";
-import { InfinityIcon, X } from "lucide-react";
+import { InfinityIcon, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
 import { useExitModal } from "../../../store/useexitmodal";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type Props = {
     hearts: number,
@@ -12,13 +13,13 @@ type Props = {
 export const Header = ({hearts, percentage, hasActiveSubscription}: Props) => {
     const { open } = useExitModal();
   return (
-    <header className="lg:p-12 pt-5 px-10 flex gap-x-7 items-center justify-between max-w-285 mx-auto w-full">
+    <header className="lg:p-12 pt-5 px-10 flex gap-x-4 items-center justify-between max-w-285 mx-auto w-full">
         <X
             onClick={open}
             className="text-slate-500 hover:opacity-75 transition cursor-pointer"
         />
         <Progress value={percentage} />
-        <div className="text-gray-800 flex items-center font-bold">
+        <div className="text-foreground flex items-center font-bold">
             <Image
                 src="/hearts.svg"
                 height={16}
@@ -28,6 +29,7 @@ export const Header = ({hearts, percentage, hasActiveSubscription}: Props) => {
             />
             {hasActiveSubscription ? <InfinityIcon className="h-6 w-6 stroke-3" /> : hearts}
         </div>
+        <ThemeToggle />
     </header>
   )
 }
