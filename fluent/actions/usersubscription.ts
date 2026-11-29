@@ -29,7 +29,9 @@ export const createStripeUrl = async () => {
     const stripeSession = await stripe.checkout.sessions.create({
         mode: "subscription",
         payment_method_types: ["card"],
-        customer_email: user.emailAddresses[0].emailAddress,
+        customer_email:
+            user.primaryEmailAddress?.emailAddress ??
+            user.emailAddresses[0]?.emailAddress,
         line_items: [
             {
                 quantity: 1,
@@ -48,6 +50,11 @@ export const createStripeUrl = async () => {
         ],
         metadata: {
             userId,
+        },
+        subscription_data: {
+            metadata: {
+                userId,
+            },
         },
         success_url: returnUrl,
         cancel_url: returnUrl,
