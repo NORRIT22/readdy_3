@@ -25,7 +25,7 @@ export const Header = ({hearts, percentage, hasActiveSubscription}: Props) => {
                 height={16}
                 width={16}
                 alt="heart"
-                className="mr-2 -mt-1"
+                className="mr-2 -mt-1 theme-icon"
             />
             {hasActiveSubscription ? <InfinityIcon className="h-6 w-6 stroke-3" /> : hearts}
         </div>
