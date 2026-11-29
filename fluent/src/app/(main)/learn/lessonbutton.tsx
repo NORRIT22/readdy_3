@@ -38,8 +38,15 @@ export const LessonButton = ({ id, index, totalCount, locked, current, percentag
 
   const Icon = isCompleted ? Check : isLast ? Crown : Star;
   const href = isCompleted ? `/lesson/${id}` : "/lesson";
-  return (
+  const iconClass = cn(
+    "h-10 w-10",
+    locked
+      ? "fill-neutral-400 text-neutral-400 stroke-neutral-400"
+      : "fill-current text-white stroke-white",
+    isCompleted && "fill-none stroke-4",
+  );
 
+  return (
     <Link href={href} aria-disabled={locked} style={{ pointerEvents: locked ? "none" : "auto" }}>
       <div
         className="relative"
@@ -55,21 +62,18 @@ export const LessonButton = ({ id, index, totalCount, locked, current, percentag
               <div className="absolute left-1/2 -bottom-2 w-0 h-0 border-x-8 border-x-transparent border-t-8 transform -translate-x-1/2" />
             </div>
             <CircularProgressbarWithChildren value={Number.isNaN(percentage) ? 0 : percentage} styles={{
-              path: {
-                stroke: "#7657E8",
-              }, trail: {
-                stroke: "#e5e7eb",
-              },
+              path: { stroke: "#7657E8" },
+              trail: { stroke: "#e5e7eb" },
             }}>
               <Button size="rounded" variant={locked ? "locked" : "secondary"} className="h-[70px] w-[70px] border-b-8">
-                  <Icon className={cn("h-10 w-10", locked ? "fill-neutral-400 text-neutral-400 stroke-neutral-400" : "fill-primary-background text-primary-background", isCompleted && "fill-none stroke-4")} />
+                <Icon className={iconClass} />
               </Button>
             </CircularProgressbarWithChildren>
           </div>
         ) : (
           <Button size="rounded" variant={locked ? "locked" : "secondary"} className="h-[70px] w-[70px] border-b-8">
-                  <Icon className={cn("h-10 w-10", locked ? "fill-neutral-400 text-neutral-400 stroke-neutral-400" : "fill-primary-background text-primary-background", isCompleted && "fill-none stroke-4")} />
-              </Button>
+            <Icon className={iconClass} />
+          </Button>
         )}
       </div>
     </Link>
