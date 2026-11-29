@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm";
-import { pgTable, serial, text, integer, pgEnum, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, pgEnum, boolean, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 export const courses = pgTable("courses", {
     id: serial("id").primaryKey(),
@@ -84,8 +84,9 @@ export const challengeProgress = pgTable("challenge_progress", {
     userId: text("user_id").notNull(),
     challengeId: integer("challenge_id").references(() => challenges.id, {onDelete: "cascade"}).notNull(),
     completed: boolean("completed").notNull().default(false),
-
-});
+}, (table) => ({
+    userChallengeUnique: uniqueIndex("challenge_progress_user_challenge_unique").on(table.userId, table.challengeId),
+}));
 
 export const challengeProgressRelations = relations(challengeProgress, ({one}) => ({
     challenge: one(challenges, {
