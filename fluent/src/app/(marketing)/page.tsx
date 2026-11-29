@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="max-w-[988px] mx-auto flex-1 w-full flex flex-col lg:flex-row items-center justify-center p-4 gap-10">
       <div className="relative w-80 h-45 lg:w-[424px] lg:h-56">
-        <Image src="/hero.svg" alt="Hero Image" fill />
+        <Image src="/hero.svg" alt="Readdy language learning illustration" fill className="object-contain dark:invert transition-[filter] duration-200" priority />
       </div>
       <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-y-6 w-full max-w-sm">
         <h1 className="text-xl lg:text-3xl font-bold text-foreground">
@@ -32,7 +32,7 @@ export default function Home() {
                 </Button>
               </SignUpButton>
               <SignInButton mode="modal" forceRedirectUrl="/learn">
-                <Button size="lg" variant="primaryOutline" className="w-full">
+                <Button size="lg" variant="primaryOutline" className="w-full dark:text-[#B7A9F5] dark:border-[#493B80] dark:hover:bg-[#2C2454] dark:hover:text-[#E5DDFF]">
                   I already have an account
                 </Button>
               </SignInButton>
