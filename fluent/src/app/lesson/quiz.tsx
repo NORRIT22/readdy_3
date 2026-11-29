@@ -82,7 +82,7 @@ export const Quiz = ({
             alt="Finish"
             width={100}
             height={100}
-            className="block lg:hidden"
+            className="block lg:hidden theme-icon"
           />
 
           <h1 className="text-xl lg:text-3xl font-bold text-neutral-700">
