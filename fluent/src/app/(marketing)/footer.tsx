@@ -25,13 +25,13 @@ const Footer = () => {
     },
   ]
   return (
-    <footer className="hidden lg:block h-20 w-full p-2 border-t-1 border-gray-700/20">
+    <footer className="hidden lg:block h-20 w-full p-2 border-t border-border">
       <div className="max-w-screen-5xl mx-auto flex items-center justify-evenly h-full">
         {flags.map((item, idx) => (
           <Button key={idx} size="lg" variant="ghost" className="">
           <Image
             src={item.src}
-            alt="Hindi Language"
+            alt={item.lang}
             width={32}
             height={40}
             className="mr-2 rounded"
