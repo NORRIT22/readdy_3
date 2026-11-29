@@ -23,10 +23,21 @@ export const upsertChallengeProgress = async (challengeId: number) => {
 
   const challenge = await db.query.challenges.findFirst({
     where: eq(challenges.id, challengeId),
+    with: {
+      lesson: {
+        with: {
+          unit: true,
+        },
+      },
+    },
   });
 
   if (!challenge) {
     throw new Error("Challenge not found");
+  }
+
+  if (challenge.lesson.unit.courseId !== currentUserProgress.activeCourseId) {
+    throw new Error("Challenge does not belong to the active course");
   }
 
   const lessonId = challenge.lessonId;
