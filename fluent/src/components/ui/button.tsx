@@ -31,9 +31,9 @@ const buttonVariants = cva(
 
         ghost: "bg-transparent text-slate-500 border-transparent border-0 hover:bg-slate-100",
 
-        sidebar: "bg-transparent text-slate-500 border-2 border-transparent hover:bg-slate-100 transition-colors duration-300",
+        sidebar: "bg-transparent text-muted-foreground border border-transparent hover:bg-accent hover:text-foreground transition-colors duration-200",
 
-        sidebarOutline: "bg-[#0C090D]/60 text-white border-gray-700 border-2 hover:bg-[#0C090D]/80 transition-colors duration-300",
+        sidebarOutline: "bg-[#edf5df] text-[#080e21] border border-[#dcebc4] shadow-sm dark:bg-[#263b2a] dark:text-[#d9f5ad] dark:border-[#38513a] transition-colors duration-200",
       },
       size: {
         default: "h-11 px-4 py-2 has-[>svg]:px-3",
