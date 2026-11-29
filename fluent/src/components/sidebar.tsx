@@ -37,7 +37,7 @@ export const Sidebar = async ({ className }: Props) => {
             </span>
           </div>
           {!!userSubscription?.isActive && (
-            <span className="ml-auto rounded-full bg-[#b7e36a] px-2 py-1 text-[9px] font-extrabold tracking-wide text-[#080e21]">
+            <span className="ml-auto rounded-full bg-[#EEEAFE] px-2 py-1 text-[9px] font-extrabold tracking-wide text-[#382A78]">
               PRO
             </span>
           )}
