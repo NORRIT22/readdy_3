@@ -50,26 +50,30 @@ export const upsertChallengeProgress = async (challengeId: number) => {
   }
 
   if (isPractice) {
+    // Practice lessons restore hearts, but do not award repeatable XP.
     await db
       .update(challengeProgress)
       .set({
         completed: true,
       })
       .where(eq(challengeProgress.id, exisitingChallengeProgress.id));
-    await db
-      .update(userProgress)
-      .set({
-        hearts: Math.min(currentUserProgress.hearts + 1, 5),
-        points: currentUserProgress.points + 10,
-      })
-      .where(eq(userProgress.userId, userId));
 
+    if (currentUserProgress.hearts < 5) {
+      await db
+        .update(userProgress)
+        .set({
+          hearts: Math.min(currentUserProgress.hearts + 1, 5),
+        })
+        .where(eq(userProgress.userId, userId));
+    }
+
+    revalidatePath("/shop");
     revalidatePath("/learn");
     revalidatePath("/lesson");
     revalidatePath("/quest");
     revalidatePath("/leaderboard");
     revalidatePath(`/lesson/${lessonId}`);
-    return;
+    return { practice: true };
   }
 
   await db.insert(challengeProgress).values({
