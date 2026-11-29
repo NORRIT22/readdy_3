@@ -30,7 +30,7 @@ export const ExitModal = () => {
                 <DialogHeader>
                     <div className="flex items-center justify-center w-full mb-5">
                         <Image
-                            src="/mascot_sad.svg"
+                            src="/readdy-mascot.svg"
                             alt="logo"
                             height={80}
                             width={80}

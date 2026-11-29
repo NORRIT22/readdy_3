@@ -18,17 +18,14 @@ export default function Home() {
         <Image src="/hero.svg" alt="Hero Image" fill />
       </div>
 
-
       <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-y-6 w-full max-w-sm">
-        
-        <h1 className="text-xl lg:text-3xl font-bold text-neutral-600">
-          Learn, practice and master new languages with Fluent.
+        <h1 className="text-xl lg:text-3xl font-bold text-[#080E21]">
+          Learn, practice and master new languages with Readdy.
         </h1>
 
         <div className="flex flex-col items-center gap-y-3 max-w-[330px] w-full">
-
           <ClerkLoading>
-            <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
+            <Loader className="h-5 w-5 text-[#7657E8] animate-spin" />
           </ClerkLoading>
 
           <ClerkLoaded>
@@ -47,17 +44,13 @@ export default function Home() {
             </Show>
 
             <Show when="signed-in">
-                <Button size="lg" variant="secondary" className="w-full" asChild>
-                  <Link href="/learn">
-                    Continue Learning
-                  </Link>
-                </Button>
+              <Button size="lg" variant="secondary" className="w-full" asChild>
+                <Link href="/learn">Continue Learning</Link>
+              </Button>
             </Show>
           </ClerkLoaded>
-
         </div>
       </div>
-
     </div>
   );
 }

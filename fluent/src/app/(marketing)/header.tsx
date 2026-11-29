@@ -15,11 +15,11 @@ export const Header = () => {
       <header className="h-20 w-full px-4">
         <div className="lg:max-w-screen-5xl mx-auto flex items-center justify-between h-full">
           <div className="pt-8 pl-4 pb-7 flex items-center gap-x-3">
-            <Image src="/logo.svg" width="50" height="50" alt="logo"></Image>
-            <h1 className="text-2xl tracking-tighter font-bold ">Fluent</h1>
+            <Image src="/logo.svg" width="50" height="50" alt="Readdy"></Image>
+            <h1 className="text-2xl tracking-tighter font-bold text-[#080E21]">Readdy</h1>
           </div>
           <ClerkLoading>
-            <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
+            <Loader className="h-5 w-5 text-[#7657E8] animate-spin" />
           </ClerkLoading>
           <ClerkLoaded>
             <Show when="signed-in">
