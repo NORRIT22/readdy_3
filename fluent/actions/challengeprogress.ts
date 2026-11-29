@@ -23,10 +23,21 @@ export const upsertChallengeProgress = async (challengeId: number) => {
 
   const challenge = await db.query.challenges.findFirst({
     where: eq(challenges.id, challengeId),
+    with: {
+      lesson: {
+        with: {
+          unit: true,
+        },
+      },
+    },
   });
 
   if (!challenge) {
     throw new Error("Challenge not found");
+  }
+
+  if (challenge.lesson.unit.courseId !== currentUserProgress.activeCourseId) {
+    throw new Error("Challenge does not belong to the active course");
   }
 
   const lessonId = challenge.lessonId;
@@ -50,26 +61,30 @@ export const upsertChallengeProgress = async (challengeId: number) => {
   }
 
   if (isPractice) {
+    // Practice lessons restore hearts, but do not award repeatable XP.
     await db
       .update(challengeProgress)
       .set({
         completed: true,
       })
       .where(eq(challengeProgress.id, exisitingChallengeProgress.id));
-    await db
-      .update(userProgress)
-      .set({
-        hearts: Math.min(currentUserProgress.hearts + 1, 5),
-        points: currentUserProgress.points + 10,
-      })
-      .where(eq(userProgress.userId, userId));
 
+    if (currentUserProgress.hearts < 5) {
+      await db
+        .update(userProgress)
+        .set({
+          hearts: Math.min(currentUserProgress.hearts + 1, 5),
+        })
+        .where(eq(userProgress.userId, userId));
+    }
+
+    revalidatePath("/shop");
     revalidatePath("/learn");
     revalidatePath("/lesson");
-    revalidatePath("/quests");
+    revalidatePath("/quest");
     revalidatePath("/leaderboard");
     revalidatePath(`/lesson/${lessonId}`);
-    return;
+    return { practice: true };
   }
 
   await db.insert(challengeProgress).values({
@@ -86,7 +101,7 @@ export const upsertChallengeProgress = async (challengeId: number) => {
     .where(eq(userProgress.userId, userId));
   revalidatePath("/learn");
   revalidatePath("/lesson");
-  revalidatePath("/quests");
+  revalidatePath("/quest");
   revalidatePath("/leaderboard");
   revalidatePath(`/lesson/${lessonId}`);
 };

@@ -28,7 +28,6 @@ const LeaderboardPage = async () => {
   }
 
   const formatNumber = (n: number) => n.toString().padStart(2, "0");
-  console.log(topUsers);
 
   return (
     <div className="flex flex-row-reverse gap-12 px-6">
@@ -57,9 +56,13 @@ const LeaderboardPage = async () => {
             Rise to the top!
           </p>
           <Separator className="mb-4" />
-          {topUsers.map((item, idx) => (
+          {topUsers.length === 0 ? (
+            <p className="py-8 text-center text-sm text-muted-foreground">
+              No learners have earned points yet. Complete a lesson to appear here.
+            </p>
+          ) : topUsers.map((item, idx) => (
             <div
-              key={idx}
+              key={item.userId}
               className="flex items-center w-full p-2 px-4 rounded-xl hover:bg-gray-300/50 transition-all duration-200"
             >
               <p className="font-bold mr-4">

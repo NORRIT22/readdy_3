@@ -13,6 +13,9 @@ import { redirect } from "next/navigation";
 import { Unit } from "./unit";
 import { Promo } from "./promo";
 import { Quests } from "@/components/quests";
+import { Trophy } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const LearnPage = async () => {
   const userProgressData = getUserProgress();
@@ -42,11 +45,40 @@ const LearnPage = async () => {
     redirect("/courses");
   }
 
+  const isCourseCompleted =
+    units.length > 0 &&
+    units.every(
+      (unit) =>
+        unit.lessons.length > 0 &&
+        unit.lessons.every((lesson) => lesson.completed)
+    );
+  const firstLessonId = units[0]?.lessons[0]?.id;
+
   return (
-    // removed flex-row-reverse idk why it was there
     <div className="flex gap-12 px-6">
       <FeedWrapper>
         <Header title={userProgress.activeCourse.title} />
+        {isCourseCompleted && (
+          <div className="mb-8 flex flex-col gap-4 rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 sm:flex-row sm:items-center">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-100">
+              <Trophy className="h-7 w-7 text-amber-600" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-bold text-lg text-neutral-800">
+                Félicitations ! Course completed.
+              </h2>
+              <p className="text-sm text-neutral-600">
+                You have completed every lesson in this course. Revisit a lesson
+                at any time to practise and restore hearts.
+              </p>
+            </div>
+            {firstLessonId && (
+              <Button asChild variant="primaryOutline" className="shrink-0">
+                <Link href={`/lesson/${firstLessonId}`}>Practise again</Link>
+              </Button>
+            )}
+          </div>
+        )}
         {units.map((unit) => (
           <div key={unit.id} className="mb-10">
             <Unit
@@ -68,9 +100,7 @@ const LearnPage = async () => {
           points={userProgress.points}
           hasActiveSubscription={!!userSubscription?.isActive}
         />
-        {!!!userSubscription?.isActive && (
-          <Promo />
-        )}
+        {!userSubscription?.isActive && <Promo />}
         <Quests points={userProgress.points} />
       </StickyWrapper>
     </div>

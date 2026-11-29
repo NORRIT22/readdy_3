@@ -1,0 +1,114 @@
+name: Fluent dependency security audit
+
+on:
+  push:
+    paths:
+      - "fluent/package.json"
+      - "fluent/package-lock.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fluent-dependency-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.actor != 'github-actions[bot]'
+    name: Refresh lockfile and audit npm dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: fluent/package-lock.json
+
+      - name: Sync lockfile and apply compatible security fixes
+        working-directory: fluent
+        shell: bash
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+
+      - name: Commit refreshed lockfile
+        run: |
+          if git diff --quiet -- fluent/package-lock.json; then
+            echo "The lockfile is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fluent/package-lock.json
+          git commit -m "chore(deps): refresh Fluent npm lockfile"
+          git push
+
+      - name: Report production dependency advisories
+        working-directory: fluent
+        shell: bash
+        run: |
+          npm audit --omit=dev --json > /tmp/fluent-production-audit.json || true
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("/tmp/fluent-production-audit.json", "utf8"));
+          const counts = report.metadata?.vulnerabilities ?? {};
+          const items = Object.entries(report.vulnerabilities ?? {});
+          const lines = [
+            "## Fluent production dependency audit",
+            "",
+            "| Severity | Count |",
+            "|---|---:|",
+            ...["critical", "high", "moderate", "low", "info"].map((s) => `|${s}|${counts[s] ?? 0}|`),
+            "",
+            ...items.flatMap(([name, item]) => [
+              `### ${name} — ${item.severity}`,
+              `- Affected range: ${item.range}`,
+              `- Fix available: ${JSON.stringify(item.fixAvailable)}`,
+              ...item.via.map((v) => typeof v === "string" ? `- Dependency path: ${v}` : `- ${v.title} — ${v.url}`),
+              "",
+            ]),
+          ];
+          const output = lines.join("\n");
+          console.log(output);
+          if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
+          if ((counts.critical ?? 0) + (counts.high ?? 0) > 0) process.exit(1);
+          NODE
+
+      - name: Report full dependency advisories
+        if: always()
+        working-directory: fluent
+        shell: bash
+        run: |
+          npm audit --json > /tmp/fluent-full-audit.json || true
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("/tmp/fluent-full-audit.json", "utf8"));
+          const counts = report.metadata?.vulnerabilities ?? {};
+          const lines = [
+            "## Fluent complete dependency audit",
+            "",
+            "| Severity | Count |",
+            "|---|---:|",
+            ...["critical", "high", "moderate", "low", "info"].map((s) => `|${s}|${counts[s] ?? 0}|`),
+            "",
+            ...Object.entries(report.vulnerabilities ?? {}).flatMap(([name, item]) => [
+              `### ${name} — ${item.severity}`,
+              `- Direct dependency: ${item.isDirect ? "yes" : "no"}`,
+              `- Affected range: ${item.range}`,
+              `- Fix available: ${JSON.stringify(item.fixAvailable)}`,
+              ...item.via.map((v) => typeof v === "string" ? `- Dependency path: ${v}` : `- ${v.title} — ${v.url}`),
+              "",
+            ]),
+          ];
+          const output = lines.join("\n");
+          console.log(output);
+          if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
+          if ((counts.critical ?? 0) + (counts.high ?? 0) > 0) process.exit(1);
+          NODE

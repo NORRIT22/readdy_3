@@ -146,8 +146,11 @@ export const getCourseProgress = cache(async () => {
 export const getLesson = cache(async (id?: number) => {
   const { userId } = await auth();
   if (!userId) return null;
-  const courseProgress = await getCourseProgress();
 
+  const activeProgress = await getUserProgress();
+  if (!activeProgress?.activeCourseId) return null;
+
+  const courseProgress = await getCourseProgress();
   const lessonId = id || courseProgress?.activeLessonId;
 
   if (!lessonId) return null;
@@ -155,6 +158,7 @@ export const getLesson = cache(async (id?: number) => {
   const data = await db.query.lessons.findFirst({
     where: eq(lessons.id, lessonId),
     with: {
+      unit: true,
       challenges: {
         orderBy: (challenges, { asc }) => [asc(challenges.order)],
         with: {
@@ -167,7 +171,12 @@ export const getLesson = cache(async (id?: number) => {
     },
   });
 
-  if (!data || !data.challenges) {
+  // Do not expose or serve lessons outside the learner's selected course.
+  if (
+    !data ||
+    !data.challenges ||
+    data.unit.courseId !== activeProgress.activeCourseId
+  ) {
     return null;
   }
 
@@ -190,7 +199,7 @@ export const getLessonPercentage = cache(async () => {
 
   const lesson = await getLesson(courseProgress.activeLessonId);
 
-  if (!lesson) return 0;
+  if (!lesson || lesson.challenges.length === 0) return 0;
 
   const completedChallenges = lesson.challenges.filter(
     (challenge) => challenge.completed
