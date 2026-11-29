@@ -178,7 +178,7 @@ export const Quiz = ({
             setStatus("wrong");
 
             if (!response?.error) {
-              setHearts((prev) => Math.max(prev - 1, 0));
+              setHearts(response?.hearts ?? Math.max(hearts - 1, 0));
             }
           })
           .catch(() => toast.error("Something went wrong. Please try again."));
