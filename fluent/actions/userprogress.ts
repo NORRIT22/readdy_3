@@ -6,7 +6,7 @@ import db from "../db/drizzle";
 import { challengeProgress, challenges, userProgress } from "../db/schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { and, eq } from "drizzle-orm";
+import { and, eq, gte, gt, lt, sql } from "drizzle-orm";
 
 const pointsToRefill: number = 20;
 
@@ -109,15 +109,23 @@ export const reduceHearts = async (challengeId: number) => {
         return { error: "hearts"}
     }
 
-    await db.update(userProgress).set({
-        hearts: Math.max(currentUserProgress.hearts - 1, 0),
-    }).where(eq(userProgress.userId, userId)); 
+    const [updatedProgress] = await db.update(userProgress).set({
+        hearts: sql`${userProgress.hearts} - 1`,
+    }).where(and(
+        eq(userProgress.userId, userId),
+        gt(userProgress.hearts, 0),
+    )).returning({ hearts: userProgress.hearts });
+
+    if (!updatedProgress) {
+        return { error: "hearts" };
+    } 
 
     revalidatePath("/shop");
     revalidatePath("/learn");
     revalidatePath("/quest");
     revalidatePath("/leaderboard");
     revalidatePath(`/lesson/${lessonId}`);
+    return { hearts: updatedProgress.hearts };
 }
 
 export const refillHearts = async () => {
@@ -135,10 +143,18 @@ export const refillHearts = async () => {
         throw new Error("Not enough points");
     }
 
-    await db.update(userProgress).set({
-        hearts: currentUserProgress.hearts + 1,
-        points: currentUserProgress.points - pointsToRefill,
-    }).where(eq(userProgress.userId, currentUserProgress.userId));
+    const [updatedProgress] = await db.update(userProgress).set({
+        hearts: sql`${userProgress.hearts} + 1`,
+        points: sql`${userProgress.points} - ${pointsToRefill}`,
+    }).where(and(
+        eq(userProgress.userId, currentUserProgress.userId),
+        lt(userProgress.hearts, 5),
+        gte(userProgress.points, pointsToRefill),
+    )).returning({ hearts: userProgress.hearts, points: userProgress.points });
+
+    if (!updatedProgress) {
+        throw new Error("Not enough points or hearts are already full");
+    }
 
     revalidatePath("/shop");
     revalidatePath("/learn")
