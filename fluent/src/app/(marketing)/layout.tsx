@@ -1,20 +1,12 @@
-import Footer from "./footer";
 import { Header } from "./header";
 
-type Props = {
-    children: React.ReactNode;
-}
+type Props = { children: React.ReactNode };
 
-const MarketingLayout = ({children}: Props) => {
-  return (
-    <div className="min-h-screen flex flex-col bg-[#FDFDFD]">
-        <Header />
-        <main className="flex-1 flex flex-col items-center justify-center">
-            {children}
-        </main>
-        <Footer />
-    </div>
-  )
-}
+const MarketingLayout = ({ children }: Props) => (
+  <div className="min-h-screen bg-[#0B1222]">
+    <Header />
+    <main className="min-h-screen">{children}</main>
+  </div>
+);
 
-export default MarketingLayout
+export default MarketingLayout;
