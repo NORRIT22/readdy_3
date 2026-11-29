@@ -30,7 +30,7 @@ export const Header = () => {
               </Show>
               <Show when="signed-out">
                 <SignInButton mode="modal" forceRedirectUrl="/learn">
-                  <Button size="lg" variant="ghost">
+                  <Button size="lg" variant="ghost" className="text-foreground dark:text-foreground">
                     Login
                   </Button>
                 </SignInButton>
