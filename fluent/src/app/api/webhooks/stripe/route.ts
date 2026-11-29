@@ -20,16 +20,29 @@ const saveSubscription = async (
     throw new Error("Stripe subscription is missing its customer or price.");
   }
 
+  const resolvedUserId = userId ?? subscription.metadata?.userId;
+  const isInactive = [
+    "canceled",
+    "incomplete_expired",
+    "unpaid",
+    "paused",
+    "incomplete",
+  ].includes(subscription.status);
+
   const values = {
-    userId,
+    userId: resolvedUserId,
     stripeSubscriptionId: subscription.id,
     stripeCustomerId: customerId,
     stripePriceId: firstItem.price.id,
-    stripeCurrentPeriodEnd: new Date(firstItem.current_period_end * 1000),
+    // The app derives entitlement from this timestamp. Expire access immediately
+    // for statuses that must not retain paid access.
+    stripeCurrentPeriodEnd: isInactive
+      ? new Date(0)
+      : new Date(firstItem.current_period_end * 1000),
   };
 
-  if (userId) {
-    // Stripe may retry webhook delivery; upsert so checkout completion is idempotent.
+  if (resolvedUserId) {
+    // Stripe may retry webhook delivery; upsert makes repeated events safe.
     await db
       .insert(userSubscription)
       .values(values as typeof userSubscription.$inferInsert)
@@ -53,6 +66,9 @@ const saveSubscription = async (
     })
     .where(eq(userSubscription.stripeSubscriptionId, subscription.id));
 };
+
+const getInvoiceSubscriptionId = (invoice: Stripe.Invoice) =>
+  getId(invoice.parent?.subscription_details?.subscription);
 
 export async function POST(req: Request) {
   if (!process.env.STRIPE_API_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -99,12 +115,27 @@ export async function POST(req: Request) {
       await saveSubscription(subscription, userId);
     }
 
-    if (event.type === "invoice.payment_succeeded") {
-      // Subscription invoices reference their subscription through parent.subscription_details.
+    if (
+      event.type === "customer.subscription.created" ||
+      event.type === "customer.subscription.updated"
+    ) {
+      // Fetch the latest state rather than trusting a potentially out-of-order snapshot.
+      const eventSubscription = event.data.object as Stripe.Subscription;
+      const subscription = await stripe.subscriptions.retrieve(eventSubscription.id);
+      await saveSubscription(subscription);
+    }
+
+    if (event.type === "customer.subscription.deleted") {
+      // The deleted event contains the final canceled subscription state.
+      await saveSubscription(event.data.object as Stripe.Subscription);
+    }
+
+    if (
+      event.type === "invoice.payment_succeeded" ||
+      event.type === "invoice.payment_failed"
+    ) {
       const invoice = event.data.object as Stripe.Invoice;
-      const subscriptionRef =
-        invoice.parent?.subscription_details?.subscription;
-      const subscriptionId = getId(subscriptionRef);
+      const subscriptionId = getInvoiceSubscriptionId(invoice);
 
       // Ignore invoices that are not associated with a subscription.
       if (!subscriptionId) {
@@ -112,10 +143,7 @@ export async function POST(req: Request) {
       }
 
       const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-      const userId =
-        invoice.parent?.subscription_details?.metadata?.userId ?? undefined;
-
-      await saveSubscription(subscription, userId);
+      await saveSubscription(subscription);
     }
   } catch (error) {
     // Return a non-2xx response for transient processing failures so Stripe retries.
