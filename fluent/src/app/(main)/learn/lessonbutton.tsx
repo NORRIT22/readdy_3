@@ -56,7 +56,7 @@ export const LessonButton = ({ id, index, totalCount, locked, current, percentag
             </div>
             <CircularProgressbarWithChildren value={Number.isNaN(percentage) ? 0 : percentage} styles={{
               path: {
-                stroke: "#4ade80",
+                stroke: "#7657E8",
               }, trail: {
                 stroke: "#e5e7eb",
               },
