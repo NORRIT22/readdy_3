@@ -1,12 +1,12 @@
 import { Loader } from "lucide-react"
 import Image from "next/image"
-import { 
-  ClerkLoaded, 
-  ClerkLoading, 
-  SignedIn, 
-  SignedOut, 
+import {
+  ClerkLoaded,
+  ClerkLoading,
+  SignedIn,
+  SignedOut,
   SignInButton,
-  UserButton, 
+  UserButton,
 } from "@clerk/nextjs"
 import { Button } from "@/components/ui/button"
 
@@ -24,13 +24,13 @@ export const Header = () => {
           </ClerkLoading>
           <ClerkLoaded>
             <SignedIn>
-                <UserButton afterSignOutUrl="/" />
+              <UserButton />
             </SignedIn>
             <SignedOut>
               <SignInButton mode="modal" forceRedirectUrl="/learn">
-                  <Button size="lg" variant="ghost">
-                    Login
-                  </Button>
+                <Button size="lg" variant="ghost">
+                  Login
+                </Button>
               </SignInButton>
             </SignedOut>
           </ClerkLoaded>
