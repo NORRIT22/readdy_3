@@ -66,7 +66,7 @@ const QuestPage = async () => {
                     <Progress value={progress} className="h-3" />
                   </div>
                   {completed && (
-                    <CheckCircle2 className="h-6 w-6 shrink-0 text-green-600" aria-label="Completed" />
+                    <CheckCircle2 className="h-6 w-6 shrink-0 text-[#7657E8]" aria-label="Completed" />
                   )}
                 </li>
               );
