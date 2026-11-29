@@ -66,7 +66,7 @@ export const upsertChallengeProgress = async (challengeId: number) => {
 
     revalidatePath("/learn");
     revalidatePath("/lesson");
-    revalidatePath("/quests");
+    revalidatePath("/quest");
     revalidatePath("/leaderboard");
     revalidatePath(`/lesson/${lessonId}`);
     return;
@@ -86,7 +86,7 @@ export const upsertChallengeProgress = async (challengeId: number) => {
     .where(eq(userProgress.userId, userId));
   revalidatePath("/learn");
   revalidatePath("/lesson");
-  revalidatePath("/quests");
+  revalidatePath("/quest");
   revalidatePath("/leaderboard");
   revalidatePath(`/lesson/${lessonId}`);
 };
