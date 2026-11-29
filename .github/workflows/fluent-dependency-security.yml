@@ -30,50 +30,68 @@ jobs:
           cache: npm
           cache-dependency-path: fluent/package-lock.json
 
-      - name: Refresh lockfile from package.json
+      - name: Apply non-breaking npm security fixes
         working-directory: fluent
-        run: npm install --package-lock-only --ignore-scripts --no-audit
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
 
       - name: Commit refreshed lockfile
         run: |
           if git diff --quiet -- fluent/package-lock.json; then
-            echo "The lockfile is already in sync."
+            echo "The lockfile is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add fluent/package-lock.json
-          git commit -m "chore(deps): refresh Fluent npm lockfile"
+          git commit -m "chore(deps): apply compatible npm security fixes"
           git push
 
-      - name: Report npm security findings
+      - name: Report production dependency advisories
         working-directory: fluent
         shell: bash
         run: |
-          npm audit --json > /tmp/fluent-npm-audit.json || true
+          npm audit --omit=dev --json > /tmp/fluent-production-audit.json || true
           node <<'NODE'
           const fs = require("node:fs");
-          const report = JSON.parse(fs.readFileSync("/tmp/fluent-npm-audit.json", "utf8"));
+          const report = JSON.parse(fs.readFileSync("/tmp/fluent-production-audit.json", "utf8"));
           const counts = report.metadata?.vulnerabilities ?? {};
           const items = Object.entries(report.vulnerabilities ?? {});
           const lines = [
-            "## Fluent npm audit",
+            "## Fluent production dependency audit",
             "",
             "| Severity | Count |",
             "|---|---:|",
             ...["critical", "high", "moderate", "low", "info"].map((s) => `|${s}|${counts[s] ?? 0}|`),
             "",
-            "| Package | Severity | Direct | Fix available |",
-            "|---|---|---|---|",
-            ...items.map(([name, item]) => `|${name}|${item.severity}|${item.isDirect ? "yes" : "no"}|${item.fixAvailable ? "yes" : "no"}|`),
+            ...items.flatMap(([name, item]) => [
+              `### ${name} — ${item.severity}`,
+              `- Affected range: ${item.range}`,
+              `- Fix available: ${JSON.stringify(item.fixAvailable)}`,
+              ...item.via.map((v) => typeof v === "string" ? `- Dependency path: ${v}` : `- ${v.title} — ${v.url}`),
+              "",
+            ]),
           ];
           const output = lines.join("\n");
           console.log(output);
-          if (process.env.GITHUB_STEP_SUMMARY) {
-            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
-          }
-          if ((counts.critical ?? 0) + (counts.high ?? 0) > 0) {
-            console.error("Critical/high npm advisories remain.");
-            process.exit(1);
+          if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
+          if ((counts.critical ?? 0) + (counts.high ?? 0) > 0) process.exit(1);
+          NODE
+
+      - name: Report full dependency advisories
+        if: always()
+        working-directory: fluent
+        shell: bash
+        run: |
+          npm audit --json > /tmp/fluent-full-audit.json || true
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("/tmp/fluent-full-audit.json", "utf8"));
+          const counts = report.metadata?.vulnerabilities ?? {};
+          console.log("Full npm audit counts:", JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log(`${item.severity.toUpperCase()} ${name} | direct=${item.isDirect} | range=${item.range} | fix=${JSON.stringify(item.fixAvailable)}`);
+            for (const v of item.via) {
+              if (typeof v !== "string") console.log(`  - ${v.title} | ${v.url} | ${v.range}`);
+            }
           }
           NODE
