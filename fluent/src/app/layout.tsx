@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ExitModal } from "@/components/modals/exitmodal";
 import { HeartsModal } from "@/components/modals/heartsmodal";
 import { PracticeModal } from "@/components/modals/practicemodal";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const font = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -33,13 +34,15 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body className={`${font.className} ${font.variable} antialiased`}>
-          <Toaster />
-          <ExitModal />
-          <HeartsModal />
-          <PracticeModal />
-          {children}
+          <ThemeProvider>
+            <Toaster />
+            <ExitModal />
+            <HeartsModal />
+            <PracticeModal />
+            {children}
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>
