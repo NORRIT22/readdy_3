@@ -22,7 +22,7 @@ export default function Home() {
       <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-y-6 w-full max-w-sm">
         
         <h1 className="text-xl lg:text-3xl font-bold text-neutral-600">
-          Learn, practice and master new languages with Fluent.
+          Learn, practice and master new languages with Readdy.
         </h1>
 
         <div className="flex flex-col items-center gap-y-3 max-w-[330px] w-full">
