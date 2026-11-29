@@ -6,24 +6,26 @@ import Link from "next/link";
 import Image from "next/image";
 
 type Props = {
-    label: string,
-    imgSrc: string,
-    href: string,
+  label: string;
+  imgSrc: string;
+  href: string;
 };
 
 export const SidebarItems = ({ label, imgSrc, href }: Props) => {
-    const pathName = usePathname();
-    const active = pathName === href;
-    return (
-        <Button 
-        variant={active ? "sidebarOutline" : "sidebar"}
-        className="justify-start h-12"
-        asChild
-        >
-            <Link href={href}>
-            <Image src={imgSrc} alt={label} width={50} height={55}/>
-                {label}
-            </Link>
-        </Button>
-    )
-}
+  const pathName = usePathname();
+  const active = pathName === href || pathName.startsWith(`${href}/`);
+
+  return (
+    <Button
+      variant={active ? "sidebarOutline" : "sidebar"}
+      className="h-12 w-full justify-start rounded-xl px-3 text-[13px] font-bold normal-case tracking-normal"
+      asChild
+    >
+      <Link href={href} aria-current={active ? "page" : undefined}>
+        <Image src={imgSrc} alt="" aria-hidden width={24} height={24} className="mr-1 h-6 w-6 object-contain" />
+        {label}
+        {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#8fbd45]" />}
+      </Link>
+    </Button>
+  );
+};
