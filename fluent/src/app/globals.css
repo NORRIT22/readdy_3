@@ -137,3 +137,28 @@ body,
     color: #080e21;
   }
 }
+
+/* Dark-mode fallbacks for legacy utility classes used by the existing screens. */
+.dark :is(.text-neutral-950, .text-neutral-900, .text-neutral-800, .text-neutral-700, .text-gray-900, .text-gray-800, .text-gray-700) {
+  color: var(--foreground) !important;
+}
+
+.dark :is(.text-neutral-600, .text-neutral-500, .text-gray-600, .text-gray-500, .text-slate-500) {
+  color: var(--muted-foreground) !important;
+}
+
+.dark .bg-white {
+  background-color: var(--card) !important;
+}
+
+.dark :is(.bg-gray-50, .bg-neutral-50, .bg-slate-50) {
+  background-color: var(--background) !important;
+}
+
+.dark :is(.bg-gray-100, .bg-neutral-100, .bg-slate-100) {
+  background-color: var(--muted) !important;
+}
+
+.dark :is(.border-gray-100, .border-gray-200, .border-neutral-100, .border-neutral-200, .border-slate-200) {
+  border-color: var(--border) !important;
+}
