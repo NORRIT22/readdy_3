@@ -1,5 +1,5 @@
 import { Progress } from "@/components/ui/progress";
-import { InfinityIcon, Moon, Sun, X } from "lucide-react";
+import { InfinityIcon, X } from "lucide-react";
 import Image from "next/image";
 import { useExitModal } from "../../../store/useexitmodal";
 import { ThemeToggle } from "@/components/theme-toggle";
