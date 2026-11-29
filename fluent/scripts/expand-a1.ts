@@ -175,23 +175,23 @@ const lessons: Record<string, readonly Exercise[]> = {
   ],
   "Demander son chemin": [
     {
-      question: "Que signifie « tout droit » ?",
-      options: ["Tout droit", "À gauche", "À droite"],
+      question: "Que signifie « tout droit » dans une indication de direction ?",
+      options: ["Continuer sans tourner", "Tourner à gauche", "Tourner à droite"],
       correctIndex: 0,
     },
     {
-      question: "Que signifie « à gauche » ?",
-      options: ["À gauche", "À droite", "Tout droit"],
+      question: "Pour aller à gauche, il faut…",
+      options: ["Tourner à gauche", "Tourner à droite", "Continuer tout droit"],
       correctIndex: 0,
     },
     {
-      question: "Complétez : La poste est ___ de la banque.",
-      options: ["près", "loin", "derrière de"],
+      question: "Que veut dire « près de » ?",
+      options: ["À une petite distance de", "Très loin de", "À l'intérieur de"],
       correctIndex: 0,
     },
     {
-      question: "Que signifie « Tournez à droite » ?",
-      options: ["Turn right", "Turn left", "Go straight ahead"],
+      question: "Quelle instruction indique de tourner à droite ?",
+      options: ["Tournez à droite", "Tournez à gauche", "Continuez tout droit"],
       correctIndex: 0,
     },
   ],
