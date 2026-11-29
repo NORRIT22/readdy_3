@@ -223,28 +223,47 @@ async function main() {
         .limit(1);
 
       // Use the question as a stable idempotency key so the script is safe to rerun.
-      if (existing) continue;
+      let challengeId = existing?.id;
 
-      const [challenge] = await db
-        .insert(schema.challenges)
-        .values({
-          lessonId: lesson.id,
-          type: "SELECT",
-          question: exercise.question,
-          order: index + 2,
-        })
-        .returning({ id: schema.challenges.id });
+      if (!challengeId) {
+        const [challenge] = await db
+          .insert(schema.challenges)
+          .values({
+            lessonId: lesson.id,
+            type: "SELECT",
+            question: exercise.question,
+            order: index + 2,
+          })
+          .returning({ id: schema.challenges.id });
 
-      await db.insert(schema.challengeOptions).values(
-        exercise.options.map((text, optionIndex) => ({
-          challengeId: challenge.id,
-          text,
-          correct: optionIndex === exercise.correctIndex,
-        })),
-      );
+        challengeId = challenge.id;
+        insertedChallenges += 1;
+      }
 
-      insertedChallenges += 1;
-      insertedOptions += exercise.options.length;
+      // Complete missing options and correct flags if a previous run stopped midway.
+      const existingOptions = await db
+        .select()
+        .from(schema.challengeOptions)
+        .where(eq(schema.challengeOptions.challengeId, challengeId));
+
+      for (const [optionIndex, text] of exercise.options.entries()) {
+        const shouldBeCorrect = optionIndex === exercise.correctIndex;
+        const existingOption = existingOptions.find((option) => option.text === text);
+
+        if (!existingOption) {
+          await db.insert(schema.challengeOptions).values({
+            challengeId,
+            text,
+            correct: shouldBeCorrect,
+          });
+          insertedOptions += 1;
+        } else if (existingOption.correct !== shouldBeCorrect) {
+          await db
+            .update(schema.challengeOptions)
+            .set({ correct: shouldBeCorrect })
+            .where(eq(schema.challengeOptions.id, existingOption.id));
+        }
+      }
     }
   }
 
