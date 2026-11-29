@@ -3,8 +3,7 @@ import Image from "next/image"
 import {
   ClerkLoaded,
   ClerkLoading,
-  SignedIn,
-  SignedOut,
+  Show,
   SignInButton,
   UserButton,
 } from "@clerk/nextjs"
@@ -23,16 +22,16 @@ export const Header = () => {
             <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
           </ClerkLoading>
           <ClerkLoaded>
-            <SignedIn>
+            <Show when="signed-in">
               <UserButton />
-            </SignedIn>
-            <SignedOut>
+            </Show>
+            <Show when="signed-out">
               <SignInButton mode="modal" forceRedirectUrl="/learn">
                 <Button size="lg" variant="ghost">
                   Login
                 </Button>
               </SignInButton>
-            </SignedOut>
+            </Show>
           </ClerkLoaded>
         </div>
       </header>
