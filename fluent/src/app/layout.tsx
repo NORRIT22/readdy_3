@@ -15,11 +15,11 @@ const font = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Fluent — Learn. Think. Communicate.",
-    template: "%s | Fluent",
+    default: "Readdy — Make every day a step forward.",
+    template: "%s | Readdy",
   },
-  description: "Build real-world language skills with focused lessons, daily practice, and measurable progress.",
-  applicationName: "Fluent",
+  description: "Build language skills through focused lessons, daily practice, and meaningful progress.",
+  applicationName: "Readdy",
   icons: {
     icon: "/logo.svg",
     apple: "/logo.svg",
