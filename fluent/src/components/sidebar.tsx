@@ -25,15 +25,15 @@ export const Sidebar = async ({ className }: Props) => {
         className,
       )}
     >
-      <Link href="/learn" aria-label="Fluent home">
+      <Link href="/learn" aria-label="Readdy home">
         <div className="pt-7 pl-2 pb-8 flex items-center gap-x-3">
-          <Image src="/logo.svg" width={46} height={46} alt="Fluent" priority />
+          <Image src="/logo.svg" width={46} height={46} alt="Readdy" priority />
           <div className="flex flex-col leading-none">
-            <span className="text-[25px] tracking-[-0.07em] font-extrabold text-[#080E21] dark:text-white">
-              fluent<span className="text-[#8fbd45]">.</span>
+            <span className="text-[25px] tracking-[-0.075em] font-extrabold text-[#080E21] dark:text-white">
+              readdy<span className="text-[#8fbd45]">.</span>
             </span>
-            <span className="mt-1 text-[9px] font-bold tracking-[0.19em] uppercase text-muted-foreground">
-              Learn without limits
+            <span className="mt-1 text-[9px] font-bold tracking-[0.16em] uppercase text-muted-foreground">
+              Learn something every day
             </span>
           </div>
           {!!userSubscription?.isActive && (
