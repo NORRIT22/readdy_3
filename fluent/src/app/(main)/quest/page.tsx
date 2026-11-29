@@ -1,17 +1,13 @@
 import { StickyWrapper } from "@/components/stickywrapper";
 import { UserProgress } from "@/components/userprogress";
-import {
-  getTopUsers,
-  getUserProgress,
-  getUserSubscription,
-} from "../../../../db/queries";
+import { getUserProgress, getUserSubscription } from "../../../../db/queries";
 import { redirect } from "next/navigation";
 import FeedWrapper from "@/components/feedwrapper";
 import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
 import { Promo } from "../learn/promo";
 import { quests } from "../../../../constants/constant";
-import { Quests } from "@/components/quests";
+import { CheckCircle2 } from "lucide-react";
 
 const QuestPage = async () => {
   const userProgressData = getUserProgress();
@@ -34,39 +30,45 @@ const QuestPage = async () => {
           points={userProgress.points}
           hasActiveSubscription={!!userSubscription?.isActive}
         />
-        {!!!userSubscription?.isActive && <Promo />}
+        {!userSubscription?.isActive && <Promo />}
       </StickyWrapper>
       <FeedWrapper>
         <div className="w-full flex flex-col items-center">
           <Image src="/quest.svg" alt="Quest" width={90} height={90} />
           <h1 className="text-center font-bold text-neutral-800 text-2xl mt-4">
-            Quest
+            Quests
           </h1>
           <p className="text-muted-foreground text-center mb-6">
-            Complete quests by earning points
+            Earn experience points and complete milestones.
           </p>
           <ul className="w-full">
-            {quests.map((item, idx) => {
-              const progress = (userProgress.points / item.value) * 100;
+            {quests.map((item) => {
+              const progress = Math.min(
+                100,
+                Math.max(0, (userProgress.points / item.value) * 100)
+              );
+              const earned = Math.min(userProgress.points, item.value);
+              const completed = userProgress.points >= item.value;
 
               return (
-                <div
-                  key={idx}
-                  className="flex items-center w-full p-4 mb-5 border-2 rounded-xl"
+                <li
+                  key={item.value}
+                  className="mb-5 flex w-full items-center gap-4 rounded-xl border-2 p-4"
                 >
-                  <Image
-                    src="/points.svg"
-                    alt="Points"
-                    width={32}
-                    height={32}
-                  />
-                  <div className="flex flex-col gap-y-2 w-full">
-                    <p className="text-neutral-700 font-semibold">
-                      {item.title}
-                    </p>
+                  <Image src="/points.svg" alt="" width={32} height={32} />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-semibold text-neutral-700">{item.title}</p>
+                      <span className="shrink-0 text-sm text-muted-foreground">
+                        {earned}/{item.value} XP
+                      </span>
+                    </div>
+                    <Progress value={progress} className="h-3" />
                   </div>
-                  <Progress value={progress} className="h-3" />
-                </div>
+                  {completed && (
+                    <CheckCircle2 className="h-6 w-6 shrink-0 text-green-600" aria-label="Completed" />
+                  )}
+                </li>
               );
             })}
           </ul>
