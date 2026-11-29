@@ -42,7 +42,7 @@ export const Items = ({ hearts, points, hasActiveSUbscription }: Props) => {
   return (
     <ul className="w-full">
       <div className="flex items-center w-full p-4 gap-x-4 border-t-2">
-        <Image src="hearts.svg" alt="hearts" width={40} height={40} />
+        <Image src="/hearts.svg" alt="hearts" width={40} height={40} />
         <div className="flex-1">
           <p className="text-neutral-700 text-base lg:text-xl font-bold">
             Refill hearts
