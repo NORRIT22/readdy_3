@@ -3,7 +3,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { getUserProgress, getUserSubscription } from "../db/queries";
 import db from "../db/drizzle";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql, lt } from "drizzle-orm";
 import { challengeProgress, challenges, userProgress } from "../db/schema";
 import { revalidatePath } from "next/cache";
 
@@ -72,10 +72,8 @@ export const upsertChallengeProgress = async (challengeId: number) => {
     if (currentUserProgress.hearts < 5) {
       await db
         .update(userProgress)
-        .set({
-          hearts: Math.min(currentUserProgress.hearts + 1, 5),
-        })
-        .where(eq(userProgress.userId, userId));
+        .set({ hearts: sql`${userProgress.hearts} + 1` })
+        .where(and(eq(userProgress.userId, userId), lt(userProgress.hearts, 5)));
     }
 
     revalidatePath("/shop");
@@ -87,17 +85,20 @@ export const upsertChallengeProgress = async (challengeId: number) => {
     return { practice: true };
   }
 
-  await db.insert(challengeProgress).values({
+  const insertedProgress = await db.insert(challengeProgress).values({
     challengeId,
     userId,
     completed: true,
-  });
+  }).onConflictDoNothing().returning({ id: challengeProgress.id });
+
+  // Award XP only to the request that creates the unique progress row.
+  if (insertedProgress.length === 0) {
+    return { practice: true, duplicate: true };
+  }
 
   await db
     .update(userProgress)
-    .set({
-      points: currentUserProgress.points + 10,
-    })
+    .set({ points: sql`${userProgress.points} + 10` })
     .where(eq(userProgress.userId, userId));
   revalidatePath("/learn");
   revalidatePath("/lesson");
