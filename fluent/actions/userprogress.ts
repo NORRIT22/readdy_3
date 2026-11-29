@@ -63,12 +63,27 @@ export const reduceHearts = async (challengeId: number) => {
     const currentUserProgress = await getUserProgress();
     const userSubscription = await getUserSubscription();
 
+    if(!currentUserProgress) {
+        throw new Error("User progress not found");
+    }
+
     const challenge = await db.query.challenges.findFirst({
         where: eq(challenges.id, challengeId),
+        with: {
+            lesson: {
+                with: {
+                    unit: true,
+                },
+            },
+        },
     });
 
     if(!challenge) {
         throw new Error("Challenge not found");
+    }
+
+    if(challenge.lesson.unit.courseId !== currentUserProgress.activeCourseId) {
+        throw new Error("Challenge does not belong to the active course");
     }
 
     const lessonId = challenge.lessonId;
@@ -84,10 +99,6 @@ export const reduceHearts = async (challengeId: number) => {
 
     if(isPractice){
         return {error: "Practice"};
-    }
-
-    if(!currentUserProgress){
-        throw new Error("User progress not found");
     }
 
     if(userSubscription?.isActive){
