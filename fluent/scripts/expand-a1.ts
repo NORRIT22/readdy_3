@@ -43,7 +43,7 @@ const lessons: Record<string, readonly Exercise[]> = {
   ],
   "Se présenter": [
     {
-      question: "Complétez : Je m'___ Taha.",
+      question: "Complétez : Je m’___ Taha.",
       options: ["appelle", "appelles", "appellent"],
       correctIndex: 0,
     },
@@ -58,7 +58,7 @@ const lessons: Record<string, readonly Exercise[]> = {
       correctIndex: 0,
     },
     {
-      question: "Complétez : J'___ vingt et un ans.",
+      question: "Complétez : J’___ vingt et un ans.",
       options: ["ai", "as", "a"],
       correctIndex: 0,
     },
@@ -75,7 +75,7 @@ const lessons: Record<string, readonly Exercise[]> = {
       correctIndex: 0,
     },
     {
-      question: "Complétez : Il ___ à l'école.",
+      question: "Complétez : Il ___ à l’école.",
       options: ["va", "vont", "allons"],
       correctIndex: 0,
     },
@@ -92,12 +92,12 @@ const lessons: Record<string, readonly Exercise[]> = {
       correctIndex: 0,
     },
     {
-      question: "Comment dit-on « 15 h 00 » à l'oral ?",
+      question: "Comment dit-on « 15 h 00 » à l’oral ?",
       options: ["Trois heures du matin", "Trois heures de l'après-midi", "Cinq heures de l'après-midi"],
       correctIndex: 1,
     },
     {
-      question: "Quelle expression sert à demander l'heure ?",
+      question: "Quelle expression sert à demander l’heure ?",
       options: ["Quelle heure est-il ?", "Quel âge as-tu ?", "Où habites-tu ?"],
       correctIndex: 0,
     },
@@ -119,7 +119,7 @@ const lessons: Record<string, readonly Exercise[]> = {
       correctIndex: 0,
     },
     {
-      question: "L'expression « mes parents » désigne…",
+      question: "L’expression « mes parents » désigne…",
       options: ["ma mère et mon père", "mes frères", "mes enfants"],
       correctIndex: 0,
     },
@@ -168,7 +168,7 @@ const lessons: Record<string, readonly Exercise[]> = {
       correctIndex: 0,
     },
     {
-      question: "Où va-t-on pour consulter un médecin à l'hôpital ?",
+      question: "Où va-t-on pour consulter un médecin à l’hôpital ?",
       options: ["À l'hôpital", "Au musée", "Au marché"],
       correctIndex: 0,
     },
