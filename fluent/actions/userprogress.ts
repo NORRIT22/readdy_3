@@ -104,7 +104,7 @@ export const reduceHearts = async (challengeId: number) => {
 
     revalidatePath("/shop");
     revalidatePath("/learn");
-    revalidatePath("/quests");
+    revalidatePath("/quest");
     revalidatePath("/leaderboard");
     revalidatePath(`/lesson/${lessonId}`);
 }
@@ -131,7 +131,7 @@ export const refillHearts = async () => {
 
     revalidatePath("/shop");
     revalidatePath("/learn")
-    revalidatePath("/quests")
+    revalidatePath("/quest")
     revalidatePath("/leaderboard")
     revalidatePath("/lesson")
 }
