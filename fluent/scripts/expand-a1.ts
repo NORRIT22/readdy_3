@@ -197,7 +197,174 @@ const lessons: Record<string, readonly Exercise[]> = {
   ],
 };
 
+
+const extraExercises: Record<string, readonly Exercise[]> = {
+  "Bonjour et au revoir": [
+    { question: "Que dit-on en quittant quelqu’un ?", options: ["Au revoir", "Bienvenue", "Bonsoir"], correctIndex: 0 },
+    { question: "Quelle formule souhaite une bonne journée ?", options: ["Bonne journée", "Bonne nuit", "À bientôt hier"], correctIndex: 0 },
+    { question: "Quelle salutation est familière ?", options: ["Coucou", "Bonsoir madame", "Enchanté"], correctIndex: 0 },
+  ],
+  "Se présenter": [
+    { question: "Complétez : Nous ___ algériens.", options: ["sommes", "êtes", "sont"], correctIndex: 0 },
+    { question: "Elle habite ___ Laghouat.", options: ["à", "en", "au"], correctIndex: 0 },
+    { question: "Quelle réponse convient à « Enchanté » ?", options: ["Enchanté(e)", "De rien", "Bonne nuit"], correctIndex: 0 },
+  ],
+  "Les verbes essentiels": [
+    { question: "Ils ___ leurs devoirs.", options: ["font", "fait", "faisons"], correctIndex: 0 },
+    { question: "Je ___ à l'université.", options: ["vais", "va", "allons"], correctIndex: 0 },
+    { question: "Tu ___ un stylo.", options: ["as", "a", "avons"], correctIndex: 0 },
+  ],
+  "L'heure et les jours": [
+    { question: "Quel jour vient après vendredi ?", options: ["Samedi", "Jeudi", "Dimanche"], correctIndex: 0 },
+    { question: "Quel mois vient avant septembre ?", options: ["Août", "Octobre", "Juillet"], correctIndex: 0 },
+    { question: "« Il est midi » signifie…", options: ["12 h 00", "00 h 00", "14 h 00"], correctIndex: 0 },
+  ],
+  "La famille": [
+    { question: "Le fils de ma sœur est…", options: ["mon neveu", "mon oncle", "mon grand-père"], correctIndex: 0 },
+    { question: "Les parents de mes parents sont…", options: ["mes grands-parents", "mes cousins", "mes petits-enfants"], correctIndex: 0 },
+    { question: "Le mari de ma tante est…", options: ["mon oncle", "mon frère", "mon neveu"], correctIndex: 0 },
+  ],
+  "Décrire une personne": [
+    { question: "Elles sont…", options: ["intelligentes", "intelligent", "intelligents"], correctIndex: 0 },
+    { question: "Le pluriel de « un œil bleu » est…", options: ["des yeux bleus", "des œils bleu", "des yeux bleue"], correctIndex: 0 },
+    { question: "« Il est sympathique » décrit…", options: ["son caractère", "son adresse", "son âge exact"], correctIndex: 0 },
+  ],
+  "Les lieux de la ville": [
+    { question: "Où envoie-t-on une lettre ?", options: ["À la poste", "À la piscine", "À la boucherie"], correctIndex: 0 },
+    { question: "Où peut-on voir un film ?", options: ["Au cinéma", "À la mairie", "À la pharmacie"], correctIndex: 0 },
+    { question: "Où achète-t-on de la viande ?", options: ["À la boucherie", "À la librairie", "À la banque"], correctIndex: 0 },
+  ],
+  "Demander son chemin": [
+    { question: "Que signifie « en face de » ?", options: ["De l'autre côté, devant", "Très loin de", "À l'intérieur de"], correctIndex: 0 },
+    { question: "La banque est ___ du café.", options: ["à côté", "parce que", "demain"], correctIndex: 0 },
+    { question: "Quelle formule demande poliment une direction ?", options: ["Pourriez-vous m'indiquer… ?", "Tu me dis vite !", "Où toi aller ?"], correctIndex: 0 },
+  ],
+};
+
+const newUnits = [
+  { title: "Les aliments et les repas", description: "Nommer les aliments, commander et parler de ses goûts.", lessons: [
+    { title: "Les aliments", exercises: [
+      { question: "Quel aliment est un fruit ?", options: ["Une pomme", "Une carotte", "Du pain"], correctIndex: 0 },
+      { question: "Quel aliment vient du lait ?", options: ["Le fromage", "Le riz", "Le poulet"], correctIndex: 0 },
+      { question: "Je mange ___ orange.", options: ["une", "un", "des"], correctIndex: 0 },
+      { question: "Quel mot désigne un légume ?", options: ["Une tomate", "Une poire", "Un raisin"], correctIndex: 0 },
+      { question: "Le contraire de « chaud » est…", options: ["froid", "sucré", "salé"], correctIndex: 0 },
+    ]},
+    { title: "Au restaurant", exercises: [
+      { question: "Quelle formule commande poliment ?", options: ["Je voudrais un café, s'il vous plaît.", "Donne café !", "Café moi."], correctIndex: 0 },
+      { question: "Que demande le serveur ?", options: ["Vous désirez ?", "Vous habitez ?", "Vous travaillez ?"], correctIndex: 0 },
+      { question: "L'addition au restaurant est…", options: ["La note à payer", "Le menu du jour", "La réservation"], correctIndex: 0 },
+      { question: "Je prends ___ soupe.", options: ["une", "un", "des"], correctIndex: 0 },
+      { question: "Quelle réponse convient à « Bon appétit ! » ?", options: ["Merci !", "Pardon !", "Bonne nuit !"], correctIndex: 0 },
+    ]},
+    { title: "Les goûts et les préférences", exercises: [
+      { question: "J'___ le chocolat.", options: ["aime", "aimes", "aiment"], correctIndex: 0 },
+      { question: "Quelle expression indique une préférence ?", options: ["Je préfère le thé.", "Je ferme la porte.", "Je cherche la gare."], correctIndex: 0 },
+      { question: "Nous ___ les légumes.", options: ["aimons", "aimez", "aiment"], correctIndex: 0 },
+      { question: "« Je n'aime pas le café » exprime…", options: ["une aversion", "une obligation", "une direction"], correctIndex: 0 },
+      { question: "Quelle question demande une préférence ?", options: ["Tu préfères le thé ou le café ?", "Quelle heure est-il ?", "Où est la gare ?"], correctIndex: 0 },
+    ]},
+  ]},
+  { title: "La maison et le logement", description: "Décrire son logement, les pièces et les objets.", lessons: [
+    { title: "Les pièces de la maison", exercises: [
+      { question: "Où prépare-t-on les repas ?", options: ["Dans la cuisine", "Dans la chambre", "Dans le garage"], correctIndex: 0 },
+      { question: "Où dort-on généralement ?", options: ["Dans la chambre", "Dans le salon", "Dans l'entrée"], correctIndex: 0 },
+      { question: "Où prend-on une douche ?", options: ["Dans la salle de bains", "Dans le bureau", "Dans le jardin"], correctIndex: 0 },
+      { question: "Le salon est une pièce où l'on…", options: ["se détend", "cuisine toujours", "se gare"], correctIndex: 0 },
+      { question: "Quel mot désigne l'entrée d'une maison ?", options: ["Le couloir", "Le plafond", "Le toit"], correctIndex: 0 },
+    ]},
+    { title: "Les meubles et les objets", exercises: [
+      { question: "Sur quoi s'assoit-on ?", options: ["Une chaise", "Une armoire", "Un tapis"], correctIndex: 0 },
+      { question: "Où range-t-on les vêtements ?", options: ["Dans une armoire", "Dans un four", "Dans un évier"], correctIndex: 0 },
+      { question: "Quel objet sert à éclairer une pièce ?", options: ["Une lampe", "Une assiette", "Une couverture"], correctIndex: 0 },
+      { question: "Le livre est ___ la table.", options: ["sur", "avec", "depuis"], correctIndex: 0 },
+      { question: "Quel meuble trouve-t-on souvent dans une chambre ?", options: ["Un lit", "Un réfrigérateur", "Un lavabo"], correctIndex: 0 },
+    ]},
+    { title: "Décrire son logement", exercises: [
+      { question: "Mon appartement ___ grand.", options: ["est", "sont", "sommes"], correctIndex: 0 },
+      { question: "Quel adjectif décrit un logement avec beaucoup de lumière ?", options: ["lumineux", "bruyant", "étroit"], correctIndex: 0 },
+      { question: "Il y ___ deux chambres.", options: ["a", "est", "ont"], correctIndex: 0 },
+      { question: "Le contraire de « spacieux » est…", options: ["étroit", "vaste", "grand"], correctIndex: 0 },
+      { question: "Quelle phrase est correcte ?", options: ["Elle possède un jardin.", "Elle possèdent un jardin.", "Elle possédons un jardin."], correctIndex: 0 },
+    ]},
+  ]},
+  { title: "Les achats et les vêtements", description: "Faire des achats, demander un prix et choisir des vêtements.", lessons: [
+    { title: "Les vêtements", exercises: [
+      { question: "Que porte-t-on aux pieds ?", options: ["Des chaussures", "Une chemise", "Un manteau"], correctIndex: 0 },
+      { question: "Quel vêtement porte-t-on généralement en hiver ?", options: ["Un manteau", "Un maillot de bain", "Un short"], correctIndex: 0 },
+      { question: "Elle porte ___ robe rouge.", options: ["une", "un", "des"], correctIndex: 0 },
+      { question: "Quel vêtement couvre le haut du corps ?", options: ["Une chemise", "Une jupe", "Des chaussettes"], correctIndex: 0 },
+      { question: "Le contraire de « propre » est…", options: ["sale", "neuf", "joli"], correctIndex: 0 },
+    ]},
+    { title: "Au magasin", exercises: [
+      { question: "Quelle question permet de connaître le prix ?", options: ["Combien ça coûte ?", "Où habitez-vous ?", "Quelle heure est-il ?"], correctIndex: 0 },
+      { question: "Que signifie « essayer un vêtement » ?", options: ["Le mettre pour vérifier la taille", "Le laver", "Le vendre"], correctIndex: 0 },
+      { question: "Où paie-t-on ses achats ?", options: ["À la caisse", "À l'entrée", "Au vestiaire"], correctIndex: 0 },
+      { question: "Quelle formule demande une autre taille ?", options: ["Vous avez cette taille en plus grand ?", "Vous avez quel âge ?", "Vous allez où ?"], correctIndex: 0 },
+      { question: "« C'est en promotion » signifie…", options: ["Le prix est réduit", "Le produit est interdit", "Le magasin est fermé"], correctIndex: 0 },
+    ]},
+    { title: "Les couleurs et les tailles", exercises: [
+      { question: "Quelle couleur obtient-on avec le bleu et le jaune ?", options: ["Vert", "Violet", "Orange"], correctIndex: 0 },
+      { question: "Quel est le féminin de « blanc » ?", options: ["blanche", "blanc", "blancs"], correctIndex: 0 },
+      { question: "Quelle taille est généralement plus grande que M ?", options: ["L", "S", "XS"], correctIndex: 0 },
+      { question: "Des chaussures ___.", options: ["noires", "noir", "noire"], correctIndex: 0 },
+      { question: "Le contraire de « petit » est…", options: ["grand", "court", "mince"], correctIndex: 0 },
+    ]},
+  ]},
+  { title: "Les loisirs et les projets", description: "Parler de ses activités, de ses goûts et de ses projets proches.", lessons: [
+    { title: "Les activités quotidiennes", exercises: [
+      { question: "Que fait-on à la bibliothèque ?", options: ["On lit ou on emprunte des livres", "On achète du pain", "On prend le train"], correctIndex: 0 },
+      { question: "Quel verbe signifie « to watch » ?", options: ["regarder", "écouter", "écrire"], correctIndex: 0 },
+      { question: "Je ___ de la musique.", options: ["écoute", "écoutes", "écoutent"], correctIndex: 0 },
+      { question: "Que fait-on quand on fait du vélo ?", options: ["On pédale", "On nage", "On cuisine"], correctIndex: 0 },
+      { question: "Ils ___ au football.", options: ["jouent", "joue", "jouons"], correctIndex: 0 },
+    ]},
+    { title: "Les sports et les loisirs", exercises: [
+      { question: "Quel sport se pratique dans une piscine ?", options: ["La natation", "Le ski", "Le tennis"], correctIndex: 0 },
+      { question: "Quel instrument possède des touches noires et blanches ?", options: ["Le piano", "La guitare", "Le violon"], correctIndex: 0 },
+      { question: "Nous ___ au tennis le samedi.", options: ["jouons", "jouez", "jouent"], correctIndex: 0 },
+      { question: "Quel verbe accompagne « de la guitare » ?", options: ["jouer", "faire", "aller"], correctIndex: 0 },
+      { question: "Quelle activité est artistique ?", options: ["Le dessin", "La course", "Le rangement"], correctIndex: 0 },
+    ]},
+    { title: "Le futur proche", exercises: [
+      { question: "Je ___ visiter Paris demain.", options: ["vais", "va", "allez"], correctIndex: 0 },
+      { question: "Quelle phrase exprime un projet futur ?", options: ["Nous allons étudier ce soir.", "Nous avons étudié hier.", "Nous étudions maintenant."], correctIndex: 0 },
+      { question: "Elle va ___ un film.", options: ["regarder", "regarde", "regardé"], correctIndex: 0 },
+      { question: "Le futur proche se forme avec…", options: ["aller + infinitif", "être + participe passé", "avoir + nom"], correctIndex: 0 },
+      { question: "Ils ___ partir bientôt.", options: ["vont", "va", "allons"], correctIndex: 0 },
+    ]},
+  ]},
+];
+
 async function main() {
+  const [course] = await db.select().from(schema.courses).where(eq(schema.courses.title, "Français — A1")).limit(1);
+  if (!course) throw new Error("Course Français — A1 not found. Run db:seed first.");
+
+  const existingUnits = await db.select().from(schema.units).where(eq(schema.units.courseId, course.id));
+  for (const [unitIndex, unitData] of newUnits.entries()) {
+    let unit = existingUnits.find((item) => item.title === unitData.title);
+    if (!unit) {
+      [unit] = await db.insert(schema.units).values({
+        courseId: course.id,
+        title: unitData.title,
+        description: unitData.description,
+        order: existingUnits.length + unitIndex + 1,
+      }).returning();
+    }
+    const unitLessons = await db.select().from(schema.lessons).where(eq(schema.lessons.unitId, unit.id));
+    for (const [lessonIndex, lessonData] of unitData.lessons.entries()) {
+      let lesson = unitLessons.find((item) => item.title === lessonData.title);
+      if (!lesson) {
+        [lesson] = await db.insert(schema.lessons).values({
+          unitId: unit.id,
+          title: lessonData.title,
+          order: lessonIndex + 1,
+        }).returning();
+      }
+      lessons[lessonData.title] = lessonData.exercises as unknown as readonly Exercise[];
+    }
+  }
+
   const existingLessons = await db.select().from(schema.lessons);
   const lessonByTitle = new Map(existingLessons.map((lesson) => [lesson.title, lesson]));
 
@@ -210,7 +377,8 @@ async function main() {
       throw new Error(`Lesson not found: ${lessonTitle}. Run db:seed first.`);
     }
 
-    for (const [index, exercise] of exercises.entries()) {
+    const allExercises = [...exercises, ...(extraExercises[lessonTitle] ?? [])];
+    for (const [index, exercise] of allExercises.entries()) {
       const [existing] = await db
         .select({ id: schema.challenges.id })
         .from(schema.challenges)
@@ -268,7 +436,7 @@ async function main() {
   }
 
   console.log(
-    `French A1 expansion complete: ${insertedChallenges} challenges and ${insertedOptions} options added.`,
+    `French A1 expansion complete: ${newUnits.length} new units, ${newUnits.reduce((sum, unit) => sum + unit.lessons.length, 0)} new lessons, ${insertedChallenges} challenges and ${insertedOptions} options added.`,
   );
 }
 
