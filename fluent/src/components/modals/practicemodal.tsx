@@ -32,6 +32,7 @@ export const PracticeModal = () => {
                             alt="heart"
                             height={80}
                             width={80}
+                            className="theme-icon"
                         />
                     </div>
                     <DialogTitle className="text-center font-bold">
@@ -54,4 +55,3 @@ export const PracticeModal = () => {
         </Dialog>
     )
 };
-

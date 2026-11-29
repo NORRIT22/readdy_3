@@ -48,6 +48,7 @@ const LeaderboardPage = async () => {
             alt="Leaderboard"
             width={90}
             height={90}
+            className="theme-icon"
           />
           <h1 className="text-center font-bold text-neutral-800 text-2xl mt-4">
             Leaderboard
@@ -72,7 +73,7 @@ const LeaderboardPage = async () => {
                     alt="crown"
                     width={20}
                     height={20}
-                    className=""
+                    className="theme-icon"
                   />
                 ) : (
                   `${formatNumber(idx + 1)}.`

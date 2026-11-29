@@ -7,7 +7,7 @@ export const Promo = () => {
     <div className="border-2 rounded-xl p-4 pl-px space-y-4">
       <div className="space-y-2">
         <div className="flex items-center gap-x-2">
-          <Image src="/pro.svg" alt="Unlimited" width={68} height={68} />
+          <Image src="/pro.svg" alt="Unlimited" width={68} height={68} className="theme-icon" />
           <div className="ml-5">
             <h3 className="text-center font-bold text-lg">Upgrade to Pro</h3>
             <p className="text-center text-muted-foreground">

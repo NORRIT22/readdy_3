@@ -7,7 +7,7 @@ type Props = {
 
 const MarketingLayout = ({children}: Props) => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7FA]">
+    <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
         <Header />
         <main className="flex-1 flex flex-col items-center justify-center">
             {children}

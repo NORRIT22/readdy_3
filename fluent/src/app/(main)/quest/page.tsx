@@ -34,7 +34,7 @@ const QuestPage = async () => {
       </StickyWrapper>
       <FeedWrapper>
         <div className="w-full flex flex-col items-center">
-          <Image src="/quest.svg" alt="Quest" width={90} height={90} />
+          <Image src="/quest.svg" alt="Quest" width={90} height={90} className="theme-icon" />
           <h1 className="text-center font-bold text-neutral-800 text-2xl mt-4">
             Quests
           </h1>
@@ -55,7 +55,7 @@ const QuestPage = async () => {
                   key={item.value}
                   className="mb-5 flex w-full items-center gap-4 rounded-xl border-2 p-4"
                 >
-                  <Image src="/points.svg" alt="" width={32} height={32} />
+                  <Image src="/points.svg" alt="" width={32} height={32} className="theme-icon" />
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex items-center justify-between gap-3">
                       <p className="font-semibold text-neutral-700">{item.title}</p>

@@ -5,6 +5,7 @@ import { SidebarItems } from "./sidebaritems";
 import { ClerkLoading, ClerkLoaded, UserButton } from "@clerk/nextjs";
 import { Loader } from "lucide-react";
 import { getUserSubscription } from "../../db/queries";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type Props = { className?: string };
 
@@ -37,7 +38,7 @@ export const Sidebar = async ({ className }: Props) => {
             </span>
           </div>
           {!!userSubscription?.isActive && (
-            <span className="ml-auto rounded-full bg-[#EEEAFE] px-2 py-1 text-[9px] font-extrabold tracking-wide text-[#382A78]">
+            <span className="ml-auto rounded-full bg-[#EEEAFE] px-2 py-1 text-[9px] font-extrabold tracking-wide text-[#382A78] dark:bg-[#2C2454] dark:text-[#E5DDFF]">
               PRO
             </span>
           )}
@@ -59,7 +60,8 @@ export const Sidebar = async ({ className }: Props) => {
           Small steps. Stronger language skills.
         </p>
       </div>
-      <div className="border-t border-sidebar-border px-2 py-4">
+      <div className="flex items-center justify-between border-t border-sidebar-border px-2 py-4">
+        <ThemeToggle />
         <ClerkLoading>
           <Loader className="h-5 w-5 animate-spin text-muted-foreground" />
         </ClerkLoading>

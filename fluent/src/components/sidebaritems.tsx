@@ -22,7 +22,7 @@ export const SidebarItems = ({ label, imgSrc, href }: Props) => {
       asChild
     >
       <Link href={href} aria-current={active ? "page" : undefined}>
-        <Image src={imgSrc} alt="" aria-hidden width={24} height={24} className="mr-1 h-6 w-6 object-contain" />
+        <Image src={imgSrc} alt="" aria-hidden width={24} height={24} className="mr-1 h-6 w-6 object-contain theme-icon" />
         {label}
         {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#7657E8]" />}
       </Link>

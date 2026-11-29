@@ -30,7 +30,7 @@ export const Quests = ({ points }: Props) => {
 
           return (
             <li key={item.value} className="flex items-center gap-3">
-              <Image src="/points.svg" alt="" width={28} height={28} />
+              <Image src="/points.svg" alt="" width={28} height={28} className="theme-icon" />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-neutral-700">{item.title}</p>
