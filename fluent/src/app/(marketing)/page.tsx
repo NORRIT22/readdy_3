@@ -3,8 +3,7 @@ import Image from "next/image";
 import {
   ClerkLoaded,
   ClerkLoading,
-  SignedIn,
-  SignedOut,
+  Show,
   SignInButton,
   SignUpButton
 } from "@clerk/nextjs";
@@ -33,7 +32,7 @@ export default function Home() {
           </ClerkLoading>
 
           <ClerkLoaded>
-            <SignedOut>
+            <Show when="signed-out">
               <SignUpButton mode="modal" forceRedirectUrl="/learn">
                 <Button size="lg" variant="secondary" className="w-full">
                   Get Started
@@ -45,15 +44,15 @@ export default function Home() {
                   I already have an account
                 </Button>
               </SignInButton>
-            </SignedOut>
+            </Show>
 
-            <SignedIn>
+            <Show when="signed-in">
                 <Button size="lg" variant="secondary" className="w-full" asChild>
                   <Link href="/learn">
                     Continue Learning
                   </Link>
                 </Button>
-            </SignedIn>
+            </Show>
           </ClerkLoaded>
 
         </div>

@@ -2,20 +2,17 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { SidebarItems } from "./sidebaritems";
-import { 
+import {
     ClerkLoading,
     ClerkLoaded,
     UserButton,
-
- } from "@clerk/nextjs";
+} from "@clerk/nextjs";
 import { Loader } from "lucide-react";
 import { getUserSubscription } from "../../db/queries";
 
 type Props = {
   className?: string
 };
-
-
 
 export const Sidebar = async ({ className }: Props) => {
     const userSubscriptionData = getUserSubscription();
@@ -60,17 +57,17 @@ export const Sidebar = async ({ className }: Props) => {
       </Link>
       <div className="flex flex-col gap-y-2 flex-1">
         {sidebarItems.map((item, idx) => (
-          <SidebarItems key={idx} label={item.label} imgSrc={item.imgSrc} href={item.href}/> 
-        ))} 
+          <SidebarItems key={idx} label={item.label} imgSrc={item.imgSrc} href={item.href}/>
+        ))}
       </div>
       <div className="p-4">
           <ClerkLoading>
             <Loader className="h-5 w-5 text-muted-foreground animate-spin"/>
           </ClerkLoading>
           <ClerkLoaded>
-              <UserButton afterSignOutUrl="/" />
+              <UserButton />
           </ClerkLoaded>
-      </div>  
+      </div>
     </div>
   )
 }

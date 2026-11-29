@@ -1,12 +1,11 @@
 import { Loader } from "lucide-react"
 import Image from "next/image"
-import { 
-  ClerkLoaded, 
-  ClerkLoading, 
-  SignedIn, 
-  SignedOut, 
+import {
+  ClerkLoaded,
+  ClerkLoading,
+  Show,
   SignInButton,
-  UserButton, 
+  UserButton,
 } from "@clerk/nextjs"
 import { Button } from "@/components/ui/button"
 
@@ -23,16 +22,16 @@ export const Header = () => {
             <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
           </ClerkLoading>
           <ClerkLoaded>
-            <SignedIn>
-                <UserButton afterSignOutUrl="/" />
-            </SignedIn>
-            <SignedOut>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+            <Show when="signed-out">
               <SignInButton mode="modal" forceRedirectUrl="/learn">
-                  <Button size="lg" variant="ghost">
-                    Login
-                  </Button>
+                <Button size="lg" variant="ghost">
+                  Login
+                </Button>
               </SignInButton>
-            </SignedOut>
+            </Show>
           </ClerkLoaded>
         </div>
       </header>
