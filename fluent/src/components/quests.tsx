@@ -41,7 +41,7 @@ export const Quests = ({ points }: Props) => {
                 <Progress value={progress} className="h-2" />
               </div>
               {completed && (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" aria-label="Completed" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#7657E8]" aria-label="Completed" />
               )}
             </li>
           );
