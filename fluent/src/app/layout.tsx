@@ -33,7 +33,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      appearance={{
+        variables: {
+          colorPrimary: "var(--brand-violet)",
+          colorPrimaryForeground: "#ffffff",
+          colorBackground: "var(--card)",
+          colorForeground: "var(--foreground)",
+          colorInput: "var(--background)",
+          colorInputForeground: "var(--foreground)",
+          colorMuted: "var(--muted)",
+          colorMutedForeground: "var(--muted-foreground)",
+          colorBorder: "var(--border)",
+          colorNeutral: "var(--muted-foreground)",
+          colorRing: "var(--ring)",
+          colorModalBackdrop: "rgba(8, 14, 33, 0.62)",
+          fontFamily: "var(--font-brand), sans-serif",
+          fontFamilyButtons: "var(--font-brand), sans-serif",
+          borderRadius: "0.875rem",
+        },
+      }}
+    >
       <html lang="en" suppressHydrationWarning>
         <body className={`${font.className} ${font.variable} antialiased`}>
           <ThemeProvider>
