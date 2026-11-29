@@ -1,0 +1,79 @@
+name: Fluent dependency security audit
+
+on:
+  push:
+    paths:
+      - "fluent/package.json"
+      - "fluent/package-lock.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fluent-dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Refresh lockfile and audit npm dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: fluent/package-lock.json
+
+      - name: Refresh lockfile from package.json
+        working-directory: fluent
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+
+      - name: Commit refreshed lockfile
+        run: |
+          if git diff --quiet -- fluent/package-lock.json; then
+            echo "The lockfile is already in sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fluent/package-lock.json
+          git commit -m "chore(deps): refresh Fluent npm lockfile"
+          git push
+
+      - name: Report npm security findings
+        working-directory: fluent
+        shell: bash
+        run: |
+          npm audit --json > /tmp/fluent-npm-audit.json || true
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("/tmp/fluent-npm-audit.json", "utf8"));
+          const counts = report.metadata?.vulnerabilities ?? {};
+          const items = Object.entries(report.vulnerabilities ?? {});
+          const lines = [
+            "## Fluent npm audit",
+            "",
+            "| Severity | Count |",
+            "|---|---:|",
+            ...["critical", "high", "moderate", "low", "info"].map((s) => `|${s}|${counts[s] ?? 0}|`),
+            "",
+            "| Package | Severity | Direct | Fix available |",
+            "|---|---|---|---|",
+            ...items.map(([name, item]) => `|${name}|${item.severity}|${item.isDirect ? "yes" : "no"}|${item.fixAvailable ? "yes" : "no"}|`),
+          ];
+          const output = lines.join("\n");
+          console.log(output);
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
+          }
+          if ((counts.critical ?? 0) + (counts.high ?? 0) > 0) {
+            console.error("Critical/high npm advisories remain.");
+            process.exit(1);
+          }
+          NODE
