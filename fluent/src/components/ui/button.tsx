@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         locked: "bg-neutral-200 text-primary-foreground hover:bg-neutral-200/90 border-neutral-400 border-b-4 active:border-b-0",
-        default: "bg-[#F4F3F8] text-[#080E21] border-[#7657E8] border-2 border-b-4 active:border-b-2 hover:bg-[#EEEAFE] transition-all duration-100",
+        default: "bg-[#F4F3F8] text-[#080E21] border-[#7657E8] border-2 border-b-4 active:border-b-2 hover:bg-[#EEEAFE] transition-all duration-100 dark:bg-[#18243A] dark:text-white dark:border-[#493B80] dark:hover:bg-[#222F49]",
         primary: "bg-[#7657E8] text-white hover:bg-[#6547D5] border-[#4F36B0] border-b-4 active:border-b-0 transition-all duration-100",
         primaryOutline: "text-[#7657E8] border border-[#D9D0FF] hover:bg-[#EEEAFE] hover:text-[#4F36B0] transition-all duration-300",
         secondary: "bg-[#7657E8] text-white hover:bg-[#6547D5] border-[#4F36B0] border-b-4 active:border-b-0 transition-all duration-300",
@@ -19,7 +19,7 @@ const buttonVariants = cva(
         dangerOutline: "bg-white text-[#F44E3F] hover:bg-slate-100 transition-all duration-100",
         super: "bg-[#8B80F9] text-primary-foreground hover:bg-[#7063F8] border-violet-900 border-b-4 active:border-b-0 transition-all duration-100",
         superOutline: "bg-white text-[#8B80F9] hover:bg-slate-100 transition-all duration-100",
-        ghost: "bg-transparent text-[#080E21] border-transparent border-0 hover:bg-[#EEEAFE] hover:text-[#7657E8]",
+        ghost: "bg-transparent text-[#080E21] border-transparent border-0 hover:bg-[#EEEAFE] hover:text-[#7657E8] dark:text-white dark:hover:bg-[#2C2454] dark:hover:text-[#E5DDFF]",
         sidebar: "bg-transparent text-muted-foreground border border-transparent hover:bg-accent hover:text-foreground transition-colors duration-200",
         sidebarOutline: "bg-[#EEEAFE] text-[#080E21] border border-[#D9D0FF] shadow-sm dark:bg-[#2C2454] dark:text-[#E5DDFF] dark:border-[#493B80] transition-colors duration-200",
       },
