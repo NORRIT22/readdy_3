@@ -13,7 +13,9 @@ export const Sidebar = async ({ className }: Props) => {
   const userSubscription = await getUserSubscription();
 
   const sidebarItems = [
+    { label: "Reader", imgSrc: "/reader.svg", href: "/reader" },
     { label: "Learn", imgSrc: "/learn.svg", href: "/learn" },
+    { label: "TOEFL Academy", imgSrc: "/toefl.svg", href: "/toefl" },
     { label: "Leaderboard", imgSrc: "/leaderboard.svg", href: "/leaderboard" },
     { label: "Quest", imgSrc: "/quest.svg", href: "/quest" },
     { label: "Shop", imgSrc: "/shop.svg", href: "/shop" },
