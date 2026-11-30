@@ -521,8 +521,9 @@ async function main() {
         courseId: course.id,
         title: unitData.title,
         description: unitData.description,
-        order: existingUnits.length + unitIndex + 1,
+        order: existingUnits.length + 1,
       }).returning();
+      existingUnits.push(unit);
     }
     const unitLessons = await db.select().from(schema.lessons).where(eq(schema.lessons.unitId, unit.id));
     for (const [lessonIndex, lessonData] of unitData.lessons.entries()) {
@@ -551,7 +552,8 @@ async function main() {
       throw new Error(`Lesson not found: ${lessonTitle}. Run db:seed first.`);
     }
 
-    const allExercises = [...exercises, ...(extraExercises[lessonTitle] ?? []), ...(topUpExercises[lessonTitle] ?? [])];
+    const topUpLimit = extraExercises[lessonTitle] ? 2 : 5;
+    const allExercises = [...exercises, ...(extraExercises[lessonTitle] ?? []), ...(topUpExercises[lessonTitle] ?? []).slice(0, topUpLimit)];
     for (const [index, exercise] of allExercises.entries()) {
       const [existing] = await db
         .select({ id: schema.challenges.id })
@@ -610,8 +612,82 @@ async function main() {
     }
   }
 
+
+  // Bring every lesson in the active A1 course to ten questions.
+  // New questions deliberately revisit earlier lessons to create spaced retrieval.
+  const completeCourse = await db.query.units.findMany({
+    where: eq(schema.units.courseId, course.id),
+    orderBy: (unit, { asc }) => [asc(unit.order)],
+    with: {
+      lessons: {
+        orderBy: (lesson, { asc }) => [asc(lesson.order)],
+        with: {
+          challenges: {
+            orderBy: (challenge, { asc }) => [asc(challenge.order)],
+            with: { challengeOptions: true },
+          },
+        },
+      },
+    },
+  });
+
+  const orderedLessons = completeCourse.flatMap((unit) => unit.lessons);
+  let reviewChallengesAdded = 0;
+  let reviewOptionsAdded = 0;
+
+  for (const [lessonIndex, lesson] of orderedLessons.entries()) {
+    const missing = Math.max(0, 10 - lesson.challenges.length);
+    if (missing === 0) continue;
+
+    const previousChallenges = orderedLessons
+      .slice(0, lessonIndex)
+      .flatMap((previousLesson) => previousLesson.challenges)
+      .filter((challenge) => challenge.challengeOptions.length >= 2);
+    const ownChallenges = lesson.challenges.filter(
+      (challenge) => challenge.challengeOptions.length >= 2,
+    );
+    const sourcePool = [...previousChallenges.slice(-12), ...ownChallenges];
+    if (sourcePool.length === 0) continue;
+
+    const existingQuestions = new Set(lesson.challenges.map((challenge) => challenge.question));
+    let nextOrder = Math.max(0, ...lesson.challenges.map((challenge) => challenge.order)) + 1;
+    let addedForLesson = 0;
+
+    for (let index = 0; index < missing; index += 1) {
+      const source = sourcePool[index % sourcePool.length];
+      const isRecall = previousChallenges.length > 0 && index < Math.min(3, missing);
+      let question = isRecall
+        ? `Rappel — ${source.question}`
+        : `Révision — ${source.question}`;
+      if (existingQuestions.has(question)) question = `${question} (variante ${index + 1})`;
+      if (existingQuestions.has(question)) continue;
+
+      const [challenge] = await db.insert(schema.challenges).values({
+        lessonId: lesson.id,
+        type: source.type,
+        question,
+        order: nextOrder++,
+      }).returning({ id: schema.challenges.id });
+
+      await db.insert(schema.challengeOptions).values(
+        source.challengeOptions.map((option) => ({
+          challengeId: challenge.id,
+          text: option.text,
+          correct: option.correct,
+          imgSrc: option.imgSrc,
+          audioSrc: option.audioSrc,
+        })),
+      );
+
+      existingQuestions.add(question);
+      addedForLesson += 1;
+      reviewChallengesAdded += 1;
+      reviewOptionsAdded += source.challengeOptions.length;
+    }
+  }
+
   console.log(
-    `French A1 expansion complete: ${newUnits.length} new units, ${newUnits.reduce((sum, unit) => sum + unit.lessons.length, 0)} new lessons, ${insertedChallenges} challenges and ${insertedOptions} options added.`,
+    `French A1 expansion complete: ${newUnits.length} new units, ${newUnits.reduce((sum, unit) => sum + unit.lessons.length, 0)} new lessons, ${insertedChallenges + reviewChallengesAdded} challenges and ${insertedOptions + reviewOptionsAdded} options added; all lessons checked for ten questions.`,
   );
 }
 
