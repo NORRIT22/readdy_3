@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useIsClient } from "@/hooks/use-is-client";
 
 import {
     Dialog,
@@ -15,10 +15,9 @@ import Image from "next/image";
 import { usePracticeModal } from "../../../store/usepracticemodal";
 
 export const PracticeModal = () => {
-    const [isClient, setIsClient] = useState(false);
     const { isOpen, close } = usePracticeModal();
 
-    useEffect(() => setIsClient(true), []);
+    const isClient = useIsClient();
 
     if (!isClient) return null;
 
