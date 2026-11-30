@@ -554,7 +554,9 @@ async function main() {
 
     const topUpLimit = extraExercises[lessonTitle] ? 2 : 5;
     const allExercises = [...exercises, ...(extraExercises[lessonTitle] ?? []), ...(topUpExercises[lessonTitle] ?? []).slice(0, topUpLimit)];
+    let currentChallengeCount = (await db.select({ id: schema.challenges.id }).from(schema.challenges).where(eq(schema.challenges.lessonId, lesson.id))).length;
     for (const [index, exercise] of allExercises.entries()) {
+      if (currentChallengeCount >= 10) break;
       const [existing] = await db
         .select({ id: schema.challenges.id })
         .from(schema.challenges)
@@ -581,6 +583,7 @@ async function main() {
           .returning({ id: schema.challenges.id });
 
         challengeId = challenge.id;
+        currentChallengeCount += 1;
         insertedChallenges += 1;
       }
 
