@@ -10,12 +10,26 @@ type Props = {
 
 export const QuestionBubble = ({ question, nativeLanguage = "ar" }: Props) => {
   return (
-    <div className="flex items-center gap-x-4 mb-6">
-      <Image src="/readdy-mascot.svg" alt="Readdy" width={60} height={60} className="hidden lg:block" />
-      <Image src="/readdy-mascot.svg" alt="Readdy" width={40} height={40} className="block lg:hidden" />
-      <div className="relative py-2 px-4 border-2 rounded-xl text-sm lg:text-base">
+    <div className="mb-5 flex items-center gap-3 lg:gap-4">
+      <Image
+        src="/readdy-mascot.svg"
+        alt=""
+        aria-hidden="true"
+        width={48}
+        height={48}
+        className="hidden shrink-0 lg:block"
+      />
+      <Image
+        src="/readdy-mascot.svg"
+        alt=""
+        aria-hidden="true"
+        width={38}
+        height={38}
+        className="block shrink-0 lg:hidden"
+      />
+      <div className="readdy-question-bubble">
         <SmartText text={question} nativeLanguage={nativeLanguage} />
-        <div className="absolute -left-3 top-1/2 w-0 h-0 border-x-8 border-x-transparent border-t-8 transform -translate-y-1/2 rotate-90" />
+        <span className="readdy-question-tail" aria-hidden="true" />
       </div>
     </div>
   );
