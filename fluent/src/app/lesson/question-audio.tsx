@@ -53,14 +53,17 @@ export const QuestionAudio = ({
   useEffect(() => {
     if (!automaticReading) {
       window.speechSynthesis?.cancel();
-      setSpeaking(false);
-      return;
+      const resetTimer = window.setTimeout(() => setSpeaking(false), 0);
+      return () => window.clearTimeout(resetTimer);
     }
-    const timer = window.setTimeout(speak, 220);
+
+    const timer = window.setTimeout(() => {
+      setSpeaking(false);
+      speak();
+    }, 220);
     return () => {
       window.clearTimeout(timer);
       window.speechSynthesis?.cancel();
-      setSpeaking(false);
     };
     // A new question intentionally starts a new reading.
     // eslint-disable-next-line react-hooks/exhaustive-deps
