@@ -20,14 +20,11 @@ const pronounceWord = (word: string) => {
   window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(word);
-  const voices = window.speechSynthesis.getVoices();
-  const frenchVoices = voices.filter((voice) =>
+  const frenchVoices = window.speechSynthesis.getVoices().filter((voice) =>
     voice.lang.toLowerCase().startsWith("fr"),
   );
   const voice =
-    frenchVoices.find((item) =>
-      /male|homme|daniel|thomas|henri|david|paul/i.test(item.name),
-    ) ??
+    frenchVoices.find((item) => /male|homme|daniel|thomas|henri|david|paul/i.test(item.name)) ??
     frenchVoices.find((item) => /fr-fr/i.test(item.lang)) ??
     frenchVoices[0];
 
@@ -39,7 +36,7 @@ const pronounceWord = (word: string) => {
   }
 
   utterance.rate = 0.88;
-  utterance.pitch = 0.92;
+  utterance.pitch = 0.94;
   window.speechSynthesis.speak(utterance);
 };
 
@@ -51,16 +48,13 @@ const translateVisibleWord = (word: string, language: string) =>
 
 export const SmartText = ({ text, nativeLanguage, className }: Props) => {
   // Keep apostrophe contractions together; split compounds so each word has its own entry.
-  const tokens = useMemo(
-    () => text.split(/(\s+|[-–—/])/u),
-    [text],
-  );
+  const tokens = useMemo(() => text.split(/(\s+|[-–—/])/u), [text]);
   const [activeWord, setActiveWord] = useState<string | null>(null);
 
   return (
     <span className={className}>
       {tokens.map((token, index) => {
-        // Only French/Latin words are treated as vocabulary. Arabic text remains untouched.
+        // Only French/Latin words are interactive; other scripts remain untouched.
         if (!/[A-Za-zÀ-ÿŒœÆæ]/u.test(token)) {
           return <span key={index}>{token}</span>;
         }
@@ -74,9 +68,7 @@ export const SmartText = ({ text, nativeLanguage, className }: Props) => {
         }
 
         const isActive = activeWord === cleanWord;
-        const meaning = isActive
-          ? translateVisibleWord(cleanWord, nativeLanguage)
-          : "";
+        const meaning = isActive ? translateVisibleWord(cleanWord, nativeLanguage) : "";
 
         return (
           <span
@@ -87,21 +79,17 @@ export const SmartText = ({ text, nativeLanguage, className }: Props) => {
               pronounceWord(cleanWord);
             }}
             onMouseLeave={() =>
-              setActiveWord((current) =>
-                current === cleanWord ? null : current,
-              )
+              setActiveWord((current) => (current === cleanWord ? null : current))
             }
             onFocus={() => {
               setActiveWord(cleanWord);
               pronounceWord(cleanWord);
             }}
             onBlur={() =>
-              setActiveWord((current) =>
-                current === cleanWord ? null : current,
-              )
+              setActiveWord((current) => (current === cleanWord ? null : current))
             }
             tabIndex={0}
-            aria-label={`${cleanWord}. Hover to hear pronunciation and see the offline translation.`}
+            aria-label={cleanWord + ". Hear pronunciation and view translation."}
           >
             {token}
             {isActive && (
