@@ -121,9 +121,9 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
   const rateCard = (remembered: boolean) => {
     if (!currentCard) return;
     const previous = reviewRecords[currentCard.id]?.level ?? 0;
-    const nextLevel = remembered ? Math.min(previous + 1, REVIEW_INTERVALS.length - 1) : 0;
+    const nextLevel = remembered ? Math.min(previous + 1, REVIEW_INTERVALS.length) : 0;
     const delay = remembered
-      ? REVIEW_INTERVALS[nextLevel] * 24 * 60 * 60 * 1000
+      ? REVIEW_INTERVALS[nextLevel - 1] * 24 * 60 * 60 * 1000
       : 10 * 60 * 1000;
     const nextRecords = {
       ...reviewRecords,
@@ -272,9 +272,9 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
               أكمل بعض الدروس أولًا، وستظهر أسئلتها هنا في بطاقات مراجعة تساعدك على تثبيت ما تعلمته.
             </p>
-            <a href="/learn" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#7657E8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#6547d7]">
+            <Link href="/learn" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#7657E8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#6547d7]">
               العودة إلى مسار التعلم <ChevronLeft className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         ) : currentCard ? (
           <div className="mx-auto max-w-2xl">
