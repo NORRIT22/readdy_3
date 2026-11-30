@@ -226,7 +226,7 @@ export const getUserSubscription = cache(async () => {
 
   const isActive =
     data.stripePriceId &&
-    data.stripeCurrentPeriodEnd?.getTime()! + DAY_IN_MS > Date.now();
+    data.stripeCurrentPeriodEnd.getTime() + DAY_IN_MS > Date.now();
 
   return {
     ...data,
