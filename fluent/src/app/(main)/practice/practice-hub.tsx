@@ -87,7 +87,7 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
     setReviewRecords(saved);
     const now = Date.now();
     const due = items.filter((item) => !saved[item.id] || saved[item.id].dueAt <= now);
-    const initialDeck = (due.length > 0 ? due : items).slice(0, SESSION_SIZE);
+    const initialDeck = due.slice(0, SESSION_SIZE);
     setDeck(initialDeck);
     setSessionTotal(initialDeck.length);
     setReviewReady(true);
@@ -350,7 +350,7 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
             </div>
             <h2 className="text-xl font-extrabold text-foreground">اكتملت جلسة المراجعة</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              أتقنت {knownCount} بطاقة، وحددت {againCount} بطاقة لتعود خلال عشر دقائق.
+              {dueCount === 0\n                ? "مراجعتك محدثة الآن. ستعود البطاقات تلقائيًا عندما يحين موعد مراجعتها."\n                : `أتقنت ${knownCount} بطاقة، وحددت ${againCount} بطاقة لتعود خلال عشر دقائق.`}
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <button type="button" onClick={restartSession} className="inline-flex items-center gap-2 rounded-xl bg-[#7657E8] px-5 py-3 text-sm font-bold text-white hover:bg-[#6547d7]">
