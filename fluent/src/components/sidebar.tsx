@@ -14,6 +14,7 @@ export const Sidebar = async ({ className }: Props) => {
 
   const sidebarItems = [
     { label: "Learn", imgSrc: "/learn.svg", href: "/learn" },
+    { label: "Practice", imgSrc: "/practice.svg", href: "/practice" },
     { label: "Leaderboard", imgSrc: "/leaderboard.svg", href: "/leaderboard" },
     { label: "Quest", imgSrc: "/quest.svg", href: "/quest" },
     { label: "Shop", imgSrc: "/shop.svg", href: "/shop" },

@@ -1,38 +1,48 @@
 import { cn } from "@/lib/utils";
-import { challengeOptions, challenges } from "../../../db/schema"
+import { challengeOptions, challenges } from "../../../db/schema";
 import { Card } from "./card";
 
 type Props = {
-    options: typeof challengeOptions.$inferSelect[];
-    onSelect: (id: number) => void;
-    status: "correct" | "wrong" | "none";
-    selectedOption?: number;
-    disabled: boolean,
-    type: typeof challenges.$inferSelect["type"];
+  options: typeof challengeOptions.$inferSelect[];
+  onSelect: (id: number) => void;
+  status: "correct" | "wrong" | "none";
+  selectedOption?: number;
+  disabled: boolean;
+  type: typeof challenges.$inferSelect["type"];
+  nativeLanguage?: string;
 };
 
-export const Challenge = ({options, onSelect, status, selectedOption, disabled, type}: Props) => {
+export const Challenge = ({
+  options,
+  onSelect,
+  status,
+  selectedOption,
+  disabled,
+  type,
+  nativeLanguage = "ar",
+}: Props) => {
   return (
     <div className={cn(
-        "grid gap-2",
-        type === "ASSIST" && "grid-cols-1",
-        type === "SELECT" && "grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(0,1fr))]"
+      "grid gap-2",
+      type === "ASSIST" && "grid-cols-1",
+      type === "SELECT" && "grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(0,1fr))]",
     )}>
-        {options.map((option, idx) => (
-            <Card 
-                key={option.id}
-                id={option.id}
-                text={option.text}
-                imageSrc={option.imgSrc}
-                shortcut={`${idx + 1}`}
-                selected={selectedOption === option.id}
-                onClick={() => onSelect(option.id)}
-                status={status}
-                audioSrc={option.audioSrc}
-                disabled={disabled}
-                type={type}
-            />
-        ))}
+      {options.map((option, idx) => (
+        <Card
+          key={option.id}
+          id={option.id}
+          text={option.text}
+          imageSrc={option.imgSrc}
+          shortcut={`${idx + 1}`}
+          selected={selectedOption === option.id}
+          onClick={() => onSelect(option.id)}
+          status={status}
+          audioSrc={option.audioSrc}
+          disabled={disabled}
+          type={type}
+          nativeLanguage={nativeLanguage}
+        />
+      ))}
     </div>
-  )
-}
+  );
+};

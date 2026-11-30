@@ -65,16 +65,19 @@ const LearnPage = async () => {
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="font-bold text-lg text-neutral-800">
-                Félicitations ! Course completed.
+                {userProgress.activeCourse.title.includes("A1")
+                  ? "Bravo ! Niveau A1 terminé."
+                  : "Félicitations ! Course completed."}
               </h2>
               <p className="text-sm text-neutral-600">
-                You have completed every lesson in this course. Revisit a lesson
-                at any time to practise and restore hearts.
+                {userProgress.activeCourse.title.includes("A1")
+                  ? "Vous avez terminé les 51 étapes et la révision finale du niveau A1. Vous pouvez refaire les leçons pour consolider vos acquis."
+                  : "You have completed every lesson in this course. Revisit a lesson at any time to practise and restore hearts."}
               </p>
             </div>
             {firstLessonId && (
               <Button asChild variant="primaryOutline" className="shrink-0">
-                <Link href={`/lesson/${firstLessonId}`}>Practise again</Link>
+                <Link href={`/lesson/${firstLessonId}`}>{userProgress.activeCourse.title.includes("A1") ? "Revoir le niveau A1" : "Practise again"}</Link>
               </Button>
             )}
           </div>

@@ -7,6 +7,7 @@ import { ExitModal } from "@/components/modals/exitmodal";
 import { HeartsModal } from "@/components/modals/heartsmodal";
 import { PracticeModal } from "@/components/modals/practicemodal";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 
 const font = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -21,9 +22,15 @@ export const metadata: Metadata = {
   },
   description: "Build language skills through focused lessons, daily practice, and meaningful progress.",
   applicationName: "Readdy",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/logo.svg",
     apple: "/logo.svg",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Readdy",
   },
 };
 
@@ -57,6 +64,7 @@ export default function RootLayout({
       <html lang="en" suppressHydrationWarning>
         <body className={`${font.className} ${font.variable} antialiased`}>
           <ThemeProvider>
+            <ServiceWorkerRegistration />
             <Toaster />
             <ExitModal />
             <HeartsModal />
