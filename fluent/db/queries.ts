@@ -1,7 +1,7 @@
 import { cache } from "react";
 import db from "./drizzle";
 import { auth } from "@clerk/nextjs/server";
-import { eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import {
   challengeProgress,
   challenges,
@@ -250,4 +250,44 @@ export const getTopUsers = cache(async () => {
   });
 
   return data;
+});
+
+
+export const getPracticeChallenges = cache(async () => {
+  const { userId } = await auth();
+  const progress = await getUserProgress();
+
+  if (!userId || !progress?.activeCourseId) return [];
+
+  // Only return questions the learner has already completed in the active course.
+  // The practice hub is a review surface, not a way to unlock unseen course content.
+  return db
+    .select({
+      id: challenges.id,
+      prompt: challenges.question,
+      answer: challengeOptions.text,
+      lessonId: lessons.id,
+      lessonTitle: lessons.title,
+    })
+    .from(challenges)
+    .innerJoin(lessons, eq(challenges.lessonId, lessons.id))
+    .innerJoin(units, eq(lessons.unitId, units.id))
+    .innerJoin(
+      challengeProgress,
+      and(
+        eq(challengeProgress.challengeId, challenges.id),
+        eq(challengeProgress.userId, userId),
+        eq(challengeProgress.completed, true),
+      ),
+    )
+    .innerJoin(
+      challengeOptions,
+      and(
+        eq(challengeOptions.challengeId, challenges.id),
+        eq(challengeOptions.correct, true),
+      ),
+    )
+    .where(eq(units.courseId, progress.activeCourseId))
+    .orderBy(desc(units.order), desc(lessons.order), asc(challenges.order))
+    .limit(250);
 });
