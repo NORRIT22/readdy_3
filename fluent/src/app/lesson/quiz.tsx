@@ -189,12 +189,6 @@ export const Quiz = ({
                 RÉVISION · NOTIONS PRÉCÉDENTES
               </span>
             )}
-            <QuestionAudio
-              text={challenge.type === "ASSIST" ? challenge.question : title}
-              questionKey={challenge.id}
-              nativeLanguage={nativeLanguage}
-              onNativeLanguageChange={updateNativeLanguage}
-            />
             <h1 className="text-lg lg:text-3xl lg:text-start font-bold text-center text-neutral-700 dark:text-white">
               <SmartText text={title} nativeLanguage={nativeLanguage} />
             </h1>
@@ -202,6 +196,12 @@ export const Quiz = ({
               {challenge.type === "ASSIST" && (
                 <QuestionBubble question={challenge.question} nativeLanguage={nativeLanguage} />
               )}
+              <QuestionAudio
+                text={challenge.type === "ASSIST" ? challenge.question : title}
+                questionKey={challenge.id}
+                nativeLanguage={nativeLanguage}
+                onNativeLanguageChange={updateNativeLanguage}
+              />
               <Challenge
                 options={options}
                 onSelect={onSelect}
