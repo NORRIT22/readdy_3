@@ -241,6 +241,140 @@ const extraExercises: Record<string, readonly Exercise[]> = {
   ],
 };
 
+
+const makeExercise = (question: string, a: string, b: string, c: string, correctIndex: 0 | 1 | 2 = 0): Exercise => ({
+  question, options: [a, b, c], correctIndex,
+});
+
+// Three additional questions bring each foundation lesson to ten.
+// Five additional questions bring every later lesson to ten.
+const topUpExercises: Record<string, readonly Exercise[]> = {
+  "Bonjour et au revoir": [
+    makeExercise("Vous quittez votre professeur. Que dites-vous ?", "Au revoir", "Bonjour", "Bienvenue"),
+    makeExercise("Il est 21 heures. Vous partez dormir : ", "Bonne nuit", "Bonsoir", "Bonne journée"),
+    makeExercise("Complétez : À ___ ! (on se reverra bientôt)", "bientôt", "hier", "jamais"),
+  ],
+  "Se présenter": [
+    makeExercise("Complétez : Comment vous ___-vous ?", "appelez", "appelle", "appelons"),
+    makeExercise("Choisissez la bonne phrase.", "J'habite à Alger.", "J'habites à Alger.", "J'habiter à Alger."),
+    makeExercise("Pour présenter sa profession, on dit : ", "Je suis étudiant.", "J'ai étudiant.", "Je suis étudier."),
+  ],
+  "Les verbes essentiels": [
+    makeExercise("Complétez : Vous ___ à l'université.", "allez", "va", "allons"),
+    makeExercise("Complétez : Elles ___ un frère.", "ont", "avez", "a"),
+    makeExercise("Choisissez la phrase correcte.", "Nous faisons du sport.", "Nous fait du sport.", "Nous faites du sport."),
+  ],
+  "L'heure et les jours": [
+    makeExercise("Quel jour vient entre mardi et jeudi ?", "Mercredi", "Lundi", "Vendredi"),
+    makeExercise("Il est 8 h 30. Il est…", "huit heures et demie", "huit heures et quart", "neuf heures et demie"),
+    makeExercise("Quel mois vient après novembre ?", "Décembre", "Octobre", "Janvier"),
+  ],
+  "La famille": [
+    makeExercise("Le père de ma mère est…", "mon grand-père", "mon neveu", "mon cousin"),
+    makeExercise("Le fils de mon frère est…", "mon neveu", "mon oncle", "mon grand-père"),
+    makeExercise("Complétez : J'ai deux ___ (female siblings).", "sœurs", "frères", "parents"),
+  ],
+  "Décrire une personne": [
+    makeExercise("Complétez : Mes sœurs sont ___.", "gentilles", "gentil", "gentils"),
+    makeExercise("Quel adjectif décrit la taille ?", "petit", "sérieux", "amusant"),
+    makeExercise("Choisissez la phrase correcte.", "Il a les yeux bleus.", "Il a les yeux bleue.", "Il a les yeux bleu."),
+  ],
+  "Les lieux de la ville": [
+    makeExercise("Où retire-t-on de l'argent ?", "À la banque", "À la boulangerie", "À la piscine"),
+    makeExercise("Où achète-t-on des fruits et légumes ?", "Au marché", "À la gare", "À la mairie"),
+    makeExercise("La mairie est un lieu pour…", "les services de la ville", "prendre un avion", "acheter des médicaments"),
+  ],
+  "Demander son chemin": [
+    makeExercise("Complétez : La poste est ___ de la banque. (not far)", "près", "sous", "derrière moi"),
+    makeExercise("Quelle réponse indique une direction ?", "Prenez la première rue à gauche.", "Je m'appelle Nadia.", "Il est huit heures."),
+    makeExercise("Que signifie « au bout de la rue » ?", "À la fin de la rue", "Au début de la rue", "Au milieu de la place"),
+  ],
+  "Les aliments": [
+    makeExercise("Au petit-déjeuner, je bois souvent…", "du lait", "une fourchette", "une chaise"),
+    makeExercise("Complétez : Je mange ___ pain.", "du", "de la", "des"),
+    makeExercise("Quel aliment est généralement salé ?", "Le fromage", "La confiture", "Le miel"),
+    makeExercise("Pour demander poliment de l'eau : ", "Un verre d'eau, s'il vous plaît.", "Eau, maintenant !", "Où est ton eau ?"),
+    makeExercise("Rappel — quel mot désigne un fruit ?", "Une fraise", "Une pomme de terre", "Une carotte"),
+  ],
+  "Au restaurant": [
+    makeExercise("Le serveur demande « Vous désirez ? ». Vous répondez…", "Je voudrais une salade.", "Je m'appelle Paul.", "J'habite à Oran."),
+    makeExercise("Complétez : Je prends ___ café.", "un", "une", "des"),
+    makeExercise("Que signifie « sans sucre » ?", "Avec zéro sucre", "Avec beaucoup de sucre", "Avec du lait"),
+    makeExercise("Pour demander de payer, dites…", "L'addition, s'il vous plaît.", "La direction, s'il vous plaît.", "Le calendrier, s'il vous plaît."),
+    makeExercise("Rappel — quelle formule est polie ?", "S'il vous plaît", "Donne-moi", "Vite"),
+  ],
+  "Les goûts et les préférences": [
+    makeExercise("Complétez : Tu ___ le thé ou le café ?", "préfères", "préférez", "préférons"),
+    makeExercise("Je n'aime ___ les épinards.", "pas", "plus de", "jamais de la"),
+    makeExercise("Quelle phrase exprime une préférence ?", "Je préfère le jus d'orange.", "Je ferme la fenêtre.", "Je cherche mon sac."),
+    makeExercise("Complétez : Elles ___ la musique.", "aiment", "aime", "aimons"),
+    makeExercise("Rappel — « délicieux » décrit…", "un goût agréable", "une direction", "une heure"),
+  ],
+  "Les pièces de la maison": [
+    makeExercise("La voiture est dans…", "le garage", "la cuisine", "la salle de bains"),
+    makeExercise("On reçoit les invités dans…", "le salon", "le grenier", "la cave"),
+    makeExercise("Complétez : La salle de bains est ___ la chambre.", "à côté de", "parce que", "pendant"),
+    makeExercise("Rappel — où prépare-t-on le dîner ?", "Dans la cuisine", "Dans le couloir", "Dans le jardin"),
+    makeExercise("Quel mot désigne une maison avec plusieurs étages ?", "Un immeuble", "Une assiette", "Un magasin"),
+  ],
+  "Les meubles et les objets": [
+    makeExercise("On conserve les aliments au frais dans…", "un réfrigérateur", "une armoire", "un bureau"),
+    makeExercise("Le contraire de « devant » est…", "derrière", "sur", "entre"),
+    makeExercise("Complétez : Les clés sont ___ la table.", "sur", "à", "chez"),
+    makeExercise("Quel objet sert à s'asseoir ?", "Un fauteuil", "Un miroir", "Un rideau"),
+    makeExercise("Rappel — que trouve-t-on dans une chambre ?", "Un lit", "Un four", "Un feu rouge"),
+  ],
+  "Décrire son logement": [
+    makeExercise("Complétez : Nous ___ dans un appartement.", "habitons", "habitez", "habite"),
+    makeExercise("Un logement calme est un logement…", "peu bruyant", "très petit", "sans fenêtres"),
+    makeExercise("Choisissez la phrase correcte.", "Il y a trois pièces.", "Il est trois pièces.", "Il a trois pièces sont."),
+    makeExercise("Rappel — le contraire de « grand » est…", "petit", "large", "haut"),
+    makeExercise("Ma chambre est claire et ___.", "lumineuse", "lumineux", "lumineuses"),
+  ],
+  "Les vêtements": [
+    makeExercise("Quand il pleut, je prends…", "un imperméable", "un maillot de bain", "des lunettes de soleil"),
+    makeExercise("Complétez : Il porte ___ pantalon noir.", "un", "une", "des"),
+    makeExercise("Que met-on autour du cou en hiver ?", "Une écharpe", "Une ceinture", "Une montre"),
+    makeExercise("Rappel — quel vêtement porte-t-on aux pieds ?", "Des chaussures", "Une veste", "Un chapeau"),
+    makeExercise("Le pluriel de « une chaussure rouge » est…", "des chaussures rouges", "des chaussure rouge", "des chaussures rouge"),
+  ],
+  "Au magasin": [
+    makeExercise("Le vendeur demande « Quelle taille faites-vous ? ». Il parle…", "des vêtements", "de votre adresse", "de l'heure"),
+    makeExercise("Pour dire que le prix est trop élevé : ", "C'est trop cher.", "C'est trop tard.", "C'est trop loin."),
+    makeExercise("Complétez : Je voudrais ___ essayer cette veste.", "l'", "la de", "les à"),
+    makeExercise("Rappel — où paie-t-on les achats ?", "À la caisse", "À l'entrée", "Au parking"),
+    makeExercise("Une réduction signifie…", "une baisse du prix", "une hausse du prix", "une fermeture"),
+  ],
+  "Les couleurs et les tailles": [
+    makeExercise("Le mélange du rouge et du blanc donne…", "du rose", "du vert", "du noir"),
+    makeExercise("Complétez : Des chemises ___.", "bleues", "bleu", "bleue"),
+    makeExercise("Quelle taille est la plus petite ?", "XS", "L", "XL"),
+    makeExercise("Rappel — quel est le féminin de « noir » ?", "noire", "noirs", "noir"),
+    makeExercise("Une taille « XL » est…", "très grande", "très petite", "moyenne"),
+  ],
+  "Les activités quotidiennes": [
+    makeExercise("Je me réveille à 7 h, puis je ___.", "me lève", "me couche", "dors"),
+    makeExercise("Complétez : Nous ___ nos devoirs le soir.", "faisons", "faites", "font"),
+    makeExercise("Après le déjeuner, je ___ mes dents.", "me brosse", "me brosses", "me brosser"),
+    makeExercise("Rappel — quel verbe signifie « to listen » ?", "écouter", "regarder", "marcher"),
+    makeExercise("Le matin, avant de sortir, je prends…", "mon petit-déjeuner", "mon dîner", "mon sommeil"),
+  ],
+  "Les sports et les loisirs": [
+    makeExercise("On joue au football avec…", "un ballon", "une raquette", "un pinceau"),
+    makeExercise("Je fais ___ natation le dimanche.", "de la", "du", "des"),
+    makeExercise("Quel loisir se pratique avec un livre ?", "La lecture", "La danse", "La course"),
+    makeExercise("Rappel — quel sport se pratique dans l'eau ?", "La natation", "Le cyclisme", "Le ski"),
+    makeExercise("Complétez : Ils ___ de la guitare.", "jouent", "joue", "jouons"),
+  ],
+  "Le futur proche": [
+    makeExercise("Demain, tu ___ visiter le musée.", "vas", "va", "allons"),
+    makeExercise("Complétez : Nous allons ___ un gâteau.", "préparer", "préparons", "préparé"),
+    makeExercise("Quelle phrase parle de demain ?", "Elle va travailler demain.", "Elle a travaillé hier.", "Elle travaille maintenant."),
+    makeExercise("Rappel — le verbe « aller » avec « ils » est…", "vont", "allez", "vas"),
+    makeExercise("Ce soir, je ___ regarder un film.", "vais", "va", "vont"),
+  ],
+};
+
 const newUnits = [
   { title: "Les aliments et les repas", description: "Nommer les aliments, commander et parler de ses goûts.", lessons: [
     { title: "Les aliments", exercises: [
@@ -334,6 +468,44 @@ const newUnits = [
       { question: "Ils ___ partir bientôt.", options: ["vont", "va", "allons"], correctIndex: 0 },
     ]},
   ]},
+  { title: "Révision finale — A1", description: "Réutiliser les acquis du niveau A1 dans des situations simples et variées.", lessons: [
+    { title: "Révision : se présenter et vivre au quotidien", exercises: [
+      { question: "Complétez : Bonjour, je ___ Lina et j'___ à Alger.", options: ["m'appelle / habite", "appelles / habites", "appelle / habitons"], correctIndex: 0 },
+      { question: "Choisissez la phrase correcte.", options: ["Nous sommes étudiants et nous parlons français.", "Nous est étudiants et parlons français.", "Nous sommes étudiant et parle français."], correctIndex: 0 },
+      { question: "Il est 7 h 30. Comment dit-on ?", options: ["Sept heures et demie", "Sept heures et quart", "Huit heures et demie"], correctIndex: 0 },
+      { question: "Le frère de ma mère est mon…", options: ["oncle", "neveu", "cousin"], correctIndex: 0 },
+      { question: "Elle a les cheveux ___.", options: ["longs", "long", "longue"], correctIndex: 0 },
+      { question: "Rappel — pour saluer le soir, je dis…", options: ["Bonsoir", "Bonne nuit (en arrivant)", "Bonjour"], correctIndex: 0 },
+      { question: "Complétez : Hier, je ___ à l'école. (A1: présent simple context)", options: ["vais", "va", "allez"], correctIndex: 0 },
+      { question: "Quelle question demande l'âge ?", options: ["Quel âge as-tu ?", "Où habites-tu ?", "Quelle heure est-il ?"], correctIndex: 0 },
+      { question: "Choisissez la bonne réponse : « Enchanté ! »", options: ["Enchanté(e) !", "À demain matin hier.", "Je voudrais l'addition."], correctIndex: 0 },
+      { question: "Rappel — « au revoir » s'utilise quand on…", options: ["quitte quelqu'un", "demande un prix", "commande un repas"], correctIndex: 0 },
+    ]},
+    { title: "Révision : situations de la vie courante", exercises: [
+      { question: "Au restaurant, vous commandez poliment…", options: ["Je voudrais une soupe, s'il vous plaît.", "Je suis une soupe.", "Où habite la soupe ?"], correctIndex: 0 },
+      { question: "Je ___ les pommes, mais je n'aime pas les bananes.", options: ["préfère", "préférez", "préférons"], correctIndex: 0 },
+      { question: "Où achète-t-on des médicaments ?", options: ["À la pharmacie", "À la boulangerie", "À la gare"], correctIndex: 0 },
+      { question: "Le livre est ___ la table.", options: ["sur", "demain", "parce que"], correctIndex: 0 },
+      { question: "Pour demander le prix, dites…", options: ["Combien ça coûte ?", "Comment tu t'appelles ?", "À quelle heure tu dors ?"], correctIndex: 0 },
+      { question: "Rappel — où achète-t-on du pain ?", options: ["À la boulangerie", "À la banque", "À la mairie"], correctIndex: 0 },
+      { question: "Complétez : Elle porte ___ robe bleue.", options: ["une", "un", "des"], correctIndex: 0 },
+      { question: "La maison possède deux chambres. « Possède » signifie…", options: ["a", "vend", "cherche"], correctIndex: 0 },
+      { question: "Que signifie « tournez à gauche » ?", options: ["Changez de direction vers la gauche", "Continuez tout droit", "Arrêtez de marcher"], correctIndex: 0 },
+      { question: "Rappel — pour demander poliment son chemin, commencez par…", options: ["Excusez-moi…", "Donne-moi…", "Dépêche-toi…"], correctIndex: 0 },
+    ]},
+    { title: "Révision : projets, images et compréhension", exercises: [
+      { question: "Demain, nous ___ visiter un musée.", options: ["allons", "sommes", "avons"], correctIndex: 0 },
+      { question: "Quel fruit est généralement jaune ?", options: ["Une banane", "Une fraise", "Une myrtille"], correctIndex: 0 },
+      { question: "Choisissez la phrase correcte.", options: ["Ils jouent au tennis le samedi.", "Ils joue au tennis le samedi.", "Ils jouons au tennis le samedi."], correctIndex: 0 },
+      { question: "Je fais ___ vélo avec mes amis.", options: ["du", "de la", "des"], correctIndex: 0 },
+      { question: "Quel mot est le contraire de « bruyant » ?", options: ["calme", "cher", "étroit"], correctIndex: 0 },
+      { question: "Rappel — le futur proche se construit avec…", options: ["aller + infinitif", "être + adjectif", "avoir + nom"], correctIndex: 0 },
+      { question: "Vous entendez : « Je prends le bus à huit heures ». Quand la personne prend-elle le bus ?", options: ["À 8 h", "À 9 h", "À 10 h"], correctIndex: 0 },
+      { question: "Complétez : Mes amis ___ à Oran.", options: ["habitent", "habite", "habitez"], correctIndex: 0 },
+      { question: "Quelle phrase exprime une activité de loisir ?", options: ["Je lis un roman le soir.", "Je paie la facture.", "Je demande mon chemin."], correctIndex: 0 },
+      { question: "Bilan — quelle phrase est correcte ?", options: ["Aujourd'hui, je travaille et ce soir je vais regarder un film.", "Aujourd'hui, je travailler et ce soir je va regarder un film.", "Aujourd'hui, je travailles et ce soir je vais regardé un film."], correctIndex: 0 },
+    ]},
+  ]},
 ];
 
 async function main() {
@@ -362,6 +534,7 @@ async function main() {
         }).returning();
       }
       lessons[lessonData.title] = lessonData.exercises as unknown as readonly Exercise[];
+      lessons[lessonData.title] = [...(lessons[lessonData.title] ?? []), ...(topUpExercises[lessonData.title] ?? [])];
     }
   }
 
