@@ -1,6 +1,7 @@
 export type OfflineTranslation = { ar: string; en: string; es: string };
 
 const rows = `bonjour|صباح الخير؛ مرحبًا|hello; good morning|hola; buenos días
+quelqu'un|شخص ما|someone|alguien
 bonsoir|مساء الخير|good evening|buenas noches
 salut|مرحبًا؛ أهلًا|hi; bye|hola; adiós
 bienvenue|مرحبًا بك|welcome|bienvenido
