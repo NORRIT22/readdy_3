@@ -1,35 +1,34 @@
 # Readdy
 
-**Smart reading and contextual translation for documents.**
+**A focused language-learning application.**
 
-Readdy is a browser-based reading workspace designed to make working with multilingual documents more accessible. Its interface supports Arabic right-to-left reading alongside English and French content.
+Readdy helps learners build language skills through structured paths, interactive lessons, vocabulary practice, and visible progress.
 
-## Highlights
+## Product scope
 
-- Document-oriented reading interface.
-- OCR-powered text extraction workflow.
-- Context-aware reading and translation experience.
-- Light and dark themes.
-- Responsive layout for different screen sizes.
+This repository contains the Readdy language-learning application in the `fluent/` directory.
 
-## Getting started
+The following are separate products and are intentionally not embedded in Readdy:
+- The document reader, maintained independently.
+- The TOEFL preparation application, maintained independently.
 
-1. Clone this repository.
-2. Open `index.html` in a modern browser.
-3. Allow the required browser capabilities when prompted.
-4. For OCR and document processing, ensure the configured third-party libraries can load.
+## Technology
 
-## Technologies
+- Next.js and React
+- TypeScript and Tailwind CSS
+- Clerk authentication
+- Neon PostgreSQL with Drizzle ORM
 
-The current front end references browser-based libraries including PDF.js, Mammoth.js, and Tesseract.js.
+## Local development
 
-## Security and privacy
+1. Enter the `fluent/` directory.
+2. Install dependencies with `npm install`.
+3. Configure the environment variables described in `fluent/README.md`.
+4. Run `npm run dev` and open http://localhost:3000.
 
-Only open documents you are authorised to access. Avoid uploading confidential documents to services you do not trust. Do not commit credentials or private data.
+## Security
 
-## Status
-
-Under active development.
+Never commit environment files, credentials, private keys, or personal data.
 
 ---
 
