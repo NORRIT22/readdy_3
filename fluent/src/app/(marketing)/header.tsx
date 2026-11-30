@@ -22,7 +22,7 @@ export const Header = () => {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          <a href="#product-tour" className="text-[13px] font-bold text-[#667085] transition hover:text-[#7657E8] dark:text-[#A7B1C5] dark:hover:text-[#C7BAFF]">Product tour</a>
+          <a href="#experience" className="text-[13px] font-bold text-[#667085] transition hover:text-[#7657E8] dark:text-[#A7B1C5] dark:hover:text-[#C7BAFF]">Learning experience</a>
           <a href="#how-it-works" className="text-[13px] font-bold text-[#667085] transition hover:text-[#7657E8] dark:text-[#A7B1C5] dark:hover:text-[#C7BAFF]">How it works</a>
           <a href="#momentum" className="text-[13px] font-bold text-[#667085] transition hover:text-[#7657E8] dark:text-[#A7B1C5] dark:hover:text-[#C7BAFF]">Your progress</a>
         </nav>
