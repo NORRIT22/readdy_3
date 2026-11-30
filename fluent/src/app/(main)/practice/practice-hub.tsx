@@ -70,28 +70,38 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const storageKey = `readdy-review-v1:${userId}`;
-  const dueCount = useMemo(() => {
-    const now = Date.now();
-    return items.filter((item) => !reviewRecords[item.id] || reviewRecords[item.id].dueAt <= now).length;
-  }, [items, reviewRecords]);
+  const [now, setNow] = useState(0);
+  const dueCount = reviewReady
+    ? items.filter((item) => !reviewRecords[item.id] || reviewRecords[item.id].dueAt <= now).length
+    : 0;
 
   useEffect(() => {
-    let saved: Record<number, ReviewRecord> = {};
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw) saved = JSON.parse(raw) as Record<number, ReviewRecord>;
-    } catch {
-      saved = {};
-    }
+    const timer = window.setTimeout(() => {
+      let saved: Record<number, ReviewRecord> = {};
+      try {
+        const raw = window.localStorage.getItem(storageKey);
+        if (raw) saved = JSON.parse(raw) as Record<number, ReviewRecord>;
+      } catch {
+        saved = {};
+      }
 
-    setReviewRecords(saved);
-    const now = Date.now();
-    const due = items.filter((item) => !saved[item.id] || saved[item.id].dueAt <= now);
-    const initialDeck = due.slice(0, SESSION_SIZE);
-    setDeck(initialDeck);
-    setSessionTotal(initialDeck.length);
-    setReviewReady(true);
+      const currentTime = Date.now();
+      const due = items.filter((item) => !saved[item.id] || saved[item.id].dueAt <= currentTime);
+      const initialDeck = due.slice(0, SESSION_SIZE);
+      setReviewRecords(saved);
+      setDeck(initialDeck);
+      setSessionTotal(initialDeck.length);
+      setNow(currentTime);
+      setReviewReady(true);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, [items, storageKey]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     return () => {
