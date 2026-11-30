@@ -138,10 +138,10 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
     setRevealed(false);
   };
 
-  const restartSession = () => {
+  const restartSession = (reviewAll = false) => {
     const now = Date.now();
     const due = items.filter((item) => !reviewRecords[item.id] || reviewRecords[item.id].dueAt <= now);
-    const nextDeck = (due.length > 0 ? due : items).slice(0, SESSION_SIZE);
+    const nextDeck = (reviewAll ? items : due).slice(0, SESSION_SIZE);
     setDeck(nextDeck);
     setSessionTotal(nextDeck.length);
     setKnownCount(0);
@@ -350,11 +350,13 @@ export const PracticeHub = ({ userId, courseTitle, items }: Props) => {
             </div>
             <h2 className="text-xl font-extrabold text-foreground">اكتملت جلسة المراجعة</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              {dueCount === 0\n                ? "مراجعتك محدثة الآن. ستعود البطاقات تلقائيًا عندما يحين موعد مراجعتها."\n                : `أتقنت ${knownCount} بطاقة، وحددت ${againCount} بطاقة لتعود خلال عشر دقائق.`}
+              {dueCount === 0
+                ? "مراجعتك محدثة الآن. ستعود البطاقات تلقائيًا عندما يحين موعد مراجعتها."
+                : `أتقنت ${knownCount} بطاقة، وحددت ${againCount} بطاقة لتعود خلال عشر دقائق.`}
             </p>
             <div className="mt-6 flex justify-center gap-3">
-              <button type="button" onClick={restartSession} className="inline-flex items-center gap-2 rounded-xl bg-[#7657E8] px-5 py-3 text-sm font-bold text-white hover:bg-[#6547d7]">
-                <RotateCcw className="h-4 w-4" /> جلسة جديدة
+              <button type="button" onClick={() => restartSession(dueCount === 0)} className="inline-flex items-center gap-2 rounded-xl bg-[#7657E8] px-5 py-3 text-sm font-bold text-white hover:bg-[#6547d7]">
+                <RotateCcw className="h-4 w-4" /> {dueCount === 0 ? "مراجعة شاملة الآن" : "جلسة جديدة"}
               </button>
             </div>
           </div>
