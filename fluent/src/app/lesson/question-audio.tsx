@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Volume2 } from "lucide-react";
 
 type Props = {
   text: string;
@@ -37,18 +37,11 @@ export const QuestionAudio = ({
 
   const speak = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window) || !spokenText) return;
-
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(spokenText);
     const voice = pickFrenchVoice(window.speechSynthesis.getVoices());
-
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang || "fr-FR";
-    } else {
-      utterance.lang = "fr-FR";
-    }
-
+    utterance.lang = voice?.lang || "fr-FR";
+    if (voice) utterance.voice = voice;
     utterance.rate = 0.9;
     utterance.pitch = 0.94;
     utterance.onstart = () => setSpeaking(true);
@@ -63,7 +56,6 @@ export const QuestionAudio = ({
       setSpeaking(false);
       return;
     }
-
     const timer = window.setTimeout(speak, 220);
     return () => {
       window.clearTimeout(timer);
@@ -76,31 +68,23 @@ export const QuestionAudio = ({
 
   return (
     <div className="readdy-audio-tools" aria-label="أدوات الاستماع والترجمة">
-      <div className="readdy-audio-main">
-        <button
-          type="button"
-          onClick={speak}
-          disabled={!spokenText}
-          className="readdy-audio-play"
-          aria-label="إعادة الاستماع إلى السؤال"
-          title="إعادة الاستماع"
-        >
-          <Volume2 className={"h-4 w-4 " + (speaking ? "animate-pulse" : "")} />
-        </button>
-        <div className="readdy-audio-copy">
-          <span className="readdy-audio-title">استمع إلى السؤال</span>
-          <span className="readdy-audio-state" aria-live="polite">
-            {speaking ? "يُقرأ الآن" : automaticReading ? "القراءة التلقائية مفعّلة" : "القراءة التلقائية متوقفة"}
-          </span>
-        </div>
-      </div>
-
+      <button
+        type="button"
+        onClick={speak}
+        disabled={!spokenText}
+        className={"readdy-audio-play" + (speaking ? " is-speaking" : "")}
+        aria-label="إعادة الاستماع إلى السؤال"
+        title="إعادة الاستماع"
+      >
+        <Volume2 className="h-4 w-4" />
+      </button>
+      <span className="readdy-audio-caption" aria-live="polite">
+        {speaking ? "يُقرأ الآن" : "استمع إلى السؤال"}
+      </span>
       <span className="readdy-audio-divider" aria-hidden="true" />
-
-      <div className="readdy-language-wrap">
-        <label className="readdy-language-label" htmlFor="readdy-native-language">الترجمة</label>
+      <label className="readdy-language-wrap">
+        <span className="readdy-language-label">الترجمة</span>
         <select
-          id="readdy-native-language"
           value={nativeLanguage}
           onChange={(event) => onNativeLanguageChange(event.target.value)}
           className="readdy-language-select"
@@ -110,17 +94,17 @@ export const QuestionAudio = ({
             <option key={language.value} value={language.value}>{language.label}</option>
           ))}
         </select>
-      </div>
-
+      </label>
       <button
         type="button"
+        role="switch"
+        aria-checked={automaticReading}
         onClick={() => setAutomaticReading((value) => !value)}
-        className="readdy-audio-auto"
+        className={"readdy-audio-toggle" + (automaticReading ? " is-on" : "")}
         aria-label={automaticReading ? "إيقاف القراءة التلقائية" : "تشغيل القراءة التلقائية"}
-        title={automaticReading ? "إيقاف القراءة التلقائية" : "تشغيل القراءة التلقائية"}
-        aria-pressed={automaticReading}
+        title={automaticReading ? "القراءة التلقائية مفعّلة" : "القراءة التلقائية متوقفة"}
       >
-        {automaticReading ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+        <span />
       </button>
     </div>
   );
