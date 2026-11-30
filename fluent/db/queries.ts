@@ -3,6 +3,7 @@ import db from "./drizzle";
 import { auth } from "@clerk/nextjs/server";
 import { and, asc, desc, eq } from "drizzle-orm";
 import {
+  challengeOptions,
   challengeProgress,
   challenges,
   courses,
