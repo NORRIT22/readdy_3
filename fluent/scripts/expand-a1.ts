@@ -649,16 +649,19 @@ async function main() {
     const ownChallenges = lesson.challenges.filter(
       (challenge) => challenge.challengeOptions.length >= 2,
     );
-    const sourcePool = [...previousChallenges.slice(-12), ...ownChallenges];
-    if (sourcePool.length === 0) continue;
+    const recallPool = previousChallenges.slice(-12);
+    if (ownChallenges.length === 0 && recallPool.length === 0) continue;
+    const recallCount = recallPool.length > 0 ? Math.min(3, missing) : 0;
 
     const existingQuestions = new Set(lesson.challenges.map((challenge) => challenge.question));
     let nextOrder = Math.max(0, ...lesson.challenges.map((challenge) => challenge.order)) + 1;
     let addedForLesson = 0;
 
     for (let index = 0; index < missing; index += 1) {
-      const source = sourcePool[index % sourcePool.length];
-      const isRecall = previousChallenges.length > 0 && index < Math.min(3, missing);
+      const isRecall = index < recallCount;
+      const source = isRecall
+        ? recallPool[index % recallPool.length]
+        : ownChallenges[(index - recallCount) % Math.max(ownChallenges.length, 1)] ?? recallPool[index % recallPool.length];
       let question = isRecall
         ? `Rappel — ${source.question}`
         : `Révision — ${source.question}`;
