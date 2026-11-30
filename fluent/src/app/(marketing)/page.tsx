@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProductShowcase } from "./product-showcase";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -223,6 +224,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ProductShowcase />
 
       <section id="experience" className="w-full bg-white py-24 dark:bg-[#0B1222] sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
