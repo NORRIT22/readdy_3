@@ -217,41 +217,33 @@ html {
 }
 
 
-/* Lesson interactions — quiet, integrated Readdy styling */
+/* Lesson interactions — compact controls integrated into Readdy */
 .readdy-audio-tools {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted-foreground);
-}
-
-.readdy-audio-main,
-.readdy-language-wrap {
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  color: var(--muted-foreground);
 }
 
 .readdy-audio-play {
   display: inline-flex;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(118 87 232 / 18%);
-  border-radius: 11px;
-  background: rgb(118 87 232 / 8%);
-  color: var(--brand-violet);
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted-foreground);
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
-.readdy-audio-play:hover:not(:disabled) {
-  transform: translateY(-1px);
-  border-color: rgb(118 87 232 / 34%);
-  background: rgb(118 87 232 / 13%);
+.readdy-audio-play:hover:not(:disabled),
+.readdy-audio-play.is-speaking {
+  background: var(--muted);
+  color: var(--brand-violet);
 }
 
 .readdy-audio-play:disabled {
@@ -259,60 +251,52 @@ html {
   opacity: .45;
 }
 
-.readdy-audio-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 2px;
-  line-height: 1.25;
-}
-
-.readdy-audio-title {
-  color: var(--foreground);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.readdy-audio-state {
+.readdy-audio-caption {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .readdy-audio-divider {
   width: 1px;
-  height: 22px;
+  height: 18px;
   flex: 0 0 auto;
+  margin-inline: 3px;
   background: var(--border);
 }
 
 .readdy-language-wrap {
-  gap: 7px;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
 }
 
 .readdy-language-label {
   color: var(--muted-foreground);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .readdy-language-select {
-  max-width: 118px;
-  height: 30px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  max-width: 112px;
+  height: 29px;
+  border: 0;
+  border-radius: 7px;
   background: transparent;
-  padding: 0 7px;
+  padding: 0 5px;
   color: var(--foreground);
   font: inherit;
   font-size: 11px;
   font-weight: 600;
   outline: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+  transition: background-color 140ms ease;
 }
 
 .readdy-language-select:hover,
 .readdy-language-select:focus-visible {
-  border-color: var(--border);
   background: var(--muted);
 }
 
@@ -321,21 +305,36 @@ html {
   color: var(--card-foreground);
 }
 
-.readdy-audio-auto {
+.readdy-audio-toggle {
+  position: relative;
   display: inline-flex;
-  width: 30px;
-  height: 30px;
+  width: 29px;
+  height: 17px;
   flex: 0 0 auto;
   align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  color: var(--muted-foreground);
-  transition: background-color 150ms ease, color 150ms ease;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted);
+  padding: 2px;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.readdy-audio-auto:hover {
-  background: var(--muted);
-  color: var(--foreground);
+.readdy-audio-toggle span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.readdy-audio-toggle.is-on {
+  border-color: var(--brand-violet);
+  background: var(--brand-violet);
+}
+
+.readdy-audio-toggle.is-on span {
+  background: white;
+  transform: translateX(12px);
 }
 
 .readdy-question-bubble {
@@ -421,20 +420,18 @@ html {
 @media (max-width: 540px) {
   .readdy-audio-tools {
     flex-wrap: wrap;
-    column-gap: 10px;
-    row-gap: 7px;
+    column-gap: 7px;
+    row-gap: 5px;
   }
 
-  .readdy-audio-main {
-    flex: 1 1 auto;
-  }
-
-  .readdy-language-wrap {
-    margin-left: auto;
+  .readdy-audio-caption,
+  .readdy-language-label {
+    font-size: 10px;
   }
 
   .readdy-audio-divider {
-    display: none;
+    height: 16px;
+    margin-inline: 1px;
   }
 
   .readdy-question-bubble {
