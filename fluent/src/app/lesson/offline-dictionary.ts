@@ -1,6 +1,6 @@
 export type OfflineTranslation = { ar: string; en: string; es: string };
 
-const rows = `"bonjour|صباح الخير؛ مرحبًا|hello; good morning|hola; buenos días
+const rows = `bonjour|صباح الخير؛ مرحبًا|hello; good morning|hola; buenos días
 bonsoir|مساء الخير|good evening|buenas noches
 salut|مرحبًا؛ أهلًا|hi; bye|hola; adiós
 bienvenue|مرحبًا بك|welcome|bienvenido
@@ -971,7 +971,313 @@ xs|مقاس XS|size XS|talla XS
 taha|طه|Taha|Taha
 lina|لينا|Lina|Lina
 eiffel|إيفل|Eiffel|Eiffel
-`.trim().split("\n");
+
+aboie|ينبح|barks|ladra
+accompagne|يرافق|accompanies|acompaña
+accompagner|يرافق|to accompany|acompañar
+achète|يشتري|buys|compra
+affiche|ملصق؛ يعرض|poster; displays|cartel; muestra
+affichée|معروضة|displayed|mostrada
+afficher|يعرض|to display|mostrar
+agréable|ممتع|pleasant|agradable
+aide|مساعدة؛ يساعد|help; helps|ayuda
+allô|ألو|hello (on the phone)|diga
+animé|متحرك؛ نشيط|animated; lively|animado
+appel|مكالمة؛ نداء|call|llamada
+appeler|يتصل؛ ينادي|to call|llamar
+appelé|مسمّى؛ اتصل|called|llamado
+applaudissement|تصفيق|applause|aplauso
+apporte|يجلب|brings|trae
+appétit|شهية|appetite|apetito
+arrivant|واصل؛ قادم|arriving|llegando
+arrête|يتوقف؛ أوقف|stops; stop|para
+arrêtez|توقفوا|stop|paren
+artistique|فني|artistic|artístico
+asseoir|يجلس|to sit down|sentarse
+assistons|نحضر|we attend|asistimos
+assois|أجلس|sit down|siéntate
+assoit|يجلس|sits down|se sienta
+aversion|نفور|aversion|aversión
+bain|حمام|bath|baño
+bancaire|مصرفي|banking|bancario
+bel|جميل (قبل اسم مذكر)|handsome; beautiful|bello
+boucherie|ملحمة|butcher's shop|carnicería
+bouché|مسدود|blocked|atascado
+bougie|شمعة|candle|vela
+boulanger|خباز|baker|panadero
+boulangerie|مخبزة|bakery|panadería
+bruit|ضجيج|noise|ruido
+calendrier|تقويم|calendar|calendario
+carré|مربع|square|cuadrado
+carton|ورق مقوى؛ صندوق|cardboard; box|cartón
+cas|حالة|case|caso
+casque|خوذة|helmet|casco
+cercle|دائرة|circle|círculo
+certains|بعض|some; certain|algunos
+chaleur|حرارة|heat|calor
+changez|غيّروا|change|cambien
+chante|يغني|sings|canta
+chariot|عربة|cart|carrito
+cicatrice|ندبة|scar|cicatriz
+circule|يتنقل|moves; circulates|circula
+classique|كلاسيكي|classic|clásico
+clique|ينقر|clicks|hace clic
+colis|طرد بريدي|parcel|paquete
+commandez|اطلبوا|order|pidan
+complétez|أكملوا|complete|completen
+compte|حساب؛ يعدّ|account; counts|cuenta
+compteur|عداد|meter; counter|contador
+confirme|يؤكد|confirms|confirma
+conseille|ينصح|advises|aconseja
+conseiller|ينصح|to advise|aconsejar
+conserve|يحفظ|keeps; preserves|conserva
+conserver|يحفظ|to preserve|conservar
+construit|يبني|builds|construye
+consulte|يستشير؛ يراجع|consults|consulta
+consulter|يستشير|to consult|consultar
+contient|يحتوي|contains|contiene
+continuez|واصلوا|continue|continúen
+contraire|عكس|opposite|contrario
+conversation|محادثة|conversation|conversación
+convient|يناسب|is suitable|conviene
+correcte|صحيح|correct|correcto
+coucou|مرحبًا (غير رسمي)|hey; hi|hola
+coule|يسيل|flows|fluye
+couler|يسيل|to flow|fluir
+coupe|يقطع؛ كأس|cuts; cup|corta; copa
+couper|يقطع|to cut|cortar
+cour|ساحة|courtyard|patio
+couvre|يغطي|covers|cubre
+couvrir|يغطي|to cover|cubrir
+crée|ينشئ|creates|crea
+cuire|يطبخ|to cook|cocinar
+cuisson|طهي|cooking|cocción
+cultivent|يزرعون|they cultivate|cultivan
+date|تاريخ|date|fecha
+donne|يعطي|gives|da
+double|مزدوج؛ يضاعف|double|doble
+droit|حق؛ مستقيم|right; straight|derecho
+dure|يدوم؛ صعب|lasts; hard|dura
+décrit|يصف|describes|describe
+décrire|يصف|to describe|describir
+déjeune|يتناول الغداء|has lunch|almuerza
+délivrés|مُسلَّمة|delivered|entregados
+délivrer|يسلّم|to deliver|entregar
+dépêche|إرسال عاجل|dispatch|despacho
+dépêcher|يستعجل|to hurry|apresurarse
+désigne|يشير إلى|designates|designa
+désigner|يعيّن؛ يشير إلى|to designate|designar
+désirez|ترغبون|would you like|desean
+désirer|يرغب|to desire|desear
+détend|يريح|relaxes|relaja
+détendre|يريح|to relax|relajar
+emporte|يأخذ معه|takes away|se lleva
+emprunte|يستعير|borrows|toma prestado
+emprunter|يستعير|to borrow|pedir prestado
+enchanté|تشرفت بلقائك|delighted to meet you|encantado
+enlever|يزيل؛ يخلع|to remove; take off|quitar
+enregistre|يسجل|records|registra
+entendez|تسمعون|you hear|oyen
+enveloppe|ظرف رسالة|envelope|sobre
+envoie|يرسل|sends|envía
+exact|دقيق؛ صحيح|exact|exacto
+exprime|يعبر|expresses|expresa
+exprimer|يعبر عن|to express|expresar
+face|وجه؛ جانب|face; side|cara
+familière|مألوفة|familiar|familiar
+fatigue|تعب|tiredness|cansancio
+fatiguer|يتعب|to tire|cansar
+ferme|يغلق؛ مزرعة|closes; farm|cierra; granja
+fermé|مغلق|closed|cerrado
+fois|مرة|time; occasion|vez
+forme|شكل|shape; form|forma
+formule|صيغة|formula|fórmula
+formuler|يصوغ|to formulate|formular
+gamelle|وعاء طعام|bowl|cuenco
+garde|يحرس؛ يحتفظ|keeps; guards|guarda
+garder|يحتفظ|to keep|guardar
+généralement|عادةً|generally|generalmente
+hauteur|ارتفاع|height|altura
+hurle|يعوي؛ يصرخ|howls; shouts|aúlla; grita
+imprime|يطبع|prints|imprime
+incendie|حريق|fire|incendio
+indique|يشير|indicates|indica
+indiquer|يشير|to indicate|indicar
+installe|يثبّت؛ يركّب|installs|instala
+installons|نثبّت|we install|instalamos
+intense|شديد|intense|intenso
+interdit|ممنوع|forbidden|prohibido
+interdire|يمنع|to forbid|prohibir
+interviennent|يتدخلون|intervene|intervienen
+intervenir|يتدخل|to intervene|intervenir
+intérieur|داخل؛ داخلي|inside; interior|interior
+jointe|مرفقة|attached|adjunta
+joindre|يرفق؛ يصل|to attach; join|adjuntar
+laisse|يترك|leaves|deja
+laisser|يترك|to leave|dejar
+laitiers|ألبان|dairy products|lácteos
+lancer|يرمي؛ يطلق|to throw; launch|lanzar
+largeur|عرض|width|anchura
+lettre|رسالة؛ حرف|letter|carta; letra
+libre|حر|free|libre
+lieu|مكان|place|lugar
+ligne|خط؛ سطر|line|línea
+longueur|طول|length|longitud
+lumière|ضوء|light|luz
+mammifère|حيوان ثديي|mammal|mamífero
+manière|طريقة|way; manner|manera
+marin|بحري|marine|marino
+maternelle|روضة؛ أمومي|nursery; maternal|infantil; materna
+mauvaise|سيئة|bad|mala
+mesure|قياس|measurement|medida
+mesurer|يقيس|to measure|medir
+mixeur|خلاط|blender|batidora
+moitié|نصف|half|mitad
+montent|يصعدون|go up|suben
+moteur|محرك|engine|motor
+municipale|بلدية|municipal|municipal
+métal|معدن|metal|metal
+nage|يسبح|swims|nada
+nettoie|ينظف|cleans|limpia
+numéro|رقم|number|número
+nus|عارون|naked|desnudos
+obtient|يحصل على|obtains|obtiene
+obtenir|يحصل على|to obtain|obtener
+on|نحن؛ المرء|one; we|uno; se
+oral|شفهي|oral|oral
+organise|ينظم|organizes|organiza
+organisons|ننظم|we organize|organizamos
+paiement|دفع|payment|pago
+parapluie|مظلة مطر|umbrella|paraguas
+parasol|مظلة شمسية|sunshade|sombrilla
+part|جزء؛ يغادر|part; leaves|parte; sale
+partage|يشارك|shares|comparte
+partager|يشارك|to share|compartir
+participe|يشارك|participates|participa
+participer|يشارك|to participate|participar
+permet|يسمح|allows|permite
+permettre|يسمح|to allow|permitir
+permis|رخصة؛ مسموح|licence; allowed|permiso
+personnelles|شخصية|personal|personales
+piscine|مسبح|swimming pool|piscina
+plaisir|متعة|pleasure|placer
+plantons|نزرع|we plant|plantamos
+plateforme|منصة|platform|plataforma
+plaît|يعجب|pleases|agrada
+plaire|يعجب|to please|agradar
+plie|يطوي|folds|dobla
+plier|يطوي|to fold|doblar
+polie|مهذبة|polite|educada
+poliment|بأدب|politely|educadamente
+pond|يبيض|lays eggs|pone huevos
+portefeuille|محفظة نقود|wallet|cartera
+pose|يضع|puts|pone
+poser|يضع|to put|poner
+possède|يمتلك|owns|posee
+posséder|يمتلك|to own|poseer
+possèdent|يمتلكون|they own|poseen
+possédons|نمتلك|we own|poseemos
+pousse|ينمو؛ يدفع|grows; pushes|crece; empuja
+poussent|ينمون|they grow|crecen
+poussière|غبار|dust|polvo
+pratique|عملي؛ يمارس|practical; practises|práctico; practica
+prises|مأخوذة؛ مقابس|taken; sockets|tomadas; enchufes
+proche|قريب|near|cercano
+produit|منتج؛ ينتج|product; produces|producto; produce
+produire|ينتج|to produce|producir
+promène|يتنزه|takes a walk|pasea
+protège|يحمي|protects|protege
+provoque|يسبب|causes|provoca
+provoquer|يسبب|to cause|provocar
+préfecture|محافظة|prefecture|prefectura
+préférence|تفضيل|preference|preferencia
+préparation|تحضير|preparation|preparación
+public|عام؛ الجمهور|public|público
+pédale|دواسة|pedal|pedal
+pédaler|يقود الدراجة|to pedal|pedalear
+que|أنّ؛ ماذا|that; what|que
+quelqu|شخص ما (من quelqu'un)|someone (part of quelqu'un)|alguien
+quitter|يغادر|to leave|dejar
+quittant|مغادرًا|leaving|saliendo
+quitte|يغادر|leaves|deja
+rails|قضبان|rails|rieles
+rail|سكة حديد|rail|riel
+range|يرتب|puts away|ordena
+rappeler|يذكّر؛ يعاود الاتصال|to remind; call back|recordar; devolver la llamada
+recette|وصفة|recipe|receta
+regardé|شاهد|watched|mirado
+rendez|تعطون؛ موعد|give; appointment|dan; cita
+rendre|يعيد؛ يجعل|to return; make|devolver; hacer
+rendu|أعاد|returned|devuelto
+rentrée|عودة؛ دخول مدرسي|return; school year start|regreso; vuelta al colegio
+ressemble|يشبه|resembles|se parece
+ressens|أشعر|I feel|siento
+ressent|يشعر|feels|siente
+retard|تأخر|delay|retraso
+retarder|يؤخر|to delay|retrasar
+roi|ملك|king|rey
+roue|عجلة|wheel|rueda
+récréation|استراحة مدرسية|school break|recreo
+réduit|يقلل؛ مخفّض|reduces; reduced|reduce; reducido
+réduire|يقلل|to reduce|reducir
+répare|يصلح|repairs|repara
+réponds|أجيب|I answer|respondo
+répéter|يكرر|to repeat|repetir
+réserve|يحجز؛ احتياطي|reserves; reserve|reserva
+réserver|يحجز|to reserve|reservar
+sac|حقيبة|bag|bolso
+saluer|يحيي|to greet|saludar
+salutation|تحية|greeting|saludo
+salé|مالح|salty|salado
+scolaire|مدرسي|school|escolar
+se|نفسه؛ ضمير انعكاسي|oneself|se
+sec|جاف|dry|seco
+selon|حسب|according to|según
+sert|يخدم؛ يُستعمل|serves|sirve
+servi|مُقدّم|served|servido
+servir|يخدم؛ يقدم|to serve|servir
+signifie|يعني|means|significa
+signifier|يعني|to mean|significar
+simple|بسيط|simple|simple
+sirop|شراب|syrup|jarabe
+sonne|يرن|rings|suena
+sonnerie|جرس؛ نغمة رنين|ringtone|tono de llamada
+souffle|نَفَس؛ يهب|breath; blows|aliento; sopla
+souhaite|يتمنى|wishes|desea
+souhaiter|يتمنى|to wish|desear
+sourit|يبتسم|smiles|sonríe
+souvenir|ذكرى|memory|recuerdo
+sucré|حلو|sweet|dulce
+suivi|متابعة؛ تابع|follow-up; followed|seguimiento; seguido
+suivre|يتبع|to follow|seguir
+surveillant|مراقب|supervisor|supervisor
+séance|جلسة|session|sesión
+sûr|متأكد؛ آمن|sure; safe|seguro
+tape|ينقر؛ يطبع|taps; types|teclea
+timbre|طابع بريدي؛ جرس|stamp; bell|sello; timbre
+tombe|يسقط|falls|cae
+touches|أزرار؛ مفاتيح|keys; buttons|teclas
+touche|يلمس|touches|toca
+toucher|يلمس|to touch|tocar
+tour|دور؛ برج|turn; tower|turno; torre
+tournez|انعطفوا|turn|giren
+traditionnelle|تقليدية|traditional|tradicional
+traditionnel|تقليدي|traditional|tradicional
+traverse|يعبر|crosses|cruza
+triangle|مثلث|triangle|triángulo
+utilise|يستخدم|uses|utiliza
+vague|موجة؛ غامض|wave; vague|ola; vago
+vaste|واسع|vast|vasto
+vestiaire|غرفة تبديل الملابس|changing room|vestuario
+vie|حياة|life|vida
+ça|هذا؛ ذلك|that; this|eso; esto
+électrique|كهربائي|electric|eléctrico
+électriques|كهربائية؛ كهربائيون|electric|eléctricos
+épice|بهار|spice|especia
+épices|توابل|spices|especias
+étrangère|أجنبية|foreign|extranjera
+étudions|ندرس|we study|estudiamos
+étudié|درس|studied|estudiado`.trim().split("\n");
 const dictionary: Record<string, OfflineTranslation> = {};
 
 for (const row of rows) {
