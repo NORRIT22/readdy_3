@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ProductShowcase } from "./product-showcase";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,10 +30,10 @@ const features = [
   {
     icon: BookOpenText,
     index: "01",
-    title: "Read with context",
+    title: "Build your vocabulary",
     description:
-      "Bring your documents and passages into a calmer reading space. Explore words without losing the meaning of the sentence around them.",
-    tag: "A reader that teaches",
+      "Meet useful words through guided lessons, active recall, and focused practice that helps new language stay with you.",
+    tag: "Learn, recall, remember",
   },
   {
     icon: Languages,
@@ -176,12 +175,12 @@ export default function Home() {
 
                 <div className="min-w-0 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div><p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#9A9FB0]">Reading room</p><p className="mt-0.5 text-xs font-extrabold text-[#182035] dark:text-white sm:text-sm">A little French, every day.</p></div>
+                    <div><p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#9A9FB0]">Today’s lesson</p><p className="mt-0.5 text-xs font-extrabold text-[#182035] dark:text-white sm:text-sm">A little French, every day.</p></div>
                     <span className="rounded-full bg-[#F0ECFF] px-2.5 py-1 text-[9px] font-extrabold text-[#684ED4] dark:bg-[#2C2454] dark:text-[#D7CEFF]">A1 · Beginner</span>
                   </div>
 
                   <div className="rounded-2xl border border-[#ECEAF2] bg-white p-3.5 dark:border-[#2A3850] dark:bg-[#111B2F] sm:p-5">
-                    <div className="flex items-center justify-between"><span className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#9A9FB0]">A short reading</span><span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#9A9FB0]"><Clock3 className="h-3 w-3" /> 2 min</span></div>
+                    <div className="flex items-center justify-between"><span className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#9A9FB0]">Reading exercise</span><span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#9A9FB0]"><Clock3 className="h-3 w-3" /> 2 min</span></div>
                     <h3 className="mt-3 text-[17px] font-extrabold tracking-tight text-[#111A30] dark:text-white sm:text-[21px]">Le matin en ville</h3>
                     <p className="mt-3 text-[11px] leading-[2.1] text-[#626C80] dark:text-[#AAB4C7] sm:text-[13px]">
                       Le soleil se lève doucement. Dans la rue, une
@@ -189,7 +188,7 @@ export default function Home() {
                       dorée apparaît sur les fenêtres. La ville commence à s’éveiller.
                     </p>
                     <div className="mt-4 flex items-center justify-between border-t border-[#F0EEF5] pt-3 dark:border-[#29364D]">
-                      <span className="text-[9px] font-semibold text-[#A0A5B3]">Tap a word to explore it</span>
+                      <span className="text-[9px] font-semibold text-[#A0A5B3]">Listen and practise pronunciation</span>
                       <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2EEFF] text-[#7657E8] dark:bg-[#2C2454]"><Volume2 className="h-3.5 w-3.5" /></span>
                     </div>
                   </div>
@@ -224,8 +223,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <ProductShowcase />
 
       <section id="experience" className="w-full bg-white py-24 dark:bg-[#0B1222] sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
