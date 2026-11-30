@@ -45,11 +45,14 @@ const pronounceWord = (word: string) => {
 
 const translateVisibleWord = (word: string, language: string) =>
   lookupOfflineTranslation(word, language) ??
-  (language === "ar" ? "لا توجد ترجمة محلية لهذه الكلمة بعد" : "Not in the offline glossary yet");
+  (language === "ar"
+    ? "لا توجد ترجمة محلية لهذه الكلمة بعد"
+    : "Not in the offline glossary yet");
 
 export const SmartText = ({ text, nativeLanguage, className }: Props) => {
+  // Keep apostrophe contractions together; split compounds so each word has its own entry.
   const tokens = useMemo(
-    () => text.split(/(\s+)/u),
+    () => text.split(/(\s+|[-–—/])/u),
     [text],
   );
   const [activeWord, setActiveWord] = useState<string | null>(null);
@@ -57,7 +60,8 @@ export const SmartText = ({ text, nativeLanguage, className }: Props) => {
   return (
     <span className={className}>
       {tokens.map((token, index) => {
-        if (!/[\p{L}\p{M}]/u.test(token)) {
+        // Only French/Latin words are treated as vocabulary. Arabic text remains untouched.
+        if (!/[A-Za-zÀ-ÿŒœÆæ]/u.test(token)) {
           return <span key={index}>{token}</span>;
         }
 
@@ -65,7 +69,9 @@ export const SmartText = ({ text, nativeLanguage, className }: Props) => {
           /^[^\p{L}\p{M}]+|[^\p{L}\p{M}'’-]+$/gu,
           "",
         );
-        if (!cleanWord) return <span key={index}>{token}</span>;
+        if (!cleanWord || !/[A-Za-zÀ-ÿŒœÆæ]/u.test(cleanWord)) {
+          return <span key={index}>{token}</span>;
+        }
 
         const isActive = activeWord === cleanWord;
         const meaning = isActive
