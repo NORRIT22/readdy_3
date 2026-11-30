@@ -257,7 +257,7 @@ export function ToeflAcademy() {
             <div className="h-full rounded-full bg-[#7657E8] transition-all duration-500" style={{ width: `${progress}%` }} />
           </div>
           <p className="mt-2 text-[10px] text-muted-foreground">
-            Practice tracking only — this is not an official ETS score or score prediction.
+            {correctCount}/{objectiveCount} objective questions correct · Practice tracking only, not an official ETS score.
           </p>
         </div>
       </header>
@@ -335,6 +335,7 @@ export function ToeflAcademy() {
                 )}
               </div>
               <h2 className="mt-5 text-2xl font-extrabold tracking-[-0.045em] text-foreground">{activeTask.title}</h2>
+              <p className="mt-2 text-xs font-bold text-[#7657E8]">{skillInfo[activeSkill].description}</p>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">{activeTask.instruction}</p>
 
               {activeTask.passage && (
