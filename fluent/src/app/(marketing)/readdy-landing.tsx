@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowRight, ArrowUpRight, AudioLines, BookOpenText, Check, ChevronDown,
-  Clock3, Flame, Headphones, Languages, LibraryBig, LockKeyhole, Mic2,
-  RotateCcw, Sparkles, Target, Volume2, WandSparkles, Zap,
+  ArrowRight, ArrowUpRight, BookOpenText, Check, ChevronDown,
+  Headphones, Languages, Mic2, RotateCcw, Sparkles, Target, Volume2, Zap,
 } from "lucide-react";
 import {
   ClerkLoaded, Show, SignInButton, SignUpButton,
@@ -16,6 +15,7 @@ const vocabulary = {
     word: "grand", ipa: "/ɡʁɑ̃/", kind: "adjectif", meaning: "كبير",
     synonym: "immense", antonym: "petit", example: "Une grande maison.",
   },
+  cafe: { word: "café", ipa: "/ka.fe/", kind: "nom masculin", meaning: "قهوة", synonym: "—", antonym: "—", example: "Un café noir, s’il vous plaît." },
   voudrais: {
     word: "voudrais", ipa: "/vu.dʁɛ/", kind: "verbe · conditionnel de vouloir",
     meaning: "أودّ", synonym: "souhaiterais", antonym: "—",
@@ -106,7 +106,7 @@ export default function ReaddyLanding() {
               <p className="text-xs font-semibold text-[#7C8497] dark:text-[#A7B1C5]">Choose a word to explore its meaning and pronunciation.</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3 text-[clamp(1.4rem,3vw,2rem)] font-extrabold leading-relaxed tracking-[-.04em] text-[#111A30] dark:text-white" lang="fr">
                 {(["Je", "voudrais", "un", "café", "s’il vous plaît"] as const).map((word) => {
-                  const key = word === "voudrais" ? "voudrais" : word === "café" ? "grand" : word === "s’il vous plaît" ? "pourtant" : null;
+                  const key = word === "voudrais" ? "voudrais" : word === "café" ? "cafe" : word === "s’il vous plaît" ? "pourtant" : null;
                   return <button key={word} onClick={() => key && setSelectedWord(key)} className={key ? "rounded-md border-b-2 border-dashed border-[#7657E8] px-1 transition hover:bg-[#EEEAFE] dark:hover:bg-[#2C2454]" : "px-1"}>{word}</button>;
                 })}
                 <span>,</span>
