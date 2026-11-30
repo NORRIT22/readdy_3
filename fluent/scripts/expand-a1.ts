@@ -597,12 +597,13 @@ async function main() {
             challengeId,
             text,
             correct: shouldBeCorrect,
+            imgSrc: exercise.images?.[optionIndex] ?? null,
           });
           insertedOptions += 1;
         } else if (existingOption.correct !== shouldBeCorrect) {
           await db
             .update(schema.challengeOptions)
-            .set({ correct: shouldBeCorrect })
+            .set({ correct: shouldBeCorrect, imgSrc: exercise.images?.[optionIndex] ?? null })
             .where(eq(schema.challengeOptions.id, existingOption.id));
         }
       }
