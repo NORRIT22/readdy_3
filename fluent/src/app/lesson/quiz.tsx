@@ -199,6 +199,11 @@ export const Quiz = ({
       <div className="flex-1 max-md:h-[70vh] lg:h-[60vh]">
         <div className="h-full flex items-center justify-center">
           <div className="lg:min-h-87 lg:w-150 w-full px-5 sm:px-10 lg:px-0 flex flex-col gap-y-8 lg:gap-y-12 md:mt-10 lg:mt-0 mb-10">
+            {(challenge.question.startsWith("Rappel —") || challenge.question.startsWith("Révision —")) && (
+              <span className="mx-auto lg:mx-0 -mb-5 inline-flex w-fit items-center rounded-full bg-[#7657E8]/10 px-3 py-1 text-xs font-bold tracking-wide text-[#7657E8] dark:bg-[#7657E8]/20 dark:text-[#C7BAFF]">
+                RÉVISION · NOTIONS PRÉCÉDENTES
+              </span>
+            )}
             <h1 className="text-lg lg:text-3xl lg:text-start font-bold text-center text-neutral-700 dark:text-white">
               {title}
             </h1>
