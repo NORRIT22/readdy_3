@@ -3,6 +3,7 @@ import { challenges } from "../../../db/schema";
 import Image from "next/image";
 import { useCallback } from "react";
 import { useAudio, useKey } from "react-use";
+import { SmartText } from "./smart-text";
 
 type Props = {
   id: number;
@@ -15,6 +16,7 @@ type Props = {
   disabled: boolean;
   status?: "correct" | "wrong" | "none";
   type: typeof challenges.$inferSelect["type"];
+  nativeLanguage?: string;
 };
 
 export const Card = ({
@@ -27,6 +29,7 @@ export const Card = ({
   disabled,
   status,
   type,
+  nativeLanguage = "ar",
 }: Props) => {
   const [audio, , controls] = useAudio({ src: audioSrc || "" });
 
@@ -82,7 +85,7 @@ export const Card = ({
             selected && status === "wrong" && "text-rose-600 dark:text-rose-300",
           )}
         >
-          {text}
+          <SmartText text={text} nativeLanguage={nativeLanguage} />
         </span>
         <span
           aria-hidden="true"
