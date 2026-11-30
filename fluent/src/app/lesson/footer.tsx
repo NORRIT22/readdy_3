@@ -16,7 +16,12 @@ type Props = {
 export const Footer = ({ onCheck, status, disabled, lessonId }: Props) => {
   const handleEnter = useCallback(
     (event: KeyboardEvent) => {
-      if (disabled || event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        disabled ||
+        event.repeat ||
+        target?.closest("button, a, input, textarea, select, [contenteditable=true]")
+      ) return;
       event.preventDefault();
       onCheck();
     },
