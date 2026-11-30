@@ -16,6 +16,7 @@ type Exercise = {
   question: string;
   options: readonly [string, string, string];
   correctIndex: 0 | 1 | 2;
+  images?: readonly [string | null, string | null, string | null];
 };
 
 const lessons: Record<string, readonly Exercise[]> = {
@@ -242,8 +243,8 @@ const extraExercises: Record<string, readonly Exercise[]> = {
 };
 
 
-const makeExercise = (question: string, a: string, b: string, c: string, correctIndex: 0 | 1 | 2 = 0): Exercise => ({
-  question, options: [a, b, c], correctIndex,
+const makeExercise = (question: string, a: string, b: string, c: string, correctIndex: 0 | 1 | 2 = 0, images?: readonly [string | null, string | null, string | null]): Exercise => ({
+  question, options: [a, b, c], correctIndex, images,
 });
 
 // Three additional questions bring each foundation lesson to ten.
@@ -495,7 +496,7 @@ const newUnits = [
     ]},
     { title: "Révision : projets, images et compréhension", exercises: [
       { question: "Demain, nous ___ visiter un musée.", options: ["allons", "sommes", "avons"], correctIndex: 0 },
-      { question: "Quel fruit est généralement jaune ?", options: ["Une banane", "Une fraise", "Une myrtille"], correctIndex: 0 },
+      makeExercise("Quelle image montre une pomme ?", "Une pomme", "Une banane", "Une orange", 0, ["/a1/apple.svg", "/a1/banana.svg", "/a1/orange.svg"]),
       { question: "Choisissez la phrase correcte.", options: ["Ils jouent au tennis le samedi.", "Ils joue au tennis le samedi.", "Ils jouons au tennis le samedi."], correctIndex: 0 },
       { question: "Je fais ___ vélo avec mes amis.", options: ["du", "de la", "des"], correctIndex: 0 },
       { question: "Quel mot est le contraire de « bruyant » ?", options: ["calme", "cher", "étroit"], correctIndex: 0 },
@@ -534,7 +535,7 @@ async function main() {
         }).returning();
       }
       lessons[lessonData.title] = lessonData.exercises as unknown as readonly Exercise[];
-      lessons[lessonData.title] = [...(lessons[lessonData.title] ?? []), ...(topUpExercises[lessonData.title] ?? [])];
+
     }
   }
 
@@ -550,7 +551,7 @@ async function main() {
       throw new Error(`Lesson not found: ${lessonTitle}. Run db:seed first.`);
     }
 
-    const allExercises = [...exercises, ...(extraExercises[lessonTitle] ?? [])];
+    const allExercises = [...exercises, ...(extraExercises[lessonTitle] ?? []), ...(topUpExercises[lessonTitle] ?? [])];
     for (const [index, exercise] of allExercises.entries()) {
       const [existing] = await db
         .select({ id: schema.challenges.id })
