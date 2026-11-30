@@ -215,3 +215,65 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Interactive vocabulary: subtle lift + translation popover */
+.readdy-smart-word {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  border-radius: 0.28rem;
+  transition: transform 160ms ease, color 160ms ease, background-color 160ms ease;
+  transform-origin: center bottom;
+  outline-offset: 3px;
+}
+
+.readdy-smart-word:hover,
+.readdy-smart-word:focus-visible {
+  z-index: 20;
+  color: #7657e8;
+  background: rgb(118 87 232 / 9%);
+  transform: scale(1.09);
+}
+
+.readdy-word-popover {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  display: flex;
+  min-width: max-content;
+  max-width: min(240px, 80vw);
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 12px;
+  border: 1px solid rgb(118 87 232 / 22%);
+  border-radius: 12px;
+  background: #080e21;
+  color: white;
+  box-shadow: 0 10px 30px rgb(8 14 33 / 22%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: normal;
+  text-align: center;
+}
+
+.readdy-word-translation {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.readdy-word-language {
+  color: #c7baff;
+  font-size: 9px;
+  font-weight: 600;
+  opacity: .85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readdy-smart-word {
+    transition: none;
+  }
+}
