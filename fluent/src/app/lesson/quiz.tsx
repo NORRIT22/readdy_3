@@ -66,8 +66,12 @@ export const Quiz = ({
   const [nativeLanguage, setNativeLanguage] = useState("ar");
 
   useEffect(() => {
-    const saved = localStorage.getItem("readdy-native-language");
-    if (saved && ["ar", "en", "es"].includes(saved)) setNativeLanguage(saved);
+    const timer = window.setTimeout(() => {
+      const saved = localStorage.getItem("readdy-native-language");
+      if (saved && ["ar", "en", "es"].includes(saved)) setNativeLanguage(saved);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const updateNativeLanguage = (value: string) => {
