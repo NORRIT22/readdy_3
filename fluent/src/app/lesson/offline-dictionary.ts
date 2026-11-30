@@ -1277,7 +1277,10 @@ vie|حياة|life|vida
 épices|توابل|spices|especias
 étrangère|أجنبية|foreign|extranjera
 étudions|ندرس|we study|estudiamos
-étudié|درس|studied|estudiado`.trim().split("\n");
+étudié|درس|studied|estudiado
+hui|اليوم (في تركيب aujourd'hui)|today (in aujourd'hui)|hoy
+lance|يرمي؛ يطلق|throws; launches|lanza
+`.trim().split("\n");
 const dictionary: Record<string, OfflineTranslation> = {};
 
 for (const row of rows) {
@@ -1574,8 +1577,21 @@ export function lookupOfflineTranslation(
     .replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, "");
 
   if (!word) return null;
-  const exact = dictionary[word];
-  if (exact) return exact[language as keyof OfflineTranslation] ?? exact.ar;
+
+  const lookup = (candidate: string) => {
+    const entry = dictionary[candidate];
+    return entry?.[language as keyof OfflineTranslation] ?? entry?.ar ?? null;
+  };
+
+  const exact = lookup(word);
+  if (exact) return exact;
+
+  // French elision: l'école, d'accord, j'aime, qu'il, etc.
+  const elided = word.match(/^(?:l|d|j|m|t|s|n|c|qu)'(.+)$/u);
+  if (elided?.[1]) {
+    const afterElision = lookup(elided[1]);
+    if (afterElision) return afterElision;
+  }
 
   const lemma = aliases[word];
   if (lemma && dictionary[lemma]) {
