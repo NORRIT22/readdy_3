@@ -12,7 +12,7 @@ export default function MainError({ reset }: Props) {
     <main className="mx-auto flex min-h-[70vh] w-full max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
       <div className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-[#EEEAFE] text-2xl dark:bg-[#2C2454]">!</div>
       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#7657E8]">A small interruption</p>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground">We couldn't load this page.</h1>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground">We couldn&apos;t load this page.</h1>
       <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">
         Your learning progress is saved on your account. Try loading this page again.
       </p>
