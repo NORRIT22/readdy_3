@@ -1,5 +1,5 @@
-import ReaddyLanding from "./readdy-landing";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return <ReaddyLanding />;
+  redirect("/readdy-landing.html");
 }
