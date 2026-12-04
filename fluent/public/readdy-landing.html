@@ -38,7 +38,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 #mnav{display:none;flex-direction:column;padding:6px 22px 18px;border-top:1px solid var(--line)}
 #mnav a{padding:14px 0;font-weight:700;border-bottom:1px solid var(--line)}
 #mnav.open{display:flex}
-@media(max-width:860px){.links,.nav .signin{display:none}.menu{display:grid}}
+@media(max-width:860px){.links,.nav .signin,.dl-nav{display:none}.menu{display:grid}}
 h1,h2,h3{letter-spacing:-.045em;line-height:1.04;margin:0}
 h1{font-size:clamp(2.6rem,6vw,4.9rem);font-weight:800}
 h1 em{font-style:normal;color:var(--v);position:relative;white-space:nowrap}
@@ -140,6 +140,7 @@ main,footer{position:relative;z-index:1}
   <a class="brand" href="#top" aria-label="Readdy home"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPlJlYWRkeTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNEIzNUI4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpbmRpZ28iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNTU0NkQ4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIwMjY1QyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzMiIgZmlsbD0iIzA4MEUyMSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDY0KSI+CiAgICA8cGF0aCBkPSJNMC00OEMxOC00OCAzMS0zNCAyOS0xNyAyOC02IDE4LTEgMCAwIDItMTctNi0yOS0xNy0zNS0xMy00My03LTQ4IDAtNDhaIiBmaWxsPSJ1cmwoI3Zpb2xldCkiLz4KICAgIDxwYXRoIGQ9Ik0wLTQ4QzE4LTQ4IDMxLTM0IDI5LTE3IDI4LTYgMTgtMSAwIDAgMi0xNy02LTI5LTE3LTM1LTEzLTQzLTctNDggMC00OFoiIGZpbGw9InVybCgjaW5kaWdvKSIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+CiAgICA8cGF0aCBkPSJNMC00OEMxOC00OCAzMS0zNCAyOS0xNyAyOC02IDE4LTEgMCAwIDItMTctNi0yOS0xNy0zNS0xMy00My03LTQ4IDAtNDhaIiBmaWxsPSJ1cmwoI3Zpb2xldCkiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz4KICAgIDxwYXRoIGQ9Ik0wLTQ4QzE4LTQ4IDMxLTM0IDI5LTE3IDI4LTYgMTgtMSAwIDAgMi0xNy02LTI5LTE3LTM1LTEzLTQzLTctNDggMC00OFoiIGZpbGw9InVybCgjaW5kaWdvKSIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPgogICAgPGNpcmNsZSByPSI4IiBmaWxsPSIjMDgwRTIxIi8+CiAgPC9nPgo8L3N2Zz4=">Readdy</a>
   <nav class="links" aria-label="Main"><a href="#product">Product</a><a href="#features">Features</a><a href="#paths">Learning paths</a><a href="#method">Method</a></nav>
   <span class="sp"></span>
+  <button class="btn g dl-nav" type="button" onclick="downloadReaddy()" aria-label="Download the Readdy app for this device">Download app ↓</button>
   <a class="btn signin" href="/sign-in">Sign in</a>
   <a class="btn p" href="/sign-up">Get started</a>
   <button class="ic menu" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -154,7 +155,8 @@ main,footer{position:relative;z-index:1}
   <span class="kick">French, structured</span>
   <h1>Learn French the way it <em>sticks.</em></h1>
   <p class="lead">Short lessons, words you can tap to understand, and a review hub that brings them back right before you forget. One clear path from your first words.</p>
-  <div class="cta"><a class="btn p" href="/sign-up">Start learning</a><a class="btn g" href="#features">See how it works</a></div>
+  <div class="cta"><a class="btn p" href="/sign-up">Start learning</a><button class="btn g" type="button" onclick="downloadReaddy()">Download app ↓</button><a class="btn g" href="#features">See how it works</a></div>
+  <p class="note" id="download-note" aria-live="polite">One tap downloads the Android app or Windows installer for your device.</p>
   <p class="note">Try it on the right — it’s the real kind of question you’ll meet in a lesson.</p>
  </div>
  <div class="card demo" aria-label="Interactive lesson preview">
@@ -292,6 +294,17 @@ vel*=.9;mxm-=.8+vel*.6;if(mxm<=-half)mxm+=half;if(mxm>0)mxm-=half;mt.style.trans
 if(cur){cvx+=(mx-cvx)*.18;cvy+=(my-cvy)*.18;cur.style.transform="translate("+cvx+"px,"+cvy+"px)"}}
 requestAnimationFrame(frame);
 }
+window.downloadReaddy=function(){
+ var ua=navigator.userAgent||"";
+ var url=/android/i.test(ua)?"https://github.com/NORRIT22/readdy_3/releases/latest/download/Readdy-3-Android.apk":(/windows/i.test(ua)?"https://github.com/NORRIT22/readdy_3/releases/latest/download/Readdy-3-Windows.exe":null);
+ var note=document.getElementById("download-note");
+ if(!url){
+  if(note)note.textContent="Native downloads are currently available for Android and Windows. You can use the Readdy web app on this device.";
+  return;
+ }
+ var a=document.createElement("a");a.href=url;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+ if(note)note.textContent=/android/i.test(ua)?"Your Android APK download should begin shortly.":"Your Windows installer download should begin shortly.";
+};
 })();
 </script>
 </body>
