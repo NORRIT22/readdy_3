@@ -10,8 +10,8 @@ on:
       - "index.html"
       - "landing.html"
       - "french-library.html"
+      - "fluent/**"
       - "package.json"
-      - "package-lock.json"
       - "capacitor.config.json"
       - "assets/**"
       - "scripts/**"
@@ -66,13 +66,14 @@ jobs:
         run: |
           mkdir -p www
           cp index.html landing.html french-library.html www/
+          cp -R fluent www/fluent
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
       - name: Generate and apply Readdy Android icons
         run: |
-          node scripts/generate-icons.js
+          npm run icons:generate
           node scripts/apply-android-icons.js
       - name: Build APK
         run: |
