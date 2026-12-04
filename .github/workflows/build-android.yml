@@ -44,13 +44,13 @@ jobs:
           cp index.html landing.html french-library.html www/
           cp -R fluent www/fluent
 
-      - name: Generate launcher icons
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Generate and apply launcher icons
         run: |
           npm run icons:generate
           node scripts/apply-android-icons.js
-
-      - name: Generate Android project
-        run: npx cap add android
 
       - name: Sync Android project
         run: npx cap sync android
