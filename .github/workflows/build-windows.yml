@@ -5,10 +5,11 @@ on:
   push:
     paths:
       - "electron/**"
-      - "landing.html"
       - "index.html"
+      - "landing.html"
+      - "french-library.html"
+      - "fluent/**"
       - "package.json"
-      - "package-lock.json"
       - "assets/**"
       - "scripts/**"
       - ".github/workflows/build-windows.yml"
@@ -22,16 +23,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
+
       - name: Generate Readdy Windows icon
         run: npm run icons:generate
+
       - name: Build Windows installer
         run: npm run dist
+
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
