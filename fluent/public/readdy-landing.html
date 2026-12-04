@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Readdy — Learn French the way it sticks</title>
+<meta name="description" content="Learn French with interactive lessons, vocabulary in context, listening practice and focused review. One clear step at a time.">
+<meta name="theme-color" content="#080e21">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6fc;--bg2:#fff;--fg:#080e21;--mut:#586176;--line:#e4e0f2;--v:#7657e8;--vs:#eeeaff;--vd:#4b35b8;--ok:#1f9d6b;--bad:#d1435b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1222;--bg2:#111b2f;--fg:#f4f6fb;--mut:#a0abc0;--line:#26334a;--vs:#2c2454;--v:#9a86f0;--ok:#4cd39b;--bad:#ff7d92}}
+:root[data-theme="dark"]{--bg:#0b1222;--bg2:#111b2f;--fg:#f4f6fb;--mut:#a0abc0;--line:#26334a;--vs:#2c2454;--v:#9a86f0;--ok:#4cd39b;--bad:#ff7d92}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:72px;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.05em}
+.brand img{width:38px;height:38px;border-radius:11px}
+.links{display:flex;gap:26px;margin-left:34px;font-size:14px;font-weight:700;color:var(--mut)}
+.links a:hover{color:var(--v)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:14px;font-weight:800;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn.p{background:var(--v);color:#fff;box-shadow:0 12px 28px rgba(118,87,232,.28)}
+.btn.p:hover{transform:translateY(-2px);background:#6547d5}
+.btn.g{border-color:var(--line);background:var(--bg2)}
+.btn.g:hover{border-color:var(--v)}
+.ic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center}
+.menu{display:none}
+#mnav{display:none;flex-direction:column;padding:6px 22px 18px;border-top:1px solid var(--line)}
+#mnav a{padding:14px 0;font-weight:700;border-bottom:1px solid var(--line)}
+#mnav.open{display:flex}
+@media(max-width:860px){.links,.nav .signin{display:none}.menu{display:grid}}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.04;margin:0}
+h1{font-size:clamp(2.6rem,6vw,4.9rem);font-weight:800}
+h1 em{font-style:normal;color:var(--v);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.1em;border-radius:9px;background:var(--v);opacity:.35}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:800}
+.lead{color:var(--mut);font-size:clamp(1.02rem,1.6vw,1.18rem);max-width:520px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--v);margin-bottom:14px;display:block}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:54px;align-items:center;padding:64px 0 84px}
+.hero .lead{margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:20px;font-size:13px;color:var(--mut)}
+@media(max-width:940px){.hero{grid-template-columns:1fr;padding:40px 0 60px;gap:40px}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(8,14,33,.09)}
+.demo{padding:22px}
+.dh{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.bar{height:8px;background:var(--vs);border-radius:9px;margin:12px 0 22px;overflow:hidden}.bar i{display:block;height:100%;width:38%;background:var(--v);border-radius:9px}
+.q{font-size:13px;color:var(--mut);font-weight:700;margin:0 0 8px}
+.sent{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;line-height:1.35;letter-spacing:-.03em}
+.w{background:none;border:0;padding:0 2px;font:inherit;letter-spacing:inherit;border-bottom:2px dashed var(--v);border-radius:4px;transition:background .2s}
+.w:hover,.w[aria-expanded=true]{background:var(--vs)}
+#pop{margin-top:14px;padding:16px;border-radius:16px;background:var(--vs);font-size:15px;line-height:1.5;min-height:92px}
+#pop b{font-size:18px}
+.mono{font-family:ui-monospace,monospace;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);margin-right:6px}
+.ar{direction:rtl;font-size:15px}
+.say{border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin-left:8px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:700;min-height:48px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--v)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+#fb{min-height:26px;margin-top:12px;font-weight:700;font-size:14px}
+section{padding:84px 0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:34px}.split>.card{order:2}}
+.split p{color:var(--mut);margin:18px 0 0;max-width:500px}
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:48px;position:relative}
+.path::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:3px;background:linear-gradient(90deg,var(--v),var(--line));border-radius:9px}
+.lv{position:relative;text-align:center;padding:0 8px}
+.lv b{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:3px solid var(--line);font-weight:800;font-size:15px}
+.lv:first-child b{background:var(--v);border-color:var(--v);color:#fff}
+.lv strong{display:block;font-size:15px}.lv span{font-size:13px;color:var(--mut);display:block;line-height:1.4;margin-top:4px}
+@media(max-width:820px){.path{grid-template-columns:1fr;gap:18px}.path::before{left:27px;right:auto;top:0;bottom:0;width:3px;height:auto}.lv{display:grid;grid-template-columns:56px 1fr;text-align:left;gap:0 16px;align-items:center}.lv b{margin:0;grid-row:span 2}}
+.rc{padding:26px;text-align:center}
+.rp{font-size:1.3rem;font-weight:800;margin:10px 0 18px;min-height:56px}
+#ra{display:none;padding:16px;border-radius:14px;background:var(--vs);font-weight:800;font-size:1.3rem;margin-bottom:14px}
+.rate{display:none;grid-template-columns:1fr 1fr;gap:10px}
+.lad{display:flex;justify-content:space-between;margin-top:20px;font-size:12px;color:var(--mut);font-weight:700}
+.lad span{padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+.lad .on{background:var(--v);color:#fff;border-color:var(--v)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:820px){.three{grid-template-columns:1fr}}
+.cell{padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+.cell h3{font-size:1.2rem;margin-bottom:8px}.cell p{margin:0;color:var(--mut);font-size:15px}
+.cell small{display:block;margin-top:14px;font-size:12.5px;color:var(--mut);padding-top:12px;border-top:1px dashed var(--line)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--v);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0;max-width:680px}
+.fin{background:var(--fg);color:var(--bg);border-radius:32px;padding:clamp(34px,6vw,72px);text-align:center;margin:0 22px}
+.fin h2{max-width:640px;margin:0 auto 18px}.fin p{opacity:.75;max-width:460px;margin:0 auto 28px}
+footer{padding:44px 0 56px;color:var(--mut);font-size:14px}
+.fr{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
+.fr nav{display:flex;gap:22px;flex-wrap:wrap}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(540px circle at var(--mx,50%) var(--my,30%),color-mix(in srgb,var(--v) 17%,transparent),transparent 65%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,footer{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(.75em) rotate(7deg)}}
+.wd,.ch{display:inline-block;animation:rise .85s cubic-bezier(.2,.9,.2,1) backwards}
+.ch{transition:transform .3s cubic-bezier(.2,.9,.2,1)}
+.hero>.card{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out}
+.hero>.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--sx,50%) var(--sy,0%),color-mix(in srgb,var(--v) 16%,transparent),transparent 62%)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.bub{position:absolute;z-index:3;padding:8px 16px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 28px rgba(118,87,232,.22);font-weight:800;font-size:15px;color:var(--v);animation:bob 4.2s ease-in-out infinite;transition:translate .45s ease-out;min-height:40px}
+.bub:hover{background:var(--v);color:#fff}
+.mq{overflow:hidden;background:var(--fg);color:var(--bg);padding:16px 0;transform:rotate(-1.3deg);margin:10px -3vw 26px;position:relative;z-index:2}
+#mt{display:flex;gap:30px;width:max-content;white-space:nowrap;font-weight:800;font-size:clamp(1.5rem,3.6vw,2.7rem);letter-spacing:-.045em;will-change:transform}
+#mt .st{color:var(--v)}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--v);border-radius:50%;pointer-events:none;z-index:80;opacity:.75;transition:width .2s,height .2s,margin .2s,background .2s}
+#cur.h{width:62px;height:62px;margin:-31px 0 0 -31px;background:color-mix(in srgb,var(--v) 16%,transparent)}
+.rv{opacity:0;transform:translateY(42px) scale(.96);transition:opacity .85s cubic-bezier(.2,.9,.2,1),transform .85s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+@keyframes pop{from{transform:scale(.3);opacity:0}60%{transform:scale(1.18)}}
+.lv.in b{animation:pop .7s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--i,0)*170ms + .35s)}
+.path::before{transform-origin:left;transform:scaleX(0);transition:transform 1.7s .15s cubic-bezier(.6,0,.2,1)}
+.path.on::before{transform:scaleX(1)}
+@media(max-width:820px){.path::before{transform-origin:top;transform:scaleY(0)}.path.on::before{transform:scaleY(1)}}
+.cell{position:relative;overflow:hidden}
+.cell>*{position:relative}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(230px circle at var(--x,-200px) var(--y,-200px),color-mix(in srgb,var(--v) 24%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cell:hover::before{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Readdy home"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPlJlYWRkeTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNEIzNUI4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpbmRpZ28iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNTU0NkQ4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIwMjY1QyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzMiIgZmlsbD0iIzA4MEUyMSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDY0KSI+CiAgICA8cGF0aCBkPSJNMC00OEMxOC00OCAzMS0zNCAyOS0xNyAyOC02IDE4LTEgMCAwIDItMTctNi0yOS0xNy0zNS0xMy00My03LTQ4IDAtNDhaIiBmaWxsPSJ1cmwoI3Zpb2xldCkiLz4KICAgIDxwYXRoIGQ9Ik0wLTQ4QzE4LTQ4IDMxLTM0IDI5LTE3IDI4LTYgMTgtMSAwIDAgMi0xNy02LTI5LTE3LTM1LTEzLTQzLTctNDggMC00OFoiIGZpbGw9InVybCgjaW5kaWdvKSIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+CiAgICA8cGF0aCBkPSJNMC00OEMxOC00OCAzMS0zNCAyOS0xNyAyOC02IDE4LTEgMCAwIDItMTctNi0yOS0xNy0zNS0xMy00My03LTQ4IDAtNDhaIiBmaWxsPSJ1cmwoI3Zpb2xldCkiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz4KICAgIDxwYXRoIGQ9Ik0wLTQ4QzE4LTQ4IDMxLTM0IDI5LTE3IDI4LTYgMTgtMSAwIDAgMi0xNy02LTI5LTE3LTM1LTEzLTQzLTctNDggMC00OFoiIGZpbGw9InVybCgjaW5kaWdvKSIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPgogICAgPGNpcmNsZSByPSI4IiBmaWxsPSIjMDgwRTIxIi8+CiAgPC9nPgo8L3N2Zz4=">Readdy</a>
+  <nav class="links" aria-label="Main"><a href="#product">Product</a><a href="#features">Features</a><a href="#paths">Learning paths</a><a href="#method">Method</a></nav>
+  <span class="sp"></span>
+  <a class="btn signin" href="/sign-in">Sign in</a>
+  <a class="btn p" href="/sign-up">Get started</a>
+  <button class="ic menu" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="ic" id="tb" aria-label="Toggle light and dark theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+ <nav id="mnav" aria-label="Mobile"><a href="#product">Product</a><a href="#features">Features</a><a href="#paths">Learning paths</a><a href="#method">Method</a><a href="/sign-in">Sign in</a></nav>
+</header>
+
+<main id="top">
+<div class="wrap hero" id="product">
+ <div>
+  <span class="kick">French, structured</span>
+  <h1>Learn French the way it <em>sticks.</em></h1>
+  <p class="lead">Short lessons, words you can tap to understand, and a review hub that brings them back right before you forget. One clear path from your first words.</p>
+  <div class="cta"><a class="btn p" href="/sign-up">Start learning</a><a class="btn g" href="#features">See how it works</a></div>
+  <p class="note">Try it on the right — it’s the real kind of question you’ll meet in a lesson.</p>
+ </div>
+ <div class="card demo" aria-label="Interactive lesson preview">
+  <div class="dh"><span>Lesson · Au café</span><span>Question 3 / 8</span></div>
+  <div class="bar"><i></i></div>
+  <p class="q">Tap an underlined word, then pick the meaning of the sentence.</p>
+  <div class="sent" lang="fr"><button class="w" data-k="je">Je</button> <button class="w" data-k="voudrais">voudrais</button> <button class="w" data-k="un">un</button> <button class="w" data-k="cafe">café</button>, <button class="w" data-k="sil">s’il vous plaît</button>.</div>
+  <div id="pop" role="status" aria-live="polite"><span class="mono">Word details appear here: meaning, pronunciation, synonyms, examples.</span></div>
+  <div class="opts" id="opts"></div>
+  <div id="fb" role="status" aria-live="polite"></div>
+ </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div id="mt"></div></div>
+<section id="features" class="alt"><div class="wrap">
+ <div class="split">
+  <div><span class="kick">Vocabulary</span><h2>Every word is a doorway.</h2><p>Tap any supported word inside a question to see its meaning, pronunciation, synonyms and an example sentence — synonyms stay in French, with an Arabic translation as a separate aid. Save what you want to keep.</p></div>
+  <div class="card demo"><div class="dh"><span>Word card</span><span>Saved ✓</span></div>
+   <p class="sent" style="margin:14px 0 4px" lang="fr">voudrais</p><div class="mono">/vu.dʁɛ/ · verbe, conditionnel de <i>vouloir</i></div>
+   <p style="margin:12px 0 4px"><span class="tag">Synonyme</span>désirer &nbsp;<span class="tag">Contraire</span>refuser</p>
+   <p class="ar" style="margin:8px 0">أودّ</p><p class="mono" style="margin:0" lang="fr">« Je voudrais réserver une table. »</p></div>
+ </div>
+</div></section>
+
+<section id="paths"><div class="wrap">
+ <span class="kick">Learning paths</span><h2>A road from A1 to C2.</h2>
+ <p class="lead" style="margin-top:16px">Paths follow the CEFR scale, so each unit has a clear purpose and each level builds on the last. No promises of overnight fluency — just a path you can see.</p>
+ <div class="path">
+  <div class="lv"><b>A1</b><strong>Beginner</strong><span>Greetings, basics, everyday words</span></div>
+  <div class="lv"><b>A2</b><strong>Elementary</strong><span>Simple, routine situations</span></div>
+  <div class="lv"><b>B1</b><strong>Intermediate</strong><span>Opinions, travel, short texts</span></div>
+  <div class="lv"><b>B2</b><strong>Upper-intermediate</strong><span>Fluent everyday interaction</span></div>
+  <div class="lv"><b>C1</b><strong>Advanced</strong><span>Nuance and complex texts</span></div>
+  <div class="lv"><b>C2</b><strong>Mastery</strong><span>Precision and ease</span></div>
+ </div>
+</div></section>
+
+<section class="alt" id="practice"><div class="wrap split">
+ <div><span class="kick">Practice Hub</span><h2>Review what you’re about to forget.</h2><p>Questions you’ve completed return as recall cards. Say you’ve mastered one and it comes back later; miss it and it returns in ten minutes. Your schedule, daily goal and streak sync with your account across devices.</p></div>
+ <div class="card rc" aria-label="Review card preview"><div class="dh"><span>Recall</span><span id="rc">1 / 3</span></div>
+  <div class="rp" id="rpmt" lang="fr">How do you say “thank you” in French?</div>
+  <div id="ra" lang="fr">Merci</div>
+  <button class="btn p" id="rev" style="width:100%">Reveal answer</button>
+  <div class="rate" id="rate"><button class="btn g" data-r="0">Needs review</button><button class="btn p" data-r="1">Mastered</button></div>
+  <div class="lad" aria-label="Review intervals"><span class="on">1 d</span><span>3 d</span><span>7 d</span><span>14 d</span><span>30 d</span></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <span class="kick">Beyond reading</span><h2>Hear it. Say it. Know what’s measured.</h2>
+ <div class="three">
+  <div class="cell"><h3>Listening</h3><p>Listening questions play the French aloud, with a replay button whenever you need another go.</p><small>Voices come from your device, so quality varies by browser and system.</small></div>
+  <div class="cell"><h3>Speaking</h3><p>Hear a phrase, say it out loud, and see what your browser understood so you can compare it with the original.</p><small>This is speech recognition, not a pronunciation score — we won’t invent one.</small></div>
+  <div class="cell"><h3>Daily rhythm</h3><p>Points, hearts, quests and a leaderboard keep a steady habit going without taking over the lesson.</p><small>Light and dark themes, built for phone and desktop.</small></div>
+ </div>
+</div></section>
+
+<section class="alt" id="method"><div class="wrap split">
+ <div><span class="kick">Method</span><h2>Recall beats rereading.</h2><p>Readdy leans on active recall and spaced repetition: you retrieve answers instead of just seeing them, and reviews are spaced further apart each time you succeed.</p></div>
+ <div><details open><summary>Which language can I learn?</summary><p>Readdy starts with French. Courses are chosen from the course picker inside the app.</p></details>
+ <details><summary>Do I need an account?</summary><p>Yes — your points, progress and review schedule are saved to your account, so they follow you across devices.</p></details>
+ <details><summary>Will this make me fluent?</summary><p>No tool can promise that. Readdy gives you structure, repetition and clear next steps; consistency does the rest.</p></details></div>
+</div></section>
+
+<div class="fin" id="get-started"><h2>Your next French word is waiting.</h2><p>Create a free account and start with a lesson today.</p><a class="btn p" href="/sign-up">Start learning</a></div>
+</main>
+
+<footer><div class="wrap fr"><a class="brand" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPlJlYWRkeTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4QjVDRjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNEIzNUI4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpbmRpZ28iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNTU0NkQ4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIwMjY1QyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzMiIgZmlsbD0iIzA4MEUyMSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDY0KSI+CiAgICA8cGF0aCBkPSJNMC00OEMxOC00OCAzMS0zNCAyOS0xNyAyOC02IDE4LTEgMCAwIDItMTctNi0yOS0xNy0zNS0xMy00My03LTQ4IDAtNDhaIiBmaWxsPSJ1cmwoI3Zpb2xldCkiLz4KICAgIDxwYXRoIGQ9Ik0wLTQ4QzE4LTQ4IDMxLTM0IDI5LTE3IDI4LTYgMTgtMSAwIDAgMi0xNy02LTI5LTE3LTM1LTEzLTQzLTctNDggMC00OFoiIGZpbGw9InVybCgjaW5kaWdvKSIgdHJhbnNmb3JtPSJyb3RhdGUoOTApIi8+CiAgICA8cGF0aCBkPSJNMC00OEMxOC00OCAzMS0zNCAyOS0xNyAyOC02IDE4LTEgMCAwIDItMTctNi0yOS0xNy0zNS0xMy00My03LTQ4IDAtNDhaIiBmaWxsPSJ1cmwoI3Zpb2xldCkiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz4KICAgIDxwYXRoIGQ9Ik0wLTQ4QzE4LTQ4IDMxLTM0IDI5LTE3IDI4LTYgMTgtMSAwIDAgMi0xNy02LTI5LTE3LTM1LTEzLTQzLTctNDggMC00OFoiIGZpbGw9InVybCgjaW5kaWdvKSIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIvPgogICAgPGNpcmNsZSByPSI4IiBmaWxsPSIjMDgwRTIxIi8+CiAgPC9nPgo8L3N2Zz4=">Readdy</a><nav aria-label="Footer"><a href="#features">Features</a><a href="#paths">Paths</a><a href="#method">Method</a></nav><span>© 2026 Readdy</span></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},root=document.documentElement;
+$("#tb").onclick=function(){var d=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);root.dataset.theme=d?"light":"dark"};
+var mb=$("#mb"),mn=$("#mnav");mb.onclick=function(){var o=mn.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+mn.onclick=function(e){if(e.target.tagName==="A"){mn.classList.remove("open");mb.setAttribute("aria-expanded","false")}};
+function say(t){if(!("speechSynthesis" in window)){return false}var u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(function(x){return x.lang.toLowerCase().indexOf("fr")===0})[0];u.lang=v?v.lang:"fr-FR";if(v)u.voice=v;u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);return true}
+var D={
+je:{f:"Je",p:"/ʒə/",g:"pronom personnel, 1re personne du singulier",s:"—",a:"—",ar:"أنا",e:"Je parle français."},
+voudrais:{f:"voudrais",p:"/vu.dʁɛ/",g:"verbe, conditionnel de vouloir",s:"désirer",a:"refuser",ar:"أودّ",e:"Je voudrais réserver une table."},
+un:{f:"un",p:"/œ̃/",g:"article indéfini, masculin",s:"—",a:"—",ar:"واحد / (أداة تنكير)",e:"Un livre, un stylo."},
+cafe:{f:"café",p:"/ka.fe/",g:"nom masculin",s:"—",a:"—",ar:"قهوة",e:"Un café noir, s’il vous plaît."},
+sil:{f:"s’il vous plaît",p:"/sil vu plɛ/",g:"formule de politesse",s:"je vous prie",a:"—",ar:"من فضلك",e:"Un thé, s’il vous plaît."}};
+var pop=$("#pop"),ws=document.querySelectorAll(".w");
+ws.forEach(function(b){b.onclick=function(){ws.forEach(function(x){x.setAttribute("aria-expanded","false")});b.setAttribute("aria-expanded","true");var d=D[b.dataset.k];
+pop.innerHTML='<b lang="fr">'+d.f+'</b> <button class="say" type="button">🔊 Listen</button><div class="mono">'+d.p+' · '+d.g+'</div><div style="margin-top:6px"><span class="tag">Synonyme</span>'+d.s+' <span class="tag">Contraire</span>'+d.a+'</div><div class="ar" style="margin-top:4px">'+d.ar+'</div><div class="mono" lang="fr">« '+d.e+' »</div>';
+pop.querySelector(".say").onclick=function(){if(!say(d.f))pop.querySelector(".say").textContent="Audio not available on this device"}}});
+var O=[["I would like a coffee, please.",1],["I am drinking a tea, thank you.",0],["Where is the café?",0]],ob=$("#opts"),fb=$("#fb");
+O.forEach(function(o){var b=document.createElement("button");b.className="opt";b.textContent=o[0];b.onclick=function(){if(ob.dataset.done)return;
+if(o[1]){ob.dataset.done=1;b.classList.add("ok");fb.style.color="var(--ok)";fb.textContent="Correct — “je voudrais” is a polite way to ask."}else{b.classList.add("no");fb.style.color="var(--bad)";fb.textContent="Not quite. Tap “voudrais” above for a hint."}};ob.appendChild(b)});
+var C=[["How do you say “thank you” in French?","Merci"],["What does “bonjour” mean?","Hello / good morning"],["How do you say “please” politely?","S’il vous plaît"]],i=0,L=document.querySelectorAll(".lad span"),ra=$("#ra"),rev=$("#rev"),rate=$("#rate");
+function show(){$("#rpmt").textContent=C[i][0];ra.textContent=C[i][1];ra.style.display="none";rate.style.display="none";rev.style.display="";$("#rc").textContent=(i+1)+" / "+C.length}
+rev.onclick=function(){ra.style.display="block";rev.style.display="none";rate.style.display="grid"};
+rate.onclick=function(e){var r=e.target.dataset&&e.target.dataset.r;if(r===undefined)return;var lv=r==="1"?Math.min(L.length-1,(+rate.dataset.l||0)+1):0;rate.dataset.l=lv;L.forEach(function(s,k){s.classList.toggle("on",k===lv)});i=(i+1)%C.length;show()};
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(pointer:fine)").matches;
+var mx=innerWidth/2,my=innerHeight/3,cvx=mx,cvy=my,sv=scrollY,vel=0,burst=function(){};
+if(!RM){
+var rvs=document.querySelectorAll(".split>div,.cell,.lv,.fin,section .wrap>h2,section .wrap>.lead,section .wrap>.kick");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+rvs.forEach(function(el){el.classList.add("rv");el.style.setProperty("--i",Array.prototype.indexOf.call(el.parentNode.children,el));io.observe(el)});
+var pa=$(".path");new IntersectionObserver(function(es,o){if(es[0].isIntersecting){pa.classList.add("on");o.disconnect()}},{threshold:.25}).observe(pa);
+var h1=$("h1"),ix=0;
+Array.prototype.slice.call(h1.childNodes).forEach(function(nd){
+if(nd.nodeType===3){var f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(" "));return}var s=document.createElement("span");s.className="wd";s.textContent=p;s.style.animationDelay=(ix++*75)+"ms";f.appendChild(s)});nd.replaceWith(f)}
+else{var t=nd.textContent;nd.textContent="";t.split("").forEach(function(c){var s=document.createElement("span");s.className="ch";s.textContent=c;s.style.animationDelay=(ix++*65+250)+"ms";nd.appendChild(s)})}});
+var chs=document.querySelectorAll(".ch"),btns=document.querySelectorAll(".btn"),card=$(".hero>.card");
+var BU=[["bonjour","top:-24px;left:6%",.9],["merci","top:-24px;left:72%",1.3],["à bientôt","bottom:-24px;left:48%",.7],["oui !","top:58%;left:-12px",1.5]],bubs=[];
+BU.forEach(function(b,k){var s=document.createElement("button");s.type="button";s.className="bub";s.textContent=b[0];s.lang="fr";s.setAttribute("aria-label","Hear “"+b[0]+"”");s.style.cssText=b[1];s.style.animationDelay=(-k*1.3)+"s";s.dataset.d=b[2];s.onclick=function(e){e.stopPropagation();var r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,22);say(b[0])};card.appendChild(s);bubs.push(s)});
+var mt=$("#mt"),WD=["Bonjour","Merci","Salut","À bientôt","S’il vous plaît","Bienvenue","Au revoir","Bonne journée"],hh="";
+for(var r=0;r<2;r++)WD.forEach(function(w){hh+="<span>"+w+"</span><span class=\"st\">✦</span>"});mt.innerHTML=hh+hh;
+var half=1,mxm=0;function meas(){half=mt.scrollWidth/2||1}meas();addEventListener("resize",meas);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(meas);
+var cv=document.createElement("canvas");cv.id="fx";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);
+var c2=cv.getContext("2d"),W,H,DPR=Math.min(devicePixelRatio||1,2),G="éèàçôœïêû«»?!…’".split(""),P=[],B=[],col="#7657e8",fr=0;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;c2.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener("resize",size);
+for(var n=Math.round(Math.min(72,W*H/15000)),k=0;k<n;k++)P.push({g:G[Math.floor(Math.random()*G.length)],hx:Math.random()*W,hy:Math.random()*H,ox:0,oy:0,vx:0,vy:0,s:16+Math.random()*34,d:.2+Math.random()*.8,a:.07+Math.random()*.15,ph:Math.random()*6.28});
+burst=function(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,sp=3+Math.random()*8;B.push({g:G[Math.floor(Math.random()*G.length)],x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1,s:18+Math.random()*26})}};
+var cur=null;if(FINE){cur=document.createElement("div");cur.id="cur";cur.setAttribute("aria-hidden","true");document.body.appendChild(cur);addEventListener("pointerover",function(e){cur.classList.toggle("h",!!(e.target.closest&&e.target.closest("a,button,summary,.w")))})}
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;root.style.setProperty("--mx",mx+"px");root.style.setProperty("--my",my+"px");
+chs.forEach(function(el){var q=el.getBoundingClientRect(),dx=mx-(q.left+q.width/2),dy=my-(q.top+q.height/2),d=Math.sqrt(dx*dx+dy*dy);el.style.transform=d<170?"translate("+dx*(1-d/170)*.3+"px,"+dy*(1-d/170)*.3+"px) scale("+(1+(1-d/170)*.4)+") rotate("+dx*(1-d/170)*.08+"deg)":""});
+btns.forEach(function(b){var q=b.getBoundingClientRect(),dx=mx-(q.left+q.width/2),dy=my-(q.top+q.height/2);b.style.translate=Math.sqrt(dx*dx+dy*dy)<110?dx*.18+"px "+dy*.25+"px":""});
+var q=card.getBoundingClientRect(),nx=Math.max(-1,Math.min(1,(mx-q.left-q.width/2)/(innerWidth/2))),ny=Math.max(-1,Math.min(1,(my-q.top-q.height/2)/(innerHeight/2)));
+card.style.transform="perspective(1000px) rotateY("+nx*8+"deg) rotateX("+(-ny*6)+"deg)";card.style.setProperty("--sx",(mx-q.left)/q.width*100+"%");card.style.setProperty("--sy",(my-q.top)/q.height*100+"%");
+bubs.forEach(function(b){var d=+b.dataset.d;b.style.translate=(mx/innerWidth-.5)*46*d+"px "+(my/innerHeight-.5)*46*d+"px"})},{passive:true});
+document.querySelectorAll(".cell").forEach(function(c){c.addEventListener("pointermove",function(e){var q=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-q.left+"px");c.style.setProperty("--y",e.clientY-q.top+"px")})});
+addEventListener("pointerdown",function(e){if(!(e.target.closest&&e.target.closest("a,button,summary,input")))burst(e.clientX,e.clientY,16)});
+addEventListener("scroll",function(){var s=scrollY;vel+=s-sv;sv=s},{passive:true});
+ob.addEventListener("click",function(e){if(ob.dataset.done&&e.target.classList.contains("ok")){var q=e.target.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2,42)}});
+rate.addEventListener("click",function(e){if(e.target.dataset&&e.target.dataset.r==="1"){var q=e.target.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2,30)}});
+function frame(t){requestAnimationFrame(frame);if(document.hidden)return;fr++;if(fr%40===1)col=getComputedStyle(root).getPropertyValue("--v").trim()||col;
+c2.clearRect(0,0,W,H);c2.fillStyle=col;var sy=scrollY;
+P.forEach(function(p){var bx=p.hx+Math.sin(t/1800+p.ph)*14,by=((p.hy-sy*p.d*.4)%H+H)%H+Math.cos(t/2200+p.ph)*14,px=bx+p.ox,py=by+p.oy,dx=px-mx,dy=py-my,dd=Math.sqrt(dx*dx+dy*dy)||1,nr=dd<170?1-dd/170:0;
+if(nr){p.vx+=dx/dd*nr*3.2;p.vy+=dy/dd*nr*3.2}p.vx+=-p.ox*.035;p.vy+=-p.oy*.035;p.vx*=.9;p.vy*=.9;p.ox+=p.vx;p.oy+=p.vy;
+c2.globalAlpha=Math.min(.9,p.a+nr*.55);c2.font="800 "+p.s*(1+nr*.5)+"px 'Plus Jakarta Sans',sans-serif";c2.save();c2.translate(px,py);c2.rotate(Math.sin(t/2500+p.ph)*.4+p.ox*.012);c2.fillText(p.g,0,0);c2.restore()});
+B=B.filter(function(b){return b.l>0});B.forEach(function(b){b.vy+=.2;b.x+=b.vx;b.y+=b.vy;b.vx*=.985;b.r+=b.vr;b.l-=.016;c2.globalAlpha=Math.max(0,b.l);c2.font="800 "+b.s+"px 'Plus Jakarta Sans',sans-serif";c2.save();c2.translate(b.x,b.y);c2.rotate(b.r);c2.fillText(b.g,0,0);c2.restore()});c2.globalAlpha=1;
+vel*=.9;mxm-=.8+vel*.6;if(mxm<=-half)mxm+=half;if(mxm>0)mxm-=half;mt.style.transform="translateX("+mxm+"px) skewX("+Math.max(-14,Math.min(14,-vel*.6))+"deg)";
+if(cur){cvx+=(mx-cvx)*.18;cvy+=(my-cvy)*.18;cur.style.transform="translate("+cvx+"px,"+cvy+"px)"}}
+requestAnimationFrame(frame);
+}
+})();
+</script>
+</body>
+</html>
