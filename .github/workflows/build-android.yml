@@ -7,8 +7,8 @@ on:
       - "index.html"
       - "landing.html"
       - "french-library.html"
+      - "fluent/**"
       - "package.json"
-      - "package-lock.json"
       - "capacitor.config.json"
       - "assets/**"
       - "scripts/**"
@@ -36,23 +36,24 @@ jobs:
           java-version: "21"
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
-      - name: Bundle Readdy 3 web app
+      - name: Prepare web assets
         run: |
           mkdir -p www
           cp index.html landing.html french-library.html www/
+          cp -R fluent www/fluent
+
+      - name: Generate launcher icons
+        run: |
+          npm run icons:generate
+          node scripts/apply-android-icons.js
 
       - name: Generate Android project
         run: npx cap add android
 
       - name: Sync Android project
         run: npx cap sync android
-
-      - name: Generate Readdy launcher icons
-        run: |
-          node scripts/generate-icons.js
-          node scripts/apply-android-icons.js
 
       - name: Build APK
         run: |
